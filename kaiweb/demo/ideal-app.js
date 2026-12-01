@@ -1445,8 +1445,8 @@ function besideOpen(p){ S.ref.page = p; S.ref.open = []; S.detail = null; S.ref.
 function besideClose(){ S.ref.page = null; S.ref.full = false; renderWork(); }
 /* Demo: the pane title is a menu. Media's views sit under it (Property, Mood board);
    Models, Scope and Notes switch the pane. In full view only Media's views are listed. */
-const paneCur = () => S.ref.page === 'scope' ? 'scope' : S.ref.open[0] === 'media' ? (MV.src === 'mood' ? 'mood' : 'photos') : S.ref.open[0] === 'plan' ? (MD.view === 'rooms' ? 'rooms' : 'floorplan') : S.ref.open[0];
-const PANE_NAME = {photos: 'Property', mood: 'Mood board', floorplan: 'Floorplan', rooms: 'Rooms', scope: 'Scope', notes: 'Notes'};
+const paneCur = () => S.ref.page === 'scope' || S.ref.page === 'documents' ? S.ref.page : S.ref.open[0] === 'media' ? (MV.src === 'mood' ? 'mood' : 'photos') : S.ref.open[0] === 'plan' ? (MD.view === 'rooms' ? 'rooms' : 'floorplan') : S.ref.open[0];
+const PANE_NAME = {photos: 'Property', mood: 'Mood board', floorplan: 'Floorplan', rooms: 'Rooms', scope: 'Scope', documents: 'Documents', notes: 'Notes'};
 const PANE_KIDS = {media: ['photos', 'mood'], plan: ['floorplan', 'rooms']};   // demo: each tab's views
 function paneTitle(full){
   const cur = paneCur(), grp = Object.keys(PANE_KIDS).find(g => PANE_KIDS[g].includes(cur));
@@ -1454,7 +1454,7 @@ function paneTitle(full){
   const top = (g, label) => { const kids = PANE_KIDS[g], on = kids ? grp === g : cur === g;
     return `<button type="button" role="menuitemradio" aria-checked="${on}" class="${on ? 'on' : ''}" data-act="ref-go" data-to="${kids ? (on ? cur : kids[0]) : g}"><span class="ck">${!kids && on ? '✓' : ''}</span>${label}</button>${kids ? kids.map(it).join('') : ''}`; };
   if(full && !grp) return `<h2 class="pane-t">${PANE_NAME[cur] || REF_LABEL[cur] || ''}</h2>`;
-  const items = full ? PANE_KIDS[grp].map(it).join('') : top('scope', 'Scope') + top('media', 'Media') + top('plan', 'Models');   // the top bar's order; Notes isn't a tab
+  const items = full ? PANE_KIDS[grp].map(it).join('') : top('scope', 'Scope') + top('media', 'Media') + top('plan', 'Models') + top('documents', 'Documents');   // the top bar's order; Notes isn't a tab
   return `<div class="pane-sw${REF_SW ? ' open' : ''}"><button type="button" class="pane-t pane-sw-b" data-act="ref-sw" aria-haspopup="menu" aria-expanded="${REF_SW}">${PANE_NAME[cur] || REF_LABEL[cur]}<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     ${REF_SW ? `<div class="pane-sw-m" role="menu">${items}</div>` : ''}</div>`;
 }
@@ -1462,7 +1462,7 @@ function pageBoardHtml(needs){
   const p = S.ref.page, nm = PAGES[p];
   const solo = tabPageOn();
   const body = solo ? scopePageHtml(needs) : p === 'scope' ? pgScope(needs) : p === 'documents' ? pgDocs() : pgOverview();
-  const hd = `${solo || p !== 'scope' ? `<h2 class="pane-t">${nm}</h2>` : paneTitle(S.ref.full)}${solo ? `<span class="pane-m">Scope V3 · approved · ${esc(JOB.stage)}</span>` : ''}
+  const hd = `${solo || (p !== 'scope' && p !== 'documents') ? `<h2 class="pane-t">${nm}</h2>` : paneTitle(S.ref.full)}${solo ? `<span class="pane-m">Scope V3 · approved · ${esc(JOB.stage)}</span>` : ''}
     <span class="sp"></span>${solo ? '' : (S.ref.full ? '<button type="button" class="btn" data-act="ref-full">← Back to products</button>' : '<button type="button" class="lnk" data-act="ref-full">⤢ Full view</button>') + '<button type="button" class="x" data-act="pg-close" aria-label="Close" title="Close">×</button>'}`;
   return `<aside class="board is-page${S.ref.full ? ' full' : ''}" aria-label="${nm}, beside the shelf">${S.ref.full ? '' : '<div class="board-grip" data-grip title="Drag to make it wider or narrower"></div>'}
     <div class="board-hd">${hd}</div><div class="board-pg pg-${p}">${body}</div></aside>`;
@@ -3658,7 +3658,7 @@ document.addEventListener('click', e => {
     case 'ref-full': S.ref.full = !S.ref.full; renderWork(); break;
     case 'ref-sw': REF_SW = !REF_SW; renderWork(); break;
     case 'ref-go': { const to = t.dataset.to; REF_SW = false;   // demo: the title menu
-      if(to === 'scope'){ besideTab('scope'); break; }
+      if(to === 'scope' || to === 'documents'){ besideTab(to); break; }
       if(to === 'photos' || to === 'mood') MV.src = to;
       if(to === 'floorplan' || to === 'rooms') MD.view = to === 'rooms' ? 'rooms' : 'plan';
       const ref = to === 'photos' || to === 'mood' ? 'media' : to === 'floorplan' || to === 'rooms' ? 'plan' : to;
