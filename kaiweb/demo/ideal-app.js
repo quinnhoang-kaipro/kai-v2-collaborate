@@ -4176,7 +4176,7 @@ document.addEventListener('click', e => {
    Photos grouped by room (or by task), then in folding bands by month, week or day,
    newest first. A tile carries its task, a checkbox, and on hover the stage, date
    and who took it. Clicking a tile selects it. The options menu sets what shows. */
-const MV = {src: 'photos', saved: null, imp: false, pin: '', focus: null, show: 'all', size: 'm', by: 'month', cl: 'groups', sel: new Set(), shut: new Set(), menu: false};
+const MV = {src: 'photos', view: 'gallery', saved: null, imp: false, pin: '', focus: null, show: 'all', size: 'm', by: 'month', cl: 'groups', sel: new Set(), shut: new Set(), menu: false};
 const MV_YEAR = 2026, MV_START = new Date(MV_YEAR, 2, 2);   // the scope walk, Mar 2: day #1
 const MV_KEYS = [[/cabinet/i, 'cabinet'], [/sink|counter/i, 'counter'], [/backsplash/i, 'tile'], [/appliance/i, 'appliance'], [/floor|carpet/i, 'floor'],
   [/light/i, 'lighting'], [/exhaust/i, 'exhaust'], [/fan/i, 'ceilingfan'], [/window/i, 'blinds'], [/shower/i, 'shower'], [/vanity/i, 'vanity'], [/closet/i, 'door']];
@@ -4214,11 +4214,14 @@ function mvMenu(){   // Display: the settings you set once, one compact row each
   const sz = w => `<i class="mv-sz" style="width:${w}px"></i>`;
   const row = (label, ctl) => `<div class="mv-o"><span class="mv-ok">${label}</span>${ctl}</div>`;
   const ph = MV.src === 'photos';
+  /* Mood board: the same rows as Property; View, Group by and Cluster by are dummies there */
+  const moodXs = () => mvPins(mvBoard()).filter(p => !MV_GONE.has(p.id)).length + MV_UP.length;
   return `<div class="mv-pop" role="dialog" aria-label="Display settings">
-    ${ph ? row('Show', mvShow(mvScope(mvItems()).xs)) : ''}
+    ${row('View', seg('view', [['gallery', 'Gallery'], ['timeline', 'Timeline']]))}
+    ${row('Show', mvShow(ph ? mvScope(mvItems()).xs : Array.from({length: moodXs()}, () => ({kind: 'photo'}))))}
     ${row('Thumbnails', seg('size', [['s', sz(8), 'Small'], ['m', sz(12), 'Medium'], ['l', sz(16), 'Large']], 'ico'))}
-    ${ph ? row('Group by', seg('by', [['day', 'Day'], ['week', 'Week'], ['month', 'Month']])) : ''}
-    ${ph ? row('Cluster by', seg('cl', [['groups', 'Rooms'], ['tasks', 'Tasks']])) : ''}</div>`;
+    ${row('Group by', seg('by', [['day', 'Day'], ['week', 'Week'], ['month', 'Month']]))}
+    ${row('Cluster by', seg('cl', [['groups', 'Rooms'], ['tasks', 'Tasks']]))}</div>`;
 }
 function mvShow(all){   // Show: one choice, so radios, each with its count
   const n = {all: all.length, photo: all.filter(x => x.kind === 'photo').length, video: all.filter(x => x.kind === 'video').length};

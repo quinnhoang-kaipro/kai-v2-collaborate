@@ -4383,3 +4383,5 @@ img.sup-logo.sup-fd,img.sup-logo.sup-fer{zoom:.5}   /* half of whatever size the
 .mdp-ic .mdp-pl .hat{width:18px;height:18px}
 .md-ic .md-gc-i{color:var(--t2);pointer-events:none}
 .sow-lg .hat{width:20px;height:20px;color:var(--t2)}
+/* the window squares are <i> elements: keep the + upright */
+.mdp-ic,.mdp-ic .mdp-pl{font-style:normal}
