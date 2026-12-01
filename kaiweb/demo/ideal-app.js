@@ -4274,27 +4274,30 @@ function mvCollage(b){
   const p = mvPins(b), im = (x, cls) => `<span class="mvb-i${cls ? ' ' + cls : ''}"><img src="${x.img}" alt=""${x.f ? ` style="filter:${x.f}"` : ''}></span>`;
   return `<span class="mvb-col">${im(p[0], 'big')}${im(p[1])}${im(p[3] || p[2])}</span>`;
 }
+/* Demo: the mood board is just photos: the job's board to start, plus anything you upload. */
+const MV_UP = [];   // uploaded photos this session: {id, url, name}
+let MV_GONE = new Set();   // board photos removed
 function mvMood(){
-  const cur = mvBoard(), pins = mvPins(cur);
-  if(!MV.saved){ MV.saved = new Map(pins.filter((_, i) => i === 0 || i === 3).map(p => [p.id, p])); }
-  const cards = MV_BOARDS.map(b => { const on = b === cur;
-    return `<article class="mvb${on ? ' on' : ''}">${mvCollage(b)}<span class="mvb-t"><b>${esc(b.name)}</b><i>${esc(b.by)}</i><span>${esc(b.tags)}</span></span>
-      ${on ? '<span class="mvb-go on">✓ Using</span>' : `<button type="button" class="mvb-go" data-act="mv-board" data-b="${esc(b.name)}">Use this board</button>`}</article>`; }).join('');
-  const saved = [...MV.saved.values()];
-  const pin = p => { const sv = MV.saved.has(p.id);
-    return `<figure class="mvp"><span class="mvp-i"><img src="${p.img}" alt=""${p.f ? ` style="filter:${p.f}"` : ''} loading="lazy"><button type="button" class="mvp-sv${sv ? ' on' : ''}" data-act="mv-pin" data-id="${esc(p.id)}" aria-pressed="${sv}">${sv ? '✓ Saved' : 'Save'}</button></span><figcaption>${esc(p.cap)}</figcaption></figure>`; };
+  const base = mvPins(mvBoard()).filter(p => !MV_GONE.has(p.id));
+  const all = MV_UP.map(u => ({id: u.id, img: u.url, cap: u.name, up: true})).concat(base);
   return `<div class="mv mvm mv-${MV.size}">
-    <section class="mvm-sec"><h4>Start from a curated board</h4><p class="mv-cap">Pick a style and Kai shops to it. You can still pin your own.</p>
-      <div class="mvb-row">${cards}</div></section>
-    <form class="mvm-imp" data-form="mv-imp"><label class="mv-ok" for="mvImp">Bring your own</label>
-      <input id="mvImp" name="u" type="url" placeholder="Paste a Pinterest board link" value="${esc(MV.pin || '')}" autocomplete="off"${MV.imp ? ' disabled' : ''}>
-      <button type="submit" class="mvm-ib"${MV.imp ? ' disabled' : ''}>${MV.imp ? '<i class="pk-spin"></i>Reading pins…' : 'Import pins'}</button></form>
-    <section class="mvm-saved"><h4>Saved pins <i>${saved.length} saved · Kai weighs these most when it shops</i></h4>
-      ${saved.length ? `<div class="mvs-row">${saved.map(p => `<figure class="mvs"><span class="mvp-i"><img src="${p.img}" alt=""${p.f ? ` style="filter:${p.f}"` : ''}><button type="button" class="mvs-x" data-act="mv-pin" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.cap)}">×</button></span><figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}</div>` : '<p class="mv-cap">Save pins from a board below and Kai leans on them first.</p>'}</section>
-    <section class="mvm-sec"><h4>${esc(cur.name)} <i>${pins.length} pins</i></h4>
-      <div class="mv-grid mvp-grid">${pins.map(pin).join('')}</div>
-      <ul class="mv-rules">${cur.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul></section></div>`;
+    <p class="mv-cap"><b>${all.length} ${all.length === 1 ? 'photo' : 'photos'}</b> · Kai shops to the look of these</p>
+    <div class="mv-grid mvp-grid">
+      <label class="mvu" data-mvdrop><input type="file" accept="image/*" multiple data-mvup hidden><span class="mvu-plus" aria-hidden="true">+</span><b>Upload photos</b><span>or drop them here</span></label>
+      ${all.map(p => `<figure class="mvp"><span class="mvp-i"><img src="${p.img}" alt=""${p.f ? ` style="filter:${p.f}"` : ''} loading="lazy"><button type="button" class="mvs-x" data-act="mv-rm" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.cap)}">×</button></span><figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}
+    </div></div>`;
 }
+const mvAdd = files => { [...files].filter(f => /^image\//.test(f.type)).forEach(f => MV_UP.unshift({id: 'up:' + Date.now() + ':' + f.name, url: URL.createObjectURL(f), name: f.name.replace(/\.[^.]+$/, '')})); renderWork(); };
+document.addEventListener('change', e => { if(e.target.matches && e.target.matches('[data-mvup]')){ mvAdd(e.target.files); e.target.value = ''; } });
+document.addEventListener('dragover', e => { const d = e.target.closest && e.target.closest('[data-mvdrop]'); if(d){ e.preventDefault(); d.classList.add('over'); } });
+document.addEventListener('dragleave', e => { const d = e.target.closest && e.target.closest('[data-mvdrop]'); if(d) d.classList.remove('over'); });
+document.addEventListener('drop', e => { const d = e.target.closest && e.target.closest('[data-mvdrop]'); if(d){ e.preventDefault(); d.classList.remove('over'); mvAdd(e.dataTransfer.files); } });
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-act="mv-rm"]'); if(!t) return;
+  const id = t.dataset.id, k = MV_UP.findIndex(u => u.id === id);
+  if(k >= 0){ URL.revokeObjectURL(MV_UP[k].url); MV_UP.splice(k, 1); } else MV_GONE.add(id);
+  renderWork();
+});
 document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('[data-act="mv-board"],[data-act="mv-pin"]'); if(!t) return;
   if(t.dataset.act === 'mv-board'){ const b = MV_BOARDS.find(x => x.name === t.dataset.b); if(!b) return; mvUse(b); renderWork();
