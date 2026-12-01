@@ -4377,3 +4377,9 @@ img.sup-logo.sup-fd,img.sup-logo.sup-fer{zoom:.5}   /* half of whatever size the
 /* left panel: a task that still needs a product after Kai shops */
 .nv-ph.empty.need{background:var(--error-fill,#FBEAE7);border-color:#E9B8B0;color:var(--error,#C0443A)}
 .nv-task:hover .nv-ph.empty.need{border-color:var(--error,#C0443A);color:var(--error,#C0443A)}
+/* Contractor-supplied: a hard hat instead of initials */
+.hat{width:18px;height:18px;display:block}
+.nv-ph.gc .hat{width:20px;height:20px}
+.mdp-ic .mdp-pl .hat{width:18px;height:18px}
+.md-ic .md-gc-i{color:var(--t2);pointer-events:none}
+.sow-lg .hat{width:20px;height:20px;color:var(--t2)}

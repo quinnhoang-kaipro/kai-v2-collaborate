@@ -319,6 +319,8 @@ const LABOR_ONLY = [
 /* Demo: tasks whose product the contractor brings, so there's nothing to pick in Kai. */
 const BY_GC = new Set(['k8', 'p2']);   // Interior doors (Apex Carpentry) · Shower wall and floor tile (Stone Bros)
 const isGC = n => BY_GC.has(tkOf(n));
+const HAT_P = '<path d="M3 16.5h18v2.6H3z"/><path d="M5 16.5a7 7 0 0 1 14 0"/><path d="M10 9.8V6.6a2 2 0 0 1 4 0v3.2"/>';   // a hard hat: the contractor brings it
+const HAT = `<svg class="hat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">${HAT_P}</svg>`;
 const gcInit = n => installerOf(n.of ? need(n.of) : n).split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
 const LO_SUM = (xs = LABOR_ONLY) => xs.reduce((a, t) => a + t.labor, 0);
 const LO_IC = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.4a3.2 3.2 0 0 0-3.9 4.1L2.2 10a1.4 1.4 0 0 0 2 2l3.5-3.5a3.2 3.2 0 0 0 4.1-3.9L9.9 6.5 8.4 6 7.9 4.5z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
@@ -470,7 +472,7 @@ function renderList(){
     // the photo slot: "+" until a product is chosen, then its photo (+N when the task takes more than one)
     const ps = picksReady() ? [...new Set(os.flatMap(withMore).map(x => x.pick).filter(Boolean))] : [];
     const gc = !ps.length && os.length && os.every(isGC) && picksReady();
-    const th = gc ? `<span class="nv-ph gc" title="Supplied by ${esc(installerOf(n))} · not bought through Kai">${gcInit(n)}</span>` : ps.length ? `<span class="nv-ph" title="${esc(ps.map(k => CATALOG[k].name).join(' · '))}"><img src="${ART.product(CATALOG[ps[0]])}" alt="">${ps.length > 1 ? `<b>+${ps.length - 1}</b>` : ''}</span>` : picksReady() && os.some(x => !x.pick && !isGC(x)) ? '<span class="nv-ph empty need" title="Needs a product" aria-hidden="true">+</span>' : '<span class="nv-ph empty" title="No product yet" aria-hidden="true">+</span>';   // after Kai shops, a task still missing a product calls for attention
+    const th = gc ? `<span class="nv-ph gc" title="Supplied by ${esc(installerOf(n))} · not bought through Kai">${HAT}</span>` : ps.length ? `<span class="nv-ph" title="${esc(ps.map(k => CATALOG[k].name).join(' · '))}"><img src="${ART.product(CATALOG[ps[0]])}" alt="">${ps.length > 1 ? `<b>+${ps.length - 1}</b>` : ''}</span>` : picksReady() && os.some(x => !x.pick && !isGC(x)) ? '<span class="nv-ph empty need" title="Needs a product" aria-hidden="true">+</span>' : '<span class="nv-ph empty" title="No product yet" aria-hidden="true">+</span>';   // after Kai shops, a task still missing a product calls for attention
     return `<button type="button" class="nv-task${th ? ' has-ph' : ''}${os.some(x => x.id === selId) ? ' on' : ''}${S.justSet && S.justSet === tkOf(n) ? ' just-set' : ''}" data-act="sel-need" data-id="${n.id}"${dAttr(dIds(os))}>${th}${dos.length > 1 ? `<span class="nv-dz">${dos.map(o => `<span class="nv-dzo" data-drop="${o.id}">${esc(optShort(o))}</span>`).join('')}</span>` : ''}
       ${cat && optOf(os) ? `<span class="nv-tn nv-tn2"><span class="nv-ln">${os.some(isOver) ? `<span class="nv-flag" title="Over its allowance · needs review">${FLAG}</span>` : ''}${withRoom ? `<span class="nv-rm">${esc(ROOM[n.room].name)} ›</span> ` : ''}<b>${esc(n.task)}</b></span><span class="nv-sub">${esc(optOf(os))}</span></span>`
         : `<span class="nv-tn">${os.some(isOver) ? `<span class="nv-flag" title="Over its allowance · needs review">${FLAG}</span>` : ''}${withRoom ? `<span class="nv-rm">${esc(ROOM[n.room].name)} ›</span> ` : ''}<b>${esc(cat && os.length < optsOf(n).length ? taskLabel(n) : n.task)}</b></span>`}
@@ -3264,7 +3266,7 @@ function sowHtml(){
   const others = tasks.filter(isGC);
   const ords = new Set(orderLines().map(L => L.ord)).size;
   const prodRow = o => { const p = o.pick && CATALOG[o.pick], who = installerOf(o.of ? need(o.of) : o);
-    if(!p) return `<tr class="sow-off"><td class="sow-p"><div class="sow-pi"><span class="sow-lg sow-none" aria-hidden="true">${isGC(o) ? gcInit(o) : '—'}</span><span><b>${esc(o.of ? (o.opt || CAT_INFO[o.cat].label) : CAT_INFO[o.cat].label)}</b><i>${isGC(o) ? `Supplied by ${esc(who)} · not bought through Kai` : 'Product not chosen yet · bought through Kai later'}</i></span></div></td><td class="sow-m">${esc(o.opt && !o.of ? o.opt : '')}</td><td class="num">${esc(qtyText(o.cat, o.qty))}</td><td class="num sow-mu">—</td><td class="num sow-mu">${isGC(o) ? 'By contractor' : 'To come'}</td></tr>`;
+    if(!p) return `<tr class="sow-off"><td class="sow-p"><div class="sow-pi"><span class="sow-lg sow-none" aria-hidden="true">${isGC(o) ? HAT : '—'}</span><span><b>${esc(o.of ? (o.opt || CAT_INFO[o.cat].label) : CAT_INFO[o.cat].label)}</b><i>${isGC(o) ? `Supplied by ${esc(who)} · not bought through Kai` : 'Product not chosen yet · bought through Kai later'}</i></span></div></td><td class="sow-m">${esc(o.opt && !o.of ? o.opt : '')}</td><td class="num">${esc(qtyText(o.cat, o.qty))}</td><td class="num sow-mu">—</td><td class="num sow-mu">${isGC(o) ? 'By contractor' : 'To come'}</td></tr>`;
     const of = offerOf(o, p), b = buy(p, o.qty, of), sp = SUPPLIERS[of.sup];
     return `<tr><td class="sow-p"><div class="sow-pi"><span class="sow-lg">${sp.logo ? supLogo(of.sup) : esc(sp.mono || sp.name)}</span><span><b>${esc(p.name)}</b><i>${esc(qtyText(o.cat, o.qty))} · SKU ${esc(p.sku)} · Kai order · ${esc(sp.name)}</i></span></div></td><td class="sow-m">${esc(o.of ? (o.opt || '') : '')}</td><td class="num">${b.n}</td><td class="num">${money(of.price)}</td><td class="num"><b>${money(b.total)}</b></td></tr>`; };
   const rooms = ROOMS.map(r => { const ts = tasks.filter(n => n.room === r.id), lo = LABOR_ONLY.filter(t => t.room === r.id); if(!ts.length && !lo.length) return '';
@@ -3940,7 +3942,7 @@ function mdTile(n, x, y, t, you, ix){
   const tip = `${mdLabel(n)}${p ? ` · ${shortNm(p)}` : st === 'wait' ? '' : ' · no product yet'}`;
   return `<g class="md-ic ${st}" data-act="md-prod" data-id="${n.id}" data-ix="${ix == null ? '' : ix}" data-cat="${n.cat}" data-tk="${esc(tkOf(n))}" role="button" aria-label="${esc(tip)}"><title>${esc(tip)}</title>
     ${p && S.picks.st === 'gen' ? `<image class="md-run-im" href="${ART.product(p)}" x="${x}" y="${y}" width="${t}" height="${t}" preserveAspectRatio="xMidYMid slice"/>` : ''}${p && picksReady() ? `<image href="${ART.product(p)}" x="${x}" y="${y}" width="${t}" height="${t}" preserveAspectRatio="xMidYMid slice"/><rect class="md-fr" x="${x}" y="${y}" width="${t}" height="${t}"/>`
-      : isGC(n) && picksReady() ? `<rect class="md-gc" x="${x}" y="${y}" width="${t}" height="${t}"/><text class="md-gc-t" x="${x + t / 2}" y="${y + t / 2}" text-anchor="middle" dominant-baseline="central" font-size="${t * .34}">${gcInit(n)}</text>`
+      : isGC(n) && picksReady() ? `<rect class="md-gc" x="${x}" y="${y}" width="${t}" height="${t}"/><svg class="md-gc-i" x="${x + t * .2}" y="${y + t * .2}" width="${t * .6}" height="${t * .6}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">${HAT_P}</svg>`
       : `<rect class="md-plus" x="${x}" y="${y}" width="${t}" height="${t}"/><text class="md-plus-t" x="${x + t / 2}" y="${y + t / 2}" text-anchor="middle" dominant-baseline="central" font-size="${t * .62}">+</text>`}</g>`;   // demo: like the left panel's slot, + until a product, then its photo
 }
 
@@ -4103,7 +4105,7 @@ function mdRoomRows(final){
   return ROOMS.map(r => { const ts = firstPerTask(mdRoomNeeds(r.id).filter(n => !n.of)).sort((a, b) => ix.get(tkOf(a)) - ix.get(tkOf(b))); if(!ts.length) return '';
     return `<div class="mdp-r"><span class="mdp-rn">${esc(r.name)}</span><span class="mdp-ics">${ts.map(n => { const has = optsOf(n).some(o => o.pick);
       const gc = !has && isGC(n);
-      return `<i class="mdp-ic${final ? (has ? ' got' : gc ? ' gc' : ' miss') : ''}${has || gc ? '' : ' nopick'}${gc ? ' gcx' : ''}" data-ix="${ix.get(tkOf(n))}" title="${esc(n.task)}">${(o => o ? `<img class="mdp-im" src="${ART.product(CATALOG[o.pick])}" alt="">` : '')(optsOf(n).find(o => o.pick))}<span class="mdp-pl">${gc ? gcInit(n) : '+'}</span></i>`; }).join('')}</span></div>`; }).join('');   // like the plan: + until the run reaches it, then the product
+      return `<i class="mdp-ic${final ? (has ? ' got' : gc ? ' gc' : ' miss') : ''}${has || gc ? '' : ' nopick'}${gc ? ' gcx' : ''}" data-ix="${ix.get(tkOf(n))}" title="${esc(n.task)}${gc ? ` · supplied by ${esc(installerOf(n))}, not bought through Kai` : ''}">${(o => o ? `<img class="mdp-im" src="${ART.product(CATALOG[o.pick])}" alt="">` : '')(optsOf(n).find(o => o.pick))}<span class="mdp-pl">${gc ? HAT : '+'}</span></i>`; }).join('')}</span></div>`; }).join('');   // like the plan: + until the run reaches it, then the product
 }
 function mdRunHtml(){
   const T = taskCount(NEEDS);
