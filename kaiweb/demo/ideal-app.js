@@ -1539,7 +1539,6 @@ function edHtml(n){
           <span class="pgd-filter sec-hdr-dd" id="kxGc"><button type="button" class="pgd-filter-btn" data-act="kx-dd" aria-haspopup="listbox"><span>${esc(who)}</span>${KX_CAR}</button>
             <div class="pgd-filter-menu" role="listbox">${crews.map(c => `<button type="button" class="pgd-filter-item${c === who ? ' on' : ''}" role="option" aria-selected="${c === who}" data-act="kx-gc" data-v="${esc(c)}"><span class="pgd-filter-tick">✓</span><span>${esc(c)}</span></button>`).join('')}</div></span></div>
           ${t.desc ? `<div class="sec-taskdesc-copy"><span class="sec-taskcard-lbl">Description</span><div class="sec-taskcard-desc">${esc(t.desc)}</div></div>` : ''}</div></div></div>
-    <div class="pgd-details-sec">${kxSecHd('Task Photos', photos.length, 'photo', '<button type="button" class="sec-mod-add" data-act="ed-media">View all &amp; add</button>')}${kxPhotos(photos, false)}</div>
     ${kxNotes(notes, false)}
     <div class="sec-taskcard"><div class="sec-taskcard-section"><div class="sec-taskcard-options-hdr"><span class="sec-taskcard-lbl">Options</span><span class="sec-taskcard-lbl">Materials ${money0(mat)} · Labor ${money0(lab)}</span></div><div class="sec-taskcard-options">${cards}</div></div></div>
     ${kxAct('Task activity', acts)}
