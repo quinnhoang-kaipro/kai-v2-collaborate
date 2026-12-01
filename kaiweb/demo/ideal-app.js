@@ -470,7 +470,7 @@ function renderList(){
     // the photo slot: "+" until a product is chosen, then its photo (+N when the task takes more than one)
     const ps = picksReady() ? [...new Set(os.flatMap(withMore).map(x => x.pick).filter(Boolean))] : [];
     const gc = !ps.length && os.length && os.every(isGC) && picksReady();
-    const th = gc ? `<span class="nv-ph gc" title="Supplied by ${esc(installerOf(n))} · not bought through Kai">${gcInit(n)}</span>` : ps.length ? `<span class="nv-ph" title="${esc(ps.map(k => CATALOG[k].name).join(' · '))}"><img src="${ART.product(CATALOG[ps[0]])}" alt="">${ps.length > 1 ? `<b>+${ps.length - 1}</b>` : ''}</span>` : '<span class="nv-ph empty" title="No product yet" aria-hidden="true">+</span>';
+    const th = gc ? `<span class="nv-ph gc" title="Supplied by ${esc(installerOf(n))} · not bought through Kai">${gcInit(n)}</span>` : ps.length ? `<span class="nv-ph" title="${esc(ps.map(k => CATALOG[k].name).join(' · '))}"><img src="${ART.product(CATALOG[ps[0]])}" alt="">${ps.length > 1 ? `<b>+${ps.length - 1}</b>` : ''}</span>` : picksReady() && os.some(x => !x.pick && !isGC(x)) ? '<span class="nv-ph empty need" title="Needs a product" aria-hidden="true">+</span>' : '<span class="nv-ph empty" title="No product yet" aria-hidden="true">+</span>';   // after Kai shops, a task still missing a product calls for attention
     return `<button type="button" class="nv-task${th ? ' has-ph' : ''}${os.some(x => x.id === selId) ? ' on' : ''}${S.justSet && S.justSet === tkOf(n) ? ' just-set' : ''}" data-act="sel-need" data-id="${n.id}"${dAttr(dIds(os))}>${th}${dos.length > 1 ? `<span class="nv-dz">${dos.map(o => `<span class="nv-dzo" data-drop="${o.id}">${esc(optShort(o))}</span>`).join('')}</span>` : ''}
       ${cat && optOf(os) ? `<span class="nv-tn nv-tn2"><span class="nv-ln">${os.some(isOver) ? `<span class="nv-flag" title="Over its allowance · needs review">${FLAG}</span>` : ''}${withRoom ? `<span class="nv-rm">${esc(ROOM[n.room].name)} ›</span> ` : ''}<b>${esc(n.task)}</b></span><span class="nv-sub">${esc(optOf(os))}</span></span>`
         : `<span class="nv-tn">${os.some(isOver) ? `<span class="nv-flag" title="Over its allowance · needs review">${FLAG}</span>` : ''}${withRoom ? `<span class="nv-rm">${esc(ROOM[n.room].name)} ›</span> ` : ''}<b>${esc(cat && os.length < optsOf(n).length ? taskLabel(n) : n.task)}</b></span>`}
@@ -4103,7 +4103,7 @@ function mdRoomRows(final){
   return ROOMS.map(r => { const ts = firstPerTask(mdRoomNeeds(r.id).filter(n => !n.of)).sort((a, b) => ix.get(tkOf(a)) - ix.get(tkOf(b))); if(!ts.length) return '';
     return `<div class="mdp-r"><span class="mdp-rn">${esc(r.name)}</span><span class="mdp-ics">${ts.map(n => { const has = optsOf(n).some(o => o.pick);
       const gc = !has && isGC(n);
-      return `<i class="mdp-ic${final ? (has ? ' got' : gc ? ' gc' : ' miss') : ''}${has || gc ? '' : ' nopick'}${gc ? ' gcx' : ''}" data-ix="${ix.get(tkOf(n))}" title="${esc(n.task)}">${mdIcon(n.cat)}</i>`; }).join('')}</span></div>`; }).join('');
+      return `<i class="mdp-ic${final ? (has ? ' got' : gc ? ' gc' : ' miss') : ''}${has || gc ? '' : ' nopick'}${gc ? ' gcx' : ''}" data-ix="${ix.get(tkOf(n))}" title="${esc(n.task)}">${(o => o ? `<img class="mdp-im" src="${ART.product(CATALOG[o.pick])}" alt="">` : '')(optsOf(n).find(o => o.pick))}<span class="mdp-pl">${gc ? gcInit(n) : '+'}</span></i>`; }).join('')}</span></div>`; }).join('');   // like the plan: + until the run reaches it, then the product
 }
 function mdRunHtml(){
   const T = taskCount(NEEDS);

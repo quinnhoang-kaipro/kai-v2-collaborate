@@ -4363,3 +4363,17 @@ img.sup-logo.sup-fd,img.sup-logo.sup-fer{zoom:.5}   /* half of whatever size the
 .mvu span:last-child{font-size:11.5px;color:var(--t3)}
 .mvm .mvp .mvs-x{opacity:0;transition:opacity .15s}
 .mvm .mvp:hover .mvs-x,.mvm .mvs-x:focus-visible{opacity:1}
+/* Shopping window: + squares like the floor plan, filling with the product photo as the run reaches them */
+.mdp-ic{position:relative;overflow:hidden;width:34px;height:34px;border:1px solid var(--stroke);background:var(--app-bg);color:var(--t3)}
+.mdp-ic .mdp-pl{font-size:17px;font-weight:300;line-height:1;transition:opacity .3s}
+.mdp-ic .mdp-im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.mdp-ic.got{border:1px solid var(--stroke);background:var(--app-bg);color:var(--t3)}
+.mdp-ic.got .mdp-im{opacity:1}
+.mdp-ic.got .mdp-pl{opacity:0}
+.mdp-ic.now{background:var(--accent);border:1px solid var(--ink);color:var(--ink)}
+.mdp-ic.miss{border:1px dashed var(--error);color:var(--error);background:var(--error-fill)}
+.mdp-ic.gc,.mdp-ic.gcx{background:var(--sunken);border:1px solid var(--sunken-deep);color:var(--t2)}
+.mdp-ic.gc .mdp-pl,.mdp-ic.gcx .mdp-pl{font-family:var(--mono);font-size:10px;font-weight:700}
+/* left panel: a task that still needs a product after Kai shops */
+.nv-ph.empty.need{background:var(--error-fill,#FBEAE7);border-color:#E9B8B0;color:var(--error,#C0443A)}
+.nv-task:hover .nv-ph.empty.need{border-color:var(--error,#C0443A);color:var(--error,#C0443A)}
