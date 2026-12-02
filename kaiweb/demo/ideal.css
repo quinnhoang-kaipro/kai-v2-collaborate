@@ -3405,7 +3405,6 @@ span.q-tr-ck{cursor:default}
 .md-start h2{font-size:28px}
 .md-start .md-money{margin:18px 0 6px;max-width:520px}
 .md-srcb{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:11px 0;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke);text-align:left;font-size:13px}
-.md-srcb:hover{background:var(--sunken-lift)}
 .md-srcb svg{margin-left:auto;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5}
 .md-start .pk-src{margin-top:10px}
 .md-acts{display:flex;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
