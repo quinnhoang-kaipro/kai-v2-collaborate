@@ -1461,7 +1461,8 @@ function paneTitle(full){
 function pageBoardHtml(needs){
   const p = S.ref.page, nm = PAGES[p];
   const solo = tabPageOn();
-  const body = solo ? scopePageHtml(needs) : p === 'scope' ? pgScope(needs) : p === 'documents' ? pgDocs() : pgOverview();
+  const body = solo || p === 'scope' ? scopePageHtml(needs) :   // demo: Scope looks the same as a tab or beside Shop
+    p === 'documents' ? pgDocs() : pgOverview();
   const hd = `${solo || (p !== 'scope' && p !== 'documents') ? `<h2 class="pane-t">${nm}</h2>` : paneTitle(S.ref.full)}${solo ? `<span class="pane-m">Scope V3 · approved · ${esc(JOB.stage)}</span>` : ''}
     <span class="sp"></span>${solo ? '' : (S.ref.full ? '<button type="button" class="btn" data-act="ref-full">← Back to products</button>' : '<button type="button" class="lnk" data-act="ref-full">⤢ Full view</button>') + '<button type="button" class="x" data-act="pg-close" aria-label="Close" title="Close">×</button>'}`;
   return `<aside class="board is-page${S.ref.full ? ' full' : ''}" aria-label="${nm}, beside the shelf">${S.ref.full ? '' : '<div class="board-grip" data-grip title="Drag to make it wider or narrower"></div>'}
@@ -2439,6 +2440,7 @@ function pkBarHtml(){
     : `<button type="button" class="sb-pk" data-act="pk-refresh" title="New selections for just the tasks whose scope changed · about ${PK_REF_MIN} min"><b>${ch} ${ch === 1 ? 'task' : 'tasks'} changed</b> since selections · Refresh</button>`;
 }
 function shopBarHtml(){
+  return '';   // demo: no bottom bar; Review order is in the top bar
   if(!picksReady() || $('#shop').classList.contains('q-mode')) return '';
   const all = NEEDS, got = all.filter(n => n.pick).length, pct = Math.round(got / all.length * 100);
   const todo = firstPerTask(all.filter(n => !n.pick && !isGC(n))), rid = S.sel.kind === 'room' && S.sel.room !== 'all' ? S.sel.room : null;
@@ -4194,6 +4196,11 @@ function mdPaintRun(){
     el.classList.toggle('got', i < done); el.classList.toggle('now', i === done); el.classList.toggle('miss', i < done && el.classList.contains('nopick')); });
 }
 window.addEventListener('resize', () => { if(document.getElementById('mdPop')) mdPopRender(); });
+// Kai's done window: a click anywhere outside the card closes it, and that click still does its job
+document.addEventListener('click', e => {
+  if(MD.pop !== 'done' || !document.getElementById('mdPop') || (e.target.closest && e.target.closest('#mdPop .mdp'))) return;
+  MD.pop = null; MD.popMore = false; mdPopRender();
+}, true);
 
 /* ── Clicks ── */
 document.addEventListener('click', e => {

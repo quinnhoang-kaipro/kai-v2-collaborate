@@ -4874,3 +4874,15 @@ img.sup-logo.sup-fd,img.sup-logo.sup-fer{zoom:.5}   /* half of whatever size the
 .kj .kj-hd{flex-direction:row;align-items:center;justify-content:space-between;padding:16px 14px}
 .kj .kj-hd .pgd-title{font-size:18px}
 .kj .kj-tot{font-family:var(--display);font-size:18px;font-weight:700;color:var(--ink)}
+/* Scope beside Shop: the same page, its table trimmed to the columns that fit */
+.board.is-page:not(.full) .kj .pgd{padding:16px 16px 40px;gap:16px}
+@container tklist (max-width: 760px){
+  .kj .pgd-tk-row,.kj .pgd-tk-head,.kj .pgd-tk-line{grid-template-columns:minmax(0,2fr) minmax(70px,1fr) 34px minmax(64px,.7fr) minmax(70px,.8fr)}
+  .kj .pgd-tk-row>:nth-child(2),.kj .pgd-tk-head>:nth-child(2),.kj .pgd-tk-line>:nth-child(2),
+  .kj .pgd-tk-row>:nth-child(4),.kj .pgd-tk-head>:nth-child(4),.kj .pgd-tk-line>:nth-child(4){display:none}
+}
+@container tklist (max-width: 520px){
+  .kj .pgd-tk-row,.kj .pgd-tk-head,.kj .pgd-tk-line{grid-template-columns:minmax(0,1fr) 34px 78px}
+  .kj .pgd-tk-row>:nth-child(3),.kj .pgd-tk-head>:nth-child(3),.kj .pgd-tk-line>:nth-child(3),
+  .kj .pgd-tk-row>:nth-child(6),.kj .pgd-tk-head>:nth-child(6),.kj .pgd-tk-line>:nth-child(6){display:none}
+}
