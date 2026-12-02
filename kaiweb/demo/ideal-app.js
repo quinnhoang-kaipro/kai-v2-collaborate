@@ -1467,10 +1467,55 @@ function pageBoardHtml(needs){
   return `<aside class="board is-page${S.ref.full ? ' full' : ''}" aria-label="${nm}, beside the shelf">${S.ref.full ? '' : '<div class="board-grip" data-grip title="Drag to make it wider or narrower"></div>'}
     <div class="board-hd">${hd}</div><div class="board-pg pg-${p}">${body}</div></aside>`;
 }
+/* Demo: the whole job on the Scope tab, laid out like the KaiWeb prototype's Scope tab: title and total,
+   scope notes, then each room as a table: task rows, their product and labor lines, and their notes. */
+const KJ_FLAG = '<svg viewBox="-1.6 -1.6 25.2 29.2" aria-hidden="true"><path d="M0.5 0V26"></path><path d="M20.5 9.63135L0.5 17V1L20.5 9.63135Z"></path></svg>';
+const KJ_TIE = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 1.5v5.2a1.3 1.3 0 0 0 1.3 1.3H9"></path><path d="M7.2 6.2 9 8l-1.8 1.8"></path></svg>';
+const KJ_LGD = '<span class="files-lgd"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h2.4l1-1.6h5.2l1 1.6H14v8H2z"></path><circle cx="8" cy="8.4" r="2.2"></circle></svg><i>/</i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h7.5L13 5v8.5H3z"></path><path d="M5.2 6.6h5.6M5.2 9.2h5.6M5.2 11.8h3.4"></path></svg></span>';
+const KJ_NOTES = () => [['SP', 'Owner wants every room photographed before and after, not just the ones with work. Added to the capture list.', 'Mar 9'], ...Object.values(ROOM_NOTES).flat()];
+let KJ_NI = 0;
+function kjJob(){
+  const pk = picksReady(), tAmt = t => (pk ? optsOf(t).reduce((a, o) => a + needTotal(o), 0) : 0) + (LABOR[t.id] || 0);   // products only once Kai has shopped
+  const tasksOf = rid => firstPerTask(NEEDS.filter(n => n.room === rid && !n.of));
+  const total = ROOMS.reduce((a, r) => a + tasksOf(r.id).reduce((x, t) => x + tAmt(t), 0), 0) + LO_SUM();
+  const notes = KJ_NOTES(), ni = ((KJ_NI % notes.length) + notes.length) % notes.length, nt = notes[ni];
+  const who = k => TEAM[k] ? TEAM[k].name : k;
+  const line = (logo, mod, qty, rate, cost) => `<div class="pgd-tk-line"><span class="pgd-ln-nm">${logo}</span><span class="pgd-tk-mod">${mod || ''}</span><span></span><span></span><span class="pgd-tk-qty">${qty}</span><span class="pgd-tk-rate">${rate}</span><span class="pgd-tk-cost">${cost}</span></div>`;
+  const lab = (qty, rate, cost) => line(`<span class="pgd-ln-flat"><span class="pgd-ty is-lab"><span class="pgd-lab-tie">${KJ_TIE}</span>Labor</span></span>`, '', qty, rate, cost);
+  const prod = (o, withMatch) => { const p = CATALOG[o.pick], of = offerOf(o, p), b = buy(p, o.qty, of), sp = SUPPLIERS[of.sup];
+    return line(`<span class="pgd-ln-nav" data-act="detail" data-sku="${p.sku}" data-id="${o.id}" title="See this product"><span class="pgd-ty"><span class="sup-sq">${sp.logo ? `<img src="${sp.logo}" alt="${esc(sp.name)}">` : esc(sp.mono || '')}</span></span>${esc(p.name)}</span>`, '', b.n, money(of.price), money(b.total)); };
+  const row = (t, opts, pre) => { const gc = installerOf(t), over = isOver(t), os = opts || optsOf(t), lb = opts ? 0 : (LABOR[t.id] || 0), ph = mvItems().filter(x => x.n && tkOf(x.n) === tkOf(t)).length, ns = notesFor([t]);
+    const st = TASK_ST[tkOf(t)] === 'In progress' ? 's-inprogress' : 's-ready', stt = TASK_ST[tkOf(t)] || 'Not started';
+    const amt = opts ? os.reduce((a, o) => a + (pk ? needTotal(o) : 0), 0) : tAmt(t);
+    const hasLines = (pk && os.flatMap(withMore).some(o => o.pick)) || lb || (ns.length && !opts);
+    return `<div class="pgd-tk-rowwrap${hasLines ? '' : ' kj-nol'}"><div class="pgd-tk-row${over ? ' is-flagbar' : ''} is-open" data-act="sel-need" data-id="${t.id}">
+      <span class="pgd-tk-name">${over ? `<span class="pgd-tk-flag" title="Over its allowance">${KJ_FLAG}</span>` : '<span class="pgd-tk-flagpad"></span>'}<span class="pgd-tk-status task-status is-iconly ${st}" title="${esc(stt)}"></span><span class="pgd-tk-nav">${pre ? `<span class="kj-pre">${esc(pre)} ›</span> ` : ''}${esc(t.task)}</span></span>
+      <span class="pgd-tk-mod">${isGC(t) ? `<span class="pgd-modtag">Contractor supplied</span>` : ''}</span><span class="pgd-tk-gc${gc === 'Unassigned' ? ' is-none is-flagged' : ''}">${esc(gc)}</span>
+      <span class="pgd-tk-files"><button type="button" class="pgd-tk-ct${ph ? '' : ' is-none'}" data-act="ed-media">${ph}</button><i>/</i><button type="button" class="pgd-tk-ct${ns.length ? '' : ' is-none'}">${ns.length}</button></span>
+      <span class="pgd-tk-qty">—</span><span class="pgd-tk-rate">—</span><span class="pgd-tk-cost">${money(amt)}</span></div>
+      <div class="pgd-tk-lines">${pk ? os.flatMap(withMore).filter(o => o.pick).map(o => prod(o, !opts)).join('') : ''}${lb ? lab(1, money(lb), money(lb)) : ''}
+        ${ns.length && !opts ? `<div class="pgd-tk-notes">${ns.map(x => `<div class="pgd-tk-note is-internal"><span class="pgd-tk-note-by">${esc(who(x.who))}</span><span class="pgd-tk-note-when">${esc(x.when || '')}</span><span class="dw-note-vis-tag is-internal">Internal</span><span class="pgd-tk-note-txt">${esc(x.text)}</span></div>`).join('')}</div>` : ''}</div></div>`; };
+  const loRow = t => `<div class="pgd-tk-rowwrap"><div class="pgd-tk-row is-open"><span class="pgd-tk-name"><span class="pgd-tk-flagpad"></span><span class="pgd-tk-status task-status is-iconly s-ready"></span><span class="pgd-tk-nav">${esc(t.task)}</span></span>
+      <span class="pgd-tk-mod"><span class="pgd-modtag">Labor only</span></span><span class="pgd-tk-gc">${esc(t.crew)}</span><span class="pgd-tk-files"><button type="button" class="pgd-tk-ct is-none">0</button><i>/</i><button type="button" class="pgd-tk-ct is-none">0</button></span>
+      <span class="pgd-tk-qty">—</span><span class="pgd-tk-rate">—</span><span class="pgd-tk-cost">${money(t.labor)}</span></div><div class="pgd-tk-lines">${lab(1, money(t.labor), money(t.labor))}</div></div>`;
+  const head = `<div class="pgd-tk-head"><span>Task</span><span>Modifier</span><span>Contractor</span><span class="num">${KJ_LGD}</span><span class="num">Qty</span><span class="num">Unit price</span><span class="num">Amount</span></div>`;
+  const grp = r => { const ts = tasksOf(r.id), lo = LABOR_ONLY.filter(t => t.room === r.id); if(!ts.length && !lo.length) return '';
+    const amt = ts.reduce((a, t) => a + tAmt(t), 0) + LO_SUM(lo), ph = mvItems().filter(x => x.r === r.id).length, nn = ts.reduce((a, t) => a + notesFor([t]).length, 0) + (ROOM_NOTES[r.id] || []).length;
+    return `<div class="pgd-details-sec"><div class="pgd-sec-hd"><button type="button" class="pgd-scope-grp" data-act="sel-room" data-room="${r.id}"><span class="pgd-scope-grp-name">${esc(r.name)}</span><span class="pgd-scope-grp-go">›</span></button>
+      <span class="pgd-scope-grp-meta">${ts.length + lo.length} tasks<span class="pgd-scope-dot">·</span><button type="button" class="pgd-scope-grp-notes" data-act="ed-media">${ph} photos</button><span class="pgd-scope-dot">·</span><button type="button" class="pgd-scope-grp-notes">${nn} notes</button><span class="pgd-scope-dot">·</span><b class="pgd-scope-grp-amt">${money(amt)}</b></span></div>
+      <div class="pgd-tk-list">${head}${ts.map(t => row(t)).join('')}${lo.map(loRow).join('')}</div></div>`; };
+  return `<div class="kj"><div class="pgd">
+    <div class="pgd-hdr-box kj-hd"><span class="pgd-title">${esc(JOB.name)} Scope</span><b class="kj-tot num">${money(total)}</b></div>
+    <div class="pgd-hdr-box sec-tasknotes pgd-groupnotes"><div class="pgd-sec-hd"><div class="pgd-details-title">Scope notes <span class="sec-mod-count is-static">${notes.length}</span></div>
+      <div class="pgd-sec-hd-r"><div class="note-step"><button type="button" data-act="kj-note" data-d="-1" aria-label="Previous note"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M6.5 1.5 3 5l3.5 3.5"></path></svg></button><span>${ni + 1}<i>/</i>${notes.length}</span><button type="button" data-act="kj-note" data-d="1" aria-label="Next note"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 1.5 7 5l-3.5 3.5"></path></svg></button></div></div></div>
+      <div class="dw-note is-internal is-open"><div class="dw-note-meta"><span class="dw-note-who">${esc(who(nt[0]))}</span><span class="dw-note-when">${esc(nt[2])}</span></div><div class="dw-note-body">${esc(nt[1])}</div><div class="dw-note-src is-group"><span class="dw-note-vis-tag is-internal">Internal</span></div></div></div>
+    ${ROOMS.map(grp).join('')}</div></div>`;
+}
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-act="kj-note"]'); if(!t) return; e.stopPropagation(); KJ_NI += +t.dataset.d; renderWork(); });
 /* The Scope tab: the task picked in the panel, or every task (a room's lit). */
 function scopePageHtml(needs){
   if(S.sel.kind === 'room' && S.sel.room && S.sel.room !== 'all' && ROOM[S.sel.room]) return edGroupHtml(S.sel.room);   // demo: a room → its group page
-  if(S.sel.kind !== 'need') return pgScope(needs, true);   // demo: no Kai shopping card on Scope; that lives in Shop
+  if(S.sel.kind !== 'need') return kjJob();   // demo: the whole job, like the KaiWeb prototype's Scope tab
   return edHtml(needs[0]);   // demo: KaiWeb's Editor layout
   const n = needs[0], r = ROOM[n.room], p = n.pick && CATALOG[n.pick], lab = LABOR[n.id], notes = notesFor([n]);
   const o = p && offerOf(n, p), b = p && buy(p, n.qty, o);
@@ -4086,7 +4131,6 @@ function mdStartHtml(){
   const chk = (ok, txt) => `<li class="${ok ? 'ok' : 'warn'}"><span>${ok ? '✓' : '!'}</span>${txt}</li>`;
   const how = [shipOn() ? 'Delivery' : '', pickOn() ? (shipOn() ? 'in store' : 'In store') : ''].filter(Boolean).join(' + ');
   return `<section class="pk-card md-start">
-    <span class="pk-k">Scope · ${T} approved tasks</span>
     <h2>Let Kai handle the shopping</h2>
     <p>Kai picks every product from your measurements and the ${esc(TEMPLATE_NAME)} template, checking price, stock and lead time. Nothing is bought until you approve.</p>
     <p class="md-scope">Current scope <b>${money0(NEEDS.reduce((a, n) => a + (LABOR[n.id] || 0), 0) + LO_SUM())}</b> <span>of ${money0(JOB_BUDGET)} budget</span></p>
