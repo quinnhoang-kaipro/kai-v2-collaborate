@@ -4886,3 +4886,6 @@ img.sup-logo.sup-fd,img.sup-logo.sup-fer{zoom:.5}   /* half of whatever size the
   .kj .pgd-tk-row>:nth-child(3),.kj .pgd-tk-head>:nth-child(3),.kj .pgd-tk-line>:nth-child(3),
   .kj .pgd-tk-row>:nth-child(6),.kj .pgd-tk-head>:nth-child(6),.kj .pgd-tk-line>:nth-child(6){display:none}
 }
+/* Scope narrowed to a contractor, department or product type: what it is, above its name */
+.kj .kj-ttl{display:flex;flex-direction:column;gap:3px;min-width:0}
+.kj .kj-k{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}

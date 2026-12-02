@@ -167,8 +167,8 @@ const withMore = n => [n, ...(n.more || [])];
 const hostOf = n => n && n.xof ? need(n.xof) : n;
 function mkMore(n, sku, qty){ return {id: `${n.id}~${sku}`, xof: n.id, of: n.of || n.id, cat: n.cat, room: n.room, task: n.task, opt: n.opt, desc: n.desc, fit: n.fit, src: n.src,
   pick: sku, qty, planQty: n.planQty, backups: [], sub: null, subNote: ''}; }
-const selNeeds = () => S.sel.kind === 'need' ? [need(S.sel.id)] : S.sel.kind === 'room' ? NEEDS.filter(n => S.sel.room === 'all' || n.room === S.sel.room) : S.sel.kind === 'dept' ? NEEDS.filter(n => DEPT[n.cat] === S.sel.dept) : NEEDS.filter(n => n.cat === S.sel.cat);
-const stackSel = () => S.sel.kind === 'room' || S.sel.kind === 'dept';   // a room or a department: every item stacked
+const selNeeds = () => S.sel.kind === 'need' ? [need(S.sel.id)] : S.sel.kind === 'room' ? NEEDS.filter(n => S.sel.room === 'all' || n.room === S.sel.room) : S.sel.kind === 'dept' ? NEEDS.filter(n => DEPT[n.cat] === S.sel.dept) : S.sel.kind === 'crew' ? NEEDS.filter(n => crew(n) === S.sel.crew) : NEEDS.filter(n => n.cat === S.sel.cat);
+const stackSel = () => S.sel.kind === 'room' || S.sel.kind === 'dept' || S.sel.kind === 'crew';   // a room or a department: every item stacked
 const exclSet = cat => S.excl[cat] || (S.excl[cat] = new Set());
 const inclNeeds = () => S.sel.kind === 'need' ? selNeeds() : selNeeds().filter(n => !exclSet(n.cat).has(n.id));
 const unitWord = (cat, n) => { const i = CAT_INFO[cat]; const w = i.unit === 'ea' ? i.packName : i.unit === 'gal' ? 'gallon' : i.unit; return plural(w, n); };
@@ -499,8 +499,8 @@ function renderList(){
     crews.forEach(c => {
       const all = NEEDS.filter(n => crew(n) === c), ns = all.filter(pass), lo = LABOR_ONLY.filter(t => t.crew === c), los = lo.filter(loPass); if(!ns.length && !los.length) return;
       const fst = lead; lead = false;
-      const o = isOpen('l:' + c, ns, fst || !!q);
-      body += `<section class="nv-grp${o ? '' : ' shut'}">${head('l:' + c, o, esc(c), taskCount(all) + lo.length, all.reduce((a, n) => a + (LABOR[n.id] || 0), 0) + LO_SUM(lo), `data-act="nv-tog" data-k="l:${esc(c)}" data-o="${o ? 1 : 0}"`)}
+      const crewOn = S.sel.kind === 'crew' && S.sel.crew === c, o = isOpen('l:' + c, ns, fst || crewOn || !!q);
+      body += `<section class="nv-grp${o ? '' : ' shut'}">${head('l:' + c, o, esc(c), taskCount(all) + lo.length, all.reduce((a, n) => a + (LABOR[n.id] || 0), 0) + LO_SUM(lo), `data-act="sel-crew" data-crew="${esc(c)}" title="Every ${esc(c)} task together"`, crewOn ? ' on' : '')}
         ${o ? firstPerTask(ns).map(n => task(n, true)).join('') + los.map(t => loRow(t, true)).join('') : ''}</section>`;
     });
     sum = ['All labor', 'Labor cost', NEEDS.reduce((a, n) => a + (LABOR[n.id] || 0), 0) + LO_SUM()];
@@ -509,14 +509,14 @@ function renderList(){
     depts.forEach(d => {
       const all = NEEDS.filter(n => DEPT[n.cat] === d), ns = all.filter(pass); if(!ns.length) return;
       const fst = lead; lead = false;
-      const typeOn = gq ? DEPT[gCat] === d : S.sel.kind === 'type' && DEPT[S.sel.cat] === d, o = isOpen('d:' + d, ns, fst || typeOn || !!q);
+      const typeOn = gq ? DEPT[gCat] === d : S.sel.kind === 'type' && DEPT[S.sel.cat] === d, deptOn = S.sel.kind === 'dept' && S.sel.dept === d, o = isOpen('d:' + d, ns, fst || typeOn || deptOn || !!q);
       let inner = '';
       if(o) CAT_ORDER.filter(c => DEPT[c] === d && ns.some(n => n.cat === c)).forEach((c, ci) => {
         const cn = ns.filter(n => n.cat === c), cAll = all.filter(n => n.cat === c), on = gq ? gCat === c : S.sel.kind === 'type' && S.sel.cat === c, co = isOpen('c:' + c, cn, (fst && ci === 0) || on || !!q);
         inner += `<div class="nv-set${co ? '' : ' shut'}"><div class="nv-sh${on ? ' on' : ''}" data-act="sel-type" data-cat="${c}" data-type-row><button type="button" class="nv-gn" data-act="sel-type" data-cat="${c}" title="${taskCount(cAll) > 1 ? `Shop ${esc(CAT_INFO[c].label.toLowerCase())} for these ${taskCount(cAll)} tasks at once` : `Shop ${esc(CAT_INFO[c].label.toLowerCase())}`}"><b>${esc(CAT_INFO[c].label)}</b><i>${cnt(taskCount(cAll), 'task')}</i></button><span class="nv-gamt num">${amt(cAll.reduce((a, n) => a + matOf(n), 0))}</span>${car('c:' + c, co)}</div>
           ${co ? firstPerTask(cn).map(n => task(n, true, c)).join('') : ''}</div>`;
       });
-      body += `<section class="nv-grp${o ? '' : ' shut'}">${head('d:' + d, o, esc(d), taskCount(all), all.reduce((a, n) => a + matOf(n), 0), `data-act="nv-tog" data-k="d:${esc(d)}" data-o="${o ? 1 : 0}"`)}${inner}</section>`;
+      body += `<section class="nv-grp${o ? '' : ' shut'}">${head('d:' + d, o, esc(d), taskCount(all), all.reduce((a, n) => a + matOf(n), 0), `data-act="sel-dept" data-dept="${esc(d)}" title="Every ${esc(d)} task together"`, deptOn ? ' on' : '')}${inner}</section>`;
     });
     sum = ['All materials', 'Materials cost', NEEDS.reduce((a, n) => a + matOf(n), 0)];
   }
@@ -967,8 +967,21 @@ function deptHtml(){
   const foot = `<div class="rm-foot">${nx ? `<button type="button" class="btn" data-act="sel-dept" data-dept="${esc(nx)}">Next: ${esc(nx)} →</button>` : `<button type="button" class="btn pri" data-act="screen" data-v="review">Review order →</button>`}</div>`;
   return `${head}<div class="roomv">${cats.map(sec).join('') || `<div class="nb-empty">Nothing in ${esc(d)} matches “${fl}”. <button class="link" data-act="filter" data-v="all">Show everything</button></div>`}${foot}</div>`;
 }
+function crewHtml(){   // demo: every task one contractor installs, room by room
+  const c = S.sel.crew, scope = NEEDS.filter(n => crew(n) === c), shown = scope.filter(listFilter);
+  const chosen = scope.filter(n => n.pick).length, total = scope.reduce((a, n) => a + needTotal(n), 0);
+  const fl = {todo: 'Needs product', changed: 'Needs review'}[S.filter];
+  const head = `<div class="shelf-hd cmp rm-stick"><div><h2>${shopFor(esc(c))}</h2><div class="shelf-sub"><span>${chosen} of ${scope.length} chosen</span>${pkAt()}</div>${pgTot(total)}</div>${hdSrc()}</div>
+    ${fl ? bannerHtml('info', IC.search, `Showing ${fl} only`, `${shown.length} of ${scope.length} items`, '<button class="btn" data-act="filter" data-v="all">Show everything</button>') : ''}`;
+  const sec = r => { const all = scope.filter(n => n.room === r.id), ns = all.filter(listFilter); if(!ns.length) return '';
+    return `<div class="rm" data-room="${r.id}"><div class="rm-hd"><h3>${esc(r.name)}</h3><span>${all.filter(n => n.pick).length} of ${all.length} chosen</span>${secTot(all)}</div>${taskBlocks(ns)}</div>`; };
+  const crews = [...new Set(NEEDS.map(crew))], nx = crews[crews.indexOf(c) + 1];
+  const foot = `<div class="rm-foot">${nx ? `<button type="button" class="btn" data-act="sel-crew" data-crew="${esc(nx)}">Next: ${esc(nx)} →</button>` : `<button type="button" class="btn pri" data-act="screen" data-v="review">Review order →</button>`}</div>`;
+  return `${head}<div class="roomv">${ROOMS.map(sec).join('') || `<div class="nb-empty">Nothing for ${esc(c)} matches “${fl}”. <button class="link" data-act="filter" data-v="all">Show everything</button></div>`}${foot}</div>`;
+}
 function roomHtml(){
   if(S.sel.kind === 'dept') return deptHtml();
+  if(S.sel.kind === 'crew') return crewHtml();
   if(S.sel.room === 'all' && S.pv === 'materials') return allTypesHtml();
   const rid = S.sel.room, isAll = rid === 'all', rooms = isAll ? ROOMS : [ROOM[rid]];
   const scope = NEEDS.filter(n => isAll || n.room === rid), shown = scope.filter(listFilter);
@@ -1476,9 +1489,16 @@ const KJ_LGD = '<span class="files-lgd"><svg viewBox="0 0 16 16" aria-hidden="tr
 const KJ_NOTES = () => [['SP', 'Owner wants every room photographed before and after, not just the ones with work. Added to the capture list.', 'Mar 9'], ...Object.values(ROOM_NOTES).flat()];
 let KJ_NI = 0;
 function kjJob(){
-  const pk = picksReady(), tAmt = t => (pk ? optsOf(t).reduce((a, o) => a + needTotal(o), 0) : 0) + (LABOR[t.id] || 0);   // products only once Kai has shopped
-  const tasksOf = rid => firstPerTask(NEEDS.filter(n => n.room === rid && !n.of));
-  const total = ROOMS.reduce((a, r) => a + tasksOf(r.id).reduce((x, t) => x + tAmt(t), 0), 0) + LO_SUM();
+  /* demo: a contractor, department or product type picked in the left panel narrows this same page.
+     A department or type shows only its products; a contractor shows its tasks whole, labor included. */
+  const sl = S.sel, F = sl.kind === 'crew' ? {name: sl.crew, k: 'Contractor', keep: t => crew(t) === sl.crew, lo: t => t.crew === sl.crew}
+    : sl.kind === 'dept' ? {name: sl.dept, k: 'Department', opts: t => optsOf(t).filter(o => DEPT[o.cat] === sl.dept)}
+    : sl.kind === 'type' && CAT_INFO[sl.cat] ? {name: CAT_INFO[sl.cat].label, k: 'Product type', opts: t => optsOf(t).filter(o => o.cat === sl.cat)} : null;
+  const pk = picksReady(), tAmt0 = t => (pk ? optsOf(t).reduce((a, o) => a + needTotal(o), 0) : 0) + (LABOR[t.id] || 0);   // products only once Kai has shopped
+  const tAmt = t => F && F.opts ? (pk ? F.opts(t).reduce((a, o) => a + needTotal(o), 0) : 0) : tAmt0(t);
+  const tasksOf = rid => firstPerTask(NEEDS.filter(n => n.room === rid && !n.of)).filter(t => !F || (F.keep ? F.keep(t) : F.opts(t).length));
+  const loOf = rid => LABOR_ONLY.filter(t => t.room === rid && (!F || (F.lo && F.lo(t))));
+  const total = ROOMS.reduce((a, r) => a + tasksOf(r.id).reduce((x, t) => x + tAmt(t), 0) + LO_SUM(loOf(r.id)), 0);
   const notes = KJ_NOTES(), ni = ((KJ_NI % notes.length) + notes.length) % notes.length, nt = notes[ni];
   const who = k => TEAM[k] ? TEAM[k].name : k;
   const line = (logo, mod, qty, rate, cost) => `<div class="pgd-tk-line"><span class="pgd-ln-nm">${logo}</span><span class="pgd-tk-mod">${mod || ''}</span><span></span><span></span><span class="pgd-tk-qty">${qty}</span><span class="pgd-tk-rate">${rate}</span><span class="pgd-tk-cost">${cost}</span></div>`;
@@ -1500,16 +1520,16 @@ function kjJob(){
       <span class="pgd-tk-mod"><span class="pgd-modtag">Labor only</span></span><span class="pgd-tk-gc">${esc(t.crew)}</span><span class="pgd-tk-files"><button type="button" class="pgd-tk-ct is-none">0</button><i>/</i><button type="button" class="pgd-tk-ct is-none">0</button></span>
       <span class="pgd-tk-qty">—</span><span class="pgd-tk-rate">—</span><span class="pgd-tk-cost">${money(t.labor)}</span></div><div class="pgd-tk-lines">${lab(1, money(t.labor), money(t.labor))}</div></div>`;
   const head = `<div class="pgd-tk-head"><span>Task</span><span>Modifier</span><span>Contractor</span><span class="num">${KJ_LGD}</span><span class="num">Qty</span><span class="num">Unit price</span><span class="num">Amount</span></div>`;
-  const grp = r => { const ts = tasksOf(r.id), lo = LABOR_ONLY.filter(t => t.room === r.id); if(!ts.length && !lo.length) return '';
+  const grp = r => { const ts = tasksOf(r.id), lo = loOf(r.id); if(!ts.length && !lo.length) return '';
     const amt = ts.reduce((a, t) => a + tAmt(t), 0) + LO_SUM(lo), ph = mvItems().filter(x => x.r === r.id).length, nn = ts.reduce((a, t) => a + notesFor([t]).length, 0) + (ROOM_NOTES[r.id] || []).length;
     return `<div class="pgd-details-sec"><div class="pgd-sec-hd"><button type="button" class="pgd-scope-grp" data-act="sel-room" data-room="${r.id}"><span class="pgd-scope-grp-name">${esc(r.name)}</span><span class="pgd-scope-grp-go">›</span></button>
       <span class="pgd-scope-grp-meta">${ts.length + lo.length} tasks<span class="pgd-scope-dot">·</span><button type="button" class="pgd-scope-grp-notes" data-act="ed-media">${ph} photos</button><span class="pgd-scope-dot">·</span><button type="button" class="pgd-scope-grp-notes">${nn} notes</button><span class="pgd-scope-dot">·</span><b class="pgd-scope-grp-amt">${money(amt)}</b></span></div>
-      <div class="pgd-tk-list">${head}${ts.map(t => row(t)).join('')}${lo.map(loRow).join('')}</div></div>`; };
+      <div class="pgd-tk-list">${head}${ts.map(t => row(t, F && F.opts ? F.opts(t) : undefined)).join('')}${lo.map(loRow).join('')}</div></div>`; };
   return `<div class="kj"><div class="pgd">
-    <div class="pgd-hdr-box kj-hd"><span class="pgd-title">${esc(JOB.name)} Scope</span><b class="kj-tot num">${money(total)}</b></div>
-    <div class="pgd-hdr-box sec-tasknotes pgd-groupnotes"><div class="pgd-sec-hd"><div class="pgd-details-title">Scope notes <span class="sec-mod-count is-static">${notes.length}</span></div>
+    <div class="pgd-hdr-box kj-hd">${F ? `<span class="kj-ttl"><span class="kj-k">${F.k} · ${esc(JOB.name)}</span><span class="pgd-title">${esc(F.name)}</span></span>` : `<span class="pgd-title">${esc(JOB.name)} Scope</span>`}<b class="kj-tot num">${money(total)}</b></div>
+    ${F ? '' : `<div class="pgd-hdr-box sec-tasknotes pgd-groupnotes"><div class="pgd-sec-hd"><div class="pgd-details-title">Scope notes <span class="sec-mod-count is-static">${notes.length}</span></div>
       <div class="pgd-sec-hd-r"><div class="note-step"><button type="button" data-act="kj-note" data-d="-1" aria-label="Previous note"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M6.5 1.5 3 5l3.5 3.5"></path></svg></button><span>${ni + 1}<i>/</i>${notes.length}</span><button type="button" data-act="kj-note" data-d="1" aria-label="Next note"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 1.5 7 5l-3.5 3.5"></path></svg></button></div></div></div>
-      <div class="dw-note is-internal is-open"><div class="dw-note-meta"><span class="dw-note-who">${esc(who(nt[0]))}</span><span class="dw-note-when">${esc(nt[2])}</span></div><div class="dw-note-body">${esc(nt[1])}</div><div class="dw-note-src is-group"><span class="dw-note-vis-tag is-internal">Internal</span></div></div></div>
+      <div class="dw-note is-internal is-open"><div class="dw-note-meta"><span class="dw-note-who">${esc(who(nt[0]))}</span><span class="dw-note-when">${esc(nt[2])}</span></div><div class="dw-note-body">${esc(nt[1])}</div><div class="dw-note-src is-group"><span class="dw-note-vis-tag is-internal">Internal</span></div></div></div>`}
     ${ROOMS.map(grp).join('')}</div></div>`;
 }
 document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-act="kj-note"]'); if(!t) return; e.stopPropagation(); KJ_NI += +t.dataset.d; renderWork(); });
@@ -2515,6 +2535,11 @@ function srcHtml(){
       const st = k => `<span class="src-st" title="${esc(SUPPLIERS[k].name)} · ${esc(STORE_OPTS[k][c.store[k] || 0][0])}">${SUPPLIERS[k].logo ? supLogo(k) : `<span class="sup-mark">${esc(SUPPLIERS[k].name)}</span>`}</span>`;
       /* Option C, short: Pick up · Deliver to 3484 South Main Street · the stores' logos */
       const dot = '<i class="src-dot" aria-hidden="true">·</i>';
+      /* Shop as a side panel (another page on its left): just Pick up · Delivery · All stores */
+      const side = curPanes().length > 1 && curPanes()[0] !== 'shop';
+      const stTxt = rets.length === SUP_KEYS.filter(supOk).length ? 'All stores' : rets.length === 1 ? esc(SUPPLIERS[rets[0]].name) : `${rets.length} stores`;
+      if(side) return `<span class="src-s">${[pOn ? '<span>Pick up</span>' : '', dOn ? '<span>Delivery</span>' : '', `<span>${stTxt}</span>`].filter(Boolean).join(dot)}</span>
+        <svg class="af-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="${c.open ? 'M2.5 7.5L6 4l3.5 3.5' : 'M2.5 4.5L6 8l3.5-3.5'}"/></svg>`;
       return `<span class="src-s">${[pOn ? '<span>Pick up</span>' : '', dOn ? `<span>Deliver to <b>${esc(shortAddr(c.addr))}</b></span>` : '', `<span class="src-sts">${rets.map(st).join('')}</span>`].filter(Boolean).join(dot)}</span>
         <svg class="af-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="${c.open ? 'M2.5 7.5L6 4l3.5 3.5' : 'M2.5 4.5L6 8l3.5-3.5'}"/></svg>`; })()}</button>
     ${c.open ? `<div class="src-pop" role="dialog" aria-label="Delivery and pickup for this job">
@@ -2820,6 +2845,7 @@ const inSel = n => {
   if(sl.kind === 'need') return n.id === sl.id || n.xof === sl.id || n.of === sl.id;
   if(sl.kind === 'type') return n.cat === sl.cat;
   if(sl.kind === 'dept') return DEPT[n.cat] === sl.dept;
+  if(sl.kind === 'crew') return crew(n) === sl.crew;
   return sl.room === 'all' || n.room === sl.room;
 };
 const selAll = () => S.sel.kind === 'room' && S.sel.room === 'all';
@@ -2828,6 +2854,7 @@ function selName(){
   if(sl.kind === 'need'){ const n = need(sl.id); return n ? `${esc(taskLabel(n))} · ${esc(ROOM[n.room].name)}` : ''; }
   if(sl.kind === 'type') return esc(CAT_INFO[sl.cat].label);
   if(sl.kind === 'dept') return esc(sl.dept);
+  if(sl.kind === 'crew') return esc(sl.crew);
   return sl.room === 'all' ? '' : esc(ROOM[sl.room].name);
 }
 /* Hovering a photo or a day's task count opens a card: the day it's needed,
@@ -3476,6 +3503,10 @@ function select(sel){
   const from = S.sel;
   if(JSON.stringify(from) !== JSON.stringify(sel)){ S.tkOpen.clear(); S.tkShut.clear(); S.tkRank.clear(), S.youSet = null; }   // a new page starts from the rule again
   S.sel = sel; S.detail = null; S.detailFor = null; S.q = ''; S.chips.clear(); S.sort = 'rec';
+  // demo: the left panel follows a pick made in Scope or Shop. A room, contractor or department it can't show in
+  // its current view switches it to the view that has that row (All, Labor, Materials).
+  const pvFor = {room: sel.room !== 'all' && 'all', crew: 'labor', dept: 'materials', type: 'materials'}[sel.kind];
+  if(pvFor && S.pv !== pvFor){ S.pv = pvFor; S.pvAuto = false; }
   if(S.screen === 'review'){ renderList(); renderReview(); return; }   // Review: the left panel picks what the timeline shows
   if(S.screen === 'kw'){ setPanes(['scope']); return; }   // Overview / Documents: the task opens in Scope
   if(S.screen !== 'shop') S.screen = 'shop';
@@ -3483,7 +3514,7 @@ function select(sel){
   // Coming back from a shelf to its room: land on that item, not the top.
   if(sel.kind === 'room' && from.kind === 'need') roomJump(from.id);
   // Keep the list showing where you are.
-  const lb = $('#list .list-body'), g = $('#list .grp.on'), r = $('#list .row.on');
+  const lb = $('#list .list-body'), g = $('#list .grp.on') || $('#list .nv-gh.on') || $('#list .nv-sh.on'), r = $('#list .row.on') || $('#list .nv-task.on');   // demo: the navigator's rows too
   if(g){ const d = g.getBoundingClientRect().top - lb.getBoundingClientRect().top; if(d < 0 || d > lb.clientHeight - 80) lb.scrollTop += d; }
   else if(r) r.scrollIntoView({block: 'nearest'});
 }
@@ -3615,6 +3646,9 @@ document.addEventListener('click', e => {
     case 'sel-dept': { const d = t.dataset.dept;
       if(t.closest('.nv-gh') && S.sel.kind === 'dept' && S.sel.dept === d){ nvFlip('d:' + d); break; }   // a second click on the open department folds it
       S.pvShut.delete('d:' + d); select({kind: 'dept', dept: d}); break; }
+    case 'sel-crew': { const c = t.dataset.crew;   // demo: a contractor in Labor, like a room in All
+      if(t.closest('.nv-gh') && S.sel.kind === 'crew' && S.sel.crew === c){ nvFlip('l:' + c); break; }
+      S.pvShut.delete('l:' + c); select({kind: 'crew', crew: c}); break; }
     case 'style-all': styleAll(t.dataset.cat, t.dataset.key); break;
     case 'q-go': { const c = t.dataset.cat; S.g.cur = c; if(S.g.list && !S.g.list.includes(c)) S.g.list.push(c), S.g.list.sort((a, b) => qRank(a) - qRank(b)); S.g.done.delete(c); renderList(); renderWork(); setTimeout(() => qScrollTo(c), 40); break; }
     case 'q-ph': { const qid = t.dataset.id, d = qDecisions().find(y => y.id === qid), x = d && qSuggest(d); if(!x) break;
@@ -4285,6 +4319,8 @@ function mvScope(items){   // what the left panel has selected, and its photos
       const xs = items.filter(x => x.n && tkOf(x.n) === tk);
       return xs.length ? {label: `${rn(r)} · ${task}`, xs} : {label: `${rn(r)} · ${task}`, note: 'No photos of this task yet. Showing the room.', xs: items.filter(x => x.r === r)}; } }
   if(sel.kind === 'type' && sel.cat) return {label: CAT_INFO[sel.cat] ? CAT_INFO[sel.cat].label : sel.cat, xs: items.filter(x => x.n && x.n.cat === sel.cat)};
+  if(sel.kind === 'dept') return {label: sel.dept, xs: items.filter(x => x.n && DEPT[x.n.cat] === sel.dept)};
+  if(sel.kind === 'crew') return {label: sel.crew, xs: items.filter(x => x.n && crew(x.n) === sel.crew)};
   if(sel.kind === 'room' && sel.room && sel.room !== 'all') return {label: rn(sel.room), xs: items.filter(x => x.r === sel.room)};
   return {label: 'All rooms', xs: items};
 }
