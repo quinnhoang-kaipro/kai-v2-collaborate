@@ -319,7 +319,7 @@ const LABOR_ONLY = [
 /* Demo: tasks whose product the contractor brings, so there's nothing to pick in Kai. */
 const BY_GC = new Set(['k8', 'p2']);   // Interior doors (Apex Carpentry) · Shower wall and floor tile (Stone Bros)
 const isGC = n => BY_GC.has(tkOf(n));
-const HAT_P = '<path d="M3 16.5h18v2.6H3z"/><path d="M5 16.5a7 7 0 0 1 14 0"/><path d="M10 9.8V6.6a2 2 0 0 1 4 0v3.2"/>';   // a hard hat: the contractor brings it
+const HAT_P = '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>';   // a person: the contractor brings it
 const HAT = `<svg class="hat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">${HAT_P}</svg>`;
 const gcInit = n => installerOf(n.of ? need(n.of) : n).split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
 const LO_SUM = (xs = LABOR_ONLY) => xs.reduce((a, t) => a + t.labor, 0);
@@ -4159,7 +4159,7 @@ function mdRunHtml(){
     <div class="mdp-k">Every room</div>
     <div class="mdp-rooms">${mdRoomRows(false)}</div>
     <div class="pk-bar"><span class="pk-fill"></span></div>
-    <div class="mdp-ft"><button type="button" class="link" data-act="md-hide">Hide · we’ll ping you when it’s done</button><button type="button" class="link" data-act="pk-demo-ready" title="Demo only: skip the wait">Skip →</button></div></div>`;
+    <div class="mdp-ft"><button type="button" class="link" data-act="md-hide" title="Keep working; we’ll ping you when it’s done">Run in background</button><button type="button" class="link" data-act="pk-demo-ready" title="Demo only: skip the wait">Skip →</button></div></div>`;
 }
 function mdDoneHtml(){
   const T = taskCount(NEEDS), got = firstPerTask(NEEDS).filter(t => optsOf(t).some(o => o.pick)).length;
