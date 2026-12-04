@@ -4906,3 +4906,25 @@ img.sup-logo.sup-fd,img.sup-logo.sup-fer{zoom:.5}   /* half of whatever size the
   .kx .sec-taskcard-product-cell:nth-of-type(3){grid-column:2;grid-row:2}
   .kx .sec-taskcard-product-cell:nth-of-type(4){grid-column:3;grid-row:2}
 }
+/* The job row: one line. Name and count left; the cost label sits on the amount's baseline */
+.nv-all{padding:9px 14px}
+.nv-all-r{flex-direction:row;align-items:baseline;gap:8px}
+.nv-all-r b{font-size:17px;line-height:1.1}
+
+/* Divider: job identity (address) on the left, views of the job (tabs) on the right */
+/* full height, on the same x as the left panel's right edge, so it reads as one line down the page */
+.bar::after{content:'';position:absolute;left:calc(var(--list-w) - 1px);top:0;bottom:0;width:1px;background:rgba(255,255,255,.28);pointer-events:none}
+
+/* Bottom bar in a narrow middle column (a side panel open): tighter, and the "Start with…" line truncates instead of pushing Review order off the edge */
+@container shelf (max-width:760px){
+  .sb-in{padding:10px 16px;gap:12px}
+  .sb-miss{flex:none}
+  .sb-miss-n{white-space:nowrap}
+  .sb-miss-s{width:0;min-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* as wide as the count above it, no wider */
+  .sb-prog{flex:1 1 0}
+  .sb-miss + .sb-prog{padding-left:12px}
+  .sb-prog{min-width:110px}
+  .sb-rv{padding-left:14px;padding-right:14px}
+  .sb-rv-tot{display:none}   /* the page head already shows the total */
+  .sb-pt1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}

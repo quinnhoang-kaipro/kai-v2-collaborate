@@ -493,7 +493,7 @@ function renderList(){
       body += `<section class="nv-grp${o ? '' : ' shut'}">${head('r:' + r.id, o, esc(r.name), taskCount(all) + lo.length, all.reduce((a, n) => a + costOf(n), 0) + LO_SUM(lo), `data-act="sel-room" data-room="${r.id}" title="Every ${esc(r.name)} task together"`, roomOn ? ' on' : '')}
         ${o ? `<button type="button" class="nv-new" data-act="inert">+ New task</button>${firstPerTask(ns).map(n => task(n)).join('')}${los.map(t => loRow(t)).join('')}` : ''}</section>`;
     });
-    sum = ['All scope', 'Total cost', NEEDS.reduce((a, n) => a + costOf(n), 0) + LO_SUM()];
+    sum = ['Job', 'Total cost', NEEDS.reduce((a, n) => a + costOf(n), 0) + LO_SUM()];
   } else if(pv === 'labor'){
     const crews = [...new Set(NEEDS.map(crew))].sort((a, b) => (a === 'Unassigned') - (b === 'Unassigned'));
     crews.forEach(c => {
@@ -2460,7 +2460,6 @@ function pkBarHtml(){
     : `<button type="button" class="sb-pk" data-act="pk-refresh" title="New selections for just the tasks whose scope changed · about ${PK_REF_MIN} min"><b>${ch} ${ch === 1 ? 'task' : 'tasks'} changed</b> since selections · Refresh</button>`;
 }
 function shopBarHtml(){
-  return '';   // demo: no bottom bar; Review order is in the top bar
   if(!picksReady() || $('#shop').classList.contains('q-mode')) return '';
   const all = NEEDS, got = all.filter(n => n.pick).length, pct = Math.round(got / all.length * 100);
   const todo = firstPerTask(all.filter(n => !n.pick && !isGC(n))), rid = S.sel.kind === 'room' && S.sel.room !== 'all' ? S.sel.room : null;
@@ -2483,7 +2482,7 @@ function shopBarHtml(){
     <div class="sb-prog"><div class="sb-pt1"><b>${got} of ${all.length}</b> items have a product${rs ? `<span class="sb-room">${esc(ROOM[rid].name)} ${rGot} of ${rs.length}</span>` : ''}</div>
       <div class="sb-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div></div>
     ${pkBarHtml()}<span class="sb-sp"></span>
-    <button type="button" class="btn pri lg sb-rv" data-act="screen" data-v="review">Review order · <span class="num">${money(total)}</span> →</button>
+    <button type="button" class="btn pri lg sb-rv" data-act="screen" data-v="review">Review order<span class="sb-rv-tot"> · <span class="num">${money(total)}</span></span> →</button>
   </div></div>`;
 }
 document.addEventListener('click', e => { if(S.todoOpen && !e.target.closest('.shop-bar')){ S.todoOpen = false; if(S.screen === 'shop') renderWork(); } });
