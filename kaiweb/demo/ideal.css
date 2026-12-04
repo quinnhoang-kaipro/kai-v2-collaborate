@@ -4915,16 +4915,28 @@ img.sup-logo.sup-fd,img.sup-logo.sup-fer{zoom:.5}   /* half of whatever size the
 /* full height, on the same x as the left panel's right edge, so it reads as one line down the page */
 .bar::after{content:'';position:absolute;left:calc(var(--list-w) - 1px);top:0;bottom:0;width:1px;background:rgba(255,255,255,.28);pointer-events:none}
 
-/* Bottom bar in a narrow middle column (a side panel open): tighter, and the "Start with…" line truncates instead of pushing Review order off the edge */
-@container shelf (max-width:760px){
-  .sb-in{padding:10px 16px;gap:12px}
-  .sb-miss{flex:none}
-  .sb-miss-n{white-space:nowrap}
-  .sb-miss-s{width:0;min-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* as wide as the count above it, no wider */
-  .sb-prog{flex:1 1 0}
-  .sb-miss + .sb-prog{padding-left:12px}
-  .sb-prog{min-width:110px}
-  .sb-rv{padding-left:14px;padding-right:14px}
-  .sb-rv-tot{display:none}   /* the page head already shows the total */
-  .sb-pt1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* Shop bar, compact: one row. Status (progress) is quiet, missing is the red next step, Review order is the one button */
+.shop-bar .sb2{gap:0;padding:10px 24px;min-height:56px}
+.sb2 .sb-prog{flex:none;max-width:none;min-width:0;flex-direction:row;align-items:center;gap:10px;padding-right:18px}
+.sb2 .sb-pt1{flex-wrap:nowrap;white-space:nowrap;font-size:13px}
+.sb2 .sb-track{width:96px;height:6px;border:0;background:var(--sunken)}
+.sb2 .sb-room{margin-left:0;white-space:nowrap}
+.sb2 .sb-miss,.sb2 .sb-done{display:flex;flex-direction:row;align-items:center;gap:8px;min-width:0;flex:0 1 auto;padding-left:18px;border-left:1px solid var(--stroke);white-space:nowrap;font-size:13px}
+.sb2 .sb-miss-n{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#C7321E;flex:none}
+.sb2 .sb-miss-n .sb-x{width:10px;height:10px}
+.sb2 .sb-x::before,.sb2 .sb-x::after{left:4px;height:10px}
+.sb2 .sb-miss-s{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:500;color:var(--ink)}
+.sb2 .sb-miss-s::before{content:'·';margin-right:8px;color:var(--t2)}
+.sb2 .sb-miss-go{flex:none;font-weight:600}
+.sb2 button.sb-miss:hover .sb-miss-s{text-decoration:underline;text-underline-offset:3px}
+.sb2 .sb-miss-x{flex:none;font-size:13px}
+.sb2 .sb-sp{flex:1 0 12px}
+.sb2 .sb-rv{flex:none;white-space:nowrap}
+@container shelf (max-width:760px){
+  .shop-bar .sb2{padding:8px 16px}
+  .sb2 .sb-track{width:56px}
+  .sb2 .sb-rv-tot{display:none}   /* the page head already shows the total */
+}
+@container shelf (max-width:560px){ .sb2 .sb-track,.sb2 .sb-room{display:none} }

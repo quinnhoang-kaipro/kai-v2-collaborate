@@ -2469,20 +2469,21 @@ function shopBarHtml(){
       <div class="sb-pop-hd"><b>Still to pick</b><span>${todo.length} ${todo.length === 1 ? 'task' : 'tasks'}</span></div>
       <div class="sb-pop-list">${ROOMS.filter(r => todo.some(n => n.room === r.id)).map(r => `<div class="sb-pr"><span class="sb-prn">${esc(r.name)}</span>${todo.filter(n => n.room === r.id).map(n => `<button type="button" class="sb-pt" data-act="sb-go" data-id="${n.id}"><span><b>${esc(taskLabel(n))}</b><span>${esc(n.opt || CAT_INFO[n.cat].label)} · ${qtyText(n.cat, n.qty)}</span></span><i>Shop →</i></button>`).join('')}</div>`).join('')}</div>
       <div class="sb-pop-ft"><button type="button" class="link" data-act="sb-filter">${S.filter === 'todo' ? 'Show everything in the list' : 'Show only these in the list'}</button></div></div>`;
-  /* Left to right: what's missing (the one thing to act on), then progress, then Review order with its total */
+  /* One row, left to right: how far along (status), what's missing (the next thing to act on), then Review order (the main action) */
   const miss = (() => {
     if(!todo.length) return '<span class="sb-done">✓ Every task has a product</span>';
-    const n = todo.length, word = `${n} missing ${n === 1 ? 'product' : 'products'}`, f = todo.slice().sort((a, b) => leftIx(a) - leftIx(b))[0];
+    const n = todo.length, f = todo.slice().sort((a, b) => leftIx(a) - leftIx(b))[0];
+    const cnt = `<b class="sb-miss-n"><i class="sb-x" aria-hidden="true"></i><span><span class="sb-cnt">${n}</span> missing</span></b>`;
     return S.filter === 'todo'
-      ? `<div class="sb-miss on"><span class="sb-miss-n"><i class="sb-x" aria-hidden="true"></i><span><span class="sb-cnt">${n}</span> missing ${n === 1 ? 'product' : 'products'}</span></span><span class="sb-miss-s">Showing only these · <button type="button" class="link" data-act="sb-filter">Show everything</button></span></div>`
-      : `<button type="button" class="sb-miss" data-act="sb-missing" data-id="${f.id}" title="See every task still missing a product"><span class="sb-miss-n"><i class="sb-x" aria-hidden="true"></i><span><span class="sb-cnt">${n}</span> missing ${n === 1 ? 'product' : 'products'}</span></span><span class="sb-miss-s">Start with ${esc(ROOM[f.room].name)} · ${esc(taskLabel(f))} →</span></button>`;
+      ? `<div class="sb-miss on">${cnt}<span class="sb-miss-s">Showing only these</span><button type="button" class="link sb-miss-x" data-act="sb-filter">Show all</button></div>`
+      : `<button type="button" class="sb-miss" data-act="sb-missing" data-id="${f.id}" title="See every task still missing a product">${cnt}<span class="sb-miss-s">${esc(ROOM[f.room].name)} · ${esc(taskLabel(f))}</span><span class="sb-miss-go" aria-hidden="true">→</span></button>`;
   })();
-  return `<div class="shop-bar">${list}<div class="sb-in">
+  return `<div class="shop-bar">${list}<div class="sb-in sb2">
+    <div class="sb-prog"><span class="sb-pt1"><b>${got} of ${all.length}</b> have a product</span>
+      <div class="sb-track" role="progressbar" aria-label="Items with a product" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>${rs ? `<span class="sb-room">${esc(ROOM[rid].name)} ${rGot}/${rs.length}</span>` : ''}</div>
     ${miss}
-    <div class="sb-prog"><div class="sb-pt1"><b>${got} of ${all.length}</b> items have a product${rs ? `<span class="sb-room">${esc(ROOM[rid].name)} ${rGot} of ${rs.length}</span>` : ''}</div>
-      <div class="sb-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div></div>
     ${pkBarHtml()}<span class="sb-sp"></span>
-    <button type="button" class="btn pri lg sb-rv" data-act="screen" data-v="review">Review order<span class="sb-rv-tot"> · <span class="num">${money(total)}</span></span> →</button>
+    <button type="button" class="btn pri sb-rv" data-act="screen" data-v="review">Review order<span class="sb-rv-tot"> · <span class="num">${money(total)}</span></span> →</button>
   </div></div>`;
 }
 document.addEventListener('click', e => { if(S.todoOpen && !e.target.closest('.shop-bar')){ S.todoOpen = false; if(S.screen === 'shop') renderWork(); } });
