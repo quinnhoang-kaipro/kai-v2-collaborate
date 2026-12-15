@@ -57141,7 +57141,7 @@ body.is-viewonly #vBook::before{content:'View only. Only admins can change price
 .scl label:has(input:checked){background:#F2EEE3}
 .scl input{accent-color:#1A1A1A;margin:0}
 .scl i{font-style:normal;color:var(--t3);font-size:12px}
-.scl-q{height:38px;border:0;border-radius:6px;background:#F4F0E6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238A8475' stroke-width='1.5'%3E%3Ccircle cx='7' cy='7' r='4.5'/%3E%3Cpath d='m10.5 10.5 3 3'/%3E%3C/svg%3E") no-repeat 12px center/14px;padding:0 12px 0 34px;font:inherit;font-size:14px;width:100%;box-sizing:border-box}
+.scl-q{height:38px;border:0;border-radius:0;background:#F4F0E6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238A8475' stroke-width='1.5'%3E%3Ccircle cx='7' cy='7' r='4.5'/%3E%3Cpath d='m10.5 10.5 3 3'/%3E%3C/svg%3E") no-repeat 12px center/14px;padding:0 12px 0 34px;font:inherit;font-size:14px;width:100%;box-sizing:border-box}
 .scl-q:focus{outline:none;box-shadow:inset 0 0 0 1px #1A1A1A}
 .scl-img{width:56px;height:42px;object-fit:cover;background:#EDE8DC;display:block;border-radius:4px}
 .scl-t{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -57423,17 +57423,22 @@ body:has(.wz-step.is-on .nb-2col.is-wide) .wz-ft-in{max-width:1180px}
 .pr-strip b{color:var(--ink);font-weight:600}
 .pr-strip .btn-s{flex:none}
 .pr-strip.is-in{background:#FFFCE3}
-.pr-hc{position:relative;padding-right:16px;white-space:nowrap}
-.pr-hx{position:absolute;right:0;top:-2px;width:16px;height:16px;padding:0;border:0;background:none;color:var(--t3);cursor:pointer;display:none;place-items:center}
-.pr-hx svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:1.5}
-.pr-hc:hover .pr-hx{display:grid}.pr-hx:hover{color:var(--ink)}
-.pr-colm{position:relative}
-.pr-colm summary{list-style:none;display:inline-flex;align-items:center}.pr-colm summary::-webkit-details-marker{display:none}
-.pr-colm-p{position:absolute;top:40px;left:0;z-index:20;min-width:260px;padding:8px 0;background:var(--white);border:1px solid var(--stroke);box-shadow:0 8px 24px rgba(0,0,0,.08);display:flex;flex-direction:column}
-.pr-colm-p label{display:flex;align-items:center;gap:10px;padding:7px 14px;font-size:13px;color:var(--ink);cursor:pointer}
-.pr-colm-p label:hover{background:var(--app-bg)}
-.pr-colm-p label.is-fixed{color:var(--t3);cursor:default}
-.pr-colm-p .link{align-self:flex-start;margin:6px 14px 2px;font-size:12px}
+.pr-hc{position:relative;padding-right:22px;white-space:nowrap}
+.pr-hc.m{padding-right:22px}
+.pr-hx{position:absolute;right:0;top:-3px;width:18px;height:18px;padding:0;border:0;background:none;color:var(--t2);cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity .1s}
+.pr-hx svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.6}
+.pr-hc:hover .pr-hx,.pr-hc.is-menu .pr-hx{opacity:1}
+.pr-hc:hover,.pr-hc.is-menu{color:var(--ink)}
+.pr-hx:hover,.pr-hc.is-menu .pr-hx{background:var(--ink);color:#fff}
+.pr-hgap{position:absolute;left:-9px;top:-3px;height:18px;padding:0 3px;border:1px solid var(--stroke);background:var(--white);font-family:var(--body);font-size:10px;line-height:16px;letter-spacing:-.05em;color:var(--t2);cursor:pointer}
+.pr-hgap:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pr-hc:has(.pr-hgap){padding-left:12px}
+.pr-hm{position:fixed;z-index:3000;min-width:200px;padding:6px 0;background:var(--white);border:1px solid var(--stroke);box-shadow:0 8px 24px rgba(0,0,0,.1);display:flex;flex-direction:column;font-family:var(--body)}
+.pr-hm-t{padding:6px 14px 8px;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
+.pr-hm-s{margin-top:4px;padding:8px 14px 4px;border-top:1px solid var(--stroke);font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
+.pr-hm button{border:0;background:none;text-align:left;padding:8px 14px;font-family:var(--body);font-size:13px;color:var(--ink);cursor:pointer}
+.pr-hm button:hover{background:var(--app-bg)}
+.pr-hm-n{padding:4px 14px 8px;font-size:12px;color:var(--t3)}
 .pr-role{width:100%}
 .pr-from{font-size:12px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;grid-column:span 1}
 .pli-qty{width:100%}
@@ -57451,6 +57456,42 @@ body:has(.wz-step.is-on .nb-2col.is-wide) .wz-ft-in{max-width:1180px}
 .pr-rows button{border:0;background:none;padding:0 12px;font-family:var(--body);font-size:13px;color:var(--t2);cursor:pointer}
 .pr-rows button.on{background:var(--ink);color:#fff}
 .pli-r:not(:hover) .pli-k:not(:focus){border-color:transparent!important;background:transparent!important}
+.dur-c{display:inline-flex;align-items:stretch;height:32px;border:1px solid var(--stroke);background:var(--white);box-sizing:border-box;max-width:100%}
+.dur-c:focus-within{border-color:var(--ink)}
+.dur-c input{width:44px;min-width:0;border:0;padding:0 6px;font-family:var(--body);font-size:13px;text-align:right;background:none;color:var(--ink);-moz-appearance:textfield}
+.dur-c input::-webkit-outer-spin-button,.dur-c input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.dur-c select{border:0;border-left:1px solid var(--stroke);padding:0 18px 0 6px;font-family:var(--body);font-size:13px;color:var(--t2);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5l3 3 3-3' fill='none' stroke='%238A8475' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 5px center/9px;-webkit-appearance:none;appearance:none;cursor:pointer}
+.dur-c.is-mini{height:30px}.dur-c.is-side{height:36px}.dur-c.is-side input{width:64px}
+.tb-crumb{border:0;background:none;padding:0 4px 0 14px;font-family:var(--display);font-size:13px;font-weight:700;color:rgba(255,255,255,.55);cursor:pointer;white-space:nowrap;align-self:center}
+.tb-crumb:hover{color:var(--white)}
+.tb-crumb-s{align-self:center;padding:0 6px;color:rgba(255,255,255,.3);font-size:13px}
+.tb-crumb-here{align-self:center;font-family:var(--display);font-size:13px;font-weight:700;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tb-crumb-v{align-self:center;margin-left:10px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap}
+.sh-r-t{font-family:var(--display);font-size:15px;font-weight:700;color:var(--ink)}
+.sh-used{font-size:11.5px;color:var(--t3);margin-top:4px;min-height:15px}
+.sh-tp{display:flex;flex-direction:column;border-top:1px solid var(--stroke)}
+.sh-tp-h,.sh-tp-r{display:grid;grid-template-columns:minmax(160px,1.3fr) minmax(170px,1.2fr) minmax(110px,.8fr) minmax(100px,.7fr);gap:12px;align-items:center;padding:0 10px}
+.sh-tp-h{height:32px;font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--stroke)}
+.sh-tp-r{min-height:44px;border-bottom:1px solid var(--sunken);font-size:13px;cursor:pointer}
+.sh-tp-r:hover{background:var(--app-bg)}
+.sh-tp-r.is-on{background:#FFFCE3;box-shadow:inset 3px 0 0 var(--ink)}
+.sh-tp-r.is-none{cursor:default;color:var(--t2)}.sh-tp-r.is-none:hover{background:none}
+.sh-tp-n{font-family:var(--display);font-weight:700;color:var(--ink)}
+.sh-tp-r .num i{font-style:normal;color:var(--t3);font-size:11.5px}
+.sh-tp .num{text-align:right}
+.sh-tp-sel{width:100%}
+.sh-tp-all{display:flex;justify-content:flex-end}
+.dur-c.is-li{height:28px}
+.dur-c.is-blank>*{opacity:0}
+.pli-r:hover .dur-c.is-blank>*,.dur-c.is-blank:focus-within>*{opacity:1}
+.dur-c.is-inh{border-color:transparent;background:transparent}
+.dur-c.is-inh input::placeholder{color:var(--t3)}
+.dur-c.is-inh select{color:var(--t3);border-left-color:transparent}
+.pli-r:hover .dur-c.is-inh,.dur-c.is-inh:focus-within{border-color:var(--stroke);background:var(--white)}
+.pli-r:hover .dur-c.is-inh select{border-left-color:var(--stroke)}
+.pli-al{display:inline-flex;align-items:center;gap:4px}
+.pli-al i{font-style:normal;font-size:11.5px;color:var(--t3)}
+.pli-al .li-in::placeholder{color:var(--t3)}
 .pr-cx{width:18px;height:18px;flex:none;display:inline-grid;place-items:center;border:0;background:none;padding:0;cursor:pointer;color:var(--t3)}
 .pr-cx svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .15s}
 .pr-cx.is-on svg{transform:rotate(90deg)}.pr-cx:hover{color:var(--ink)}
@@ -57937,7 +57978,7 @@ body.is-lib .tb-nav::before{display:none}
 .tb-title{display:none !important}
 body:not(.is-lib) .tb-nav{margin-left:0}
 body:not(.is-lib) .tb-nav::before{display:none}
-#vBook{padding-top:30px}
+#vBook{padding-top:0}
 .bk-crumb{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;height:30px;padding:14px 28px 0;background:none;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);flex-shrink:0;white-space:nowrap;overflow:hidden}
 .bk-crumb[hidden]{display:none}
 .bk-crumb button{border:0;background:none;padding:2px 3px;margin:0 -3px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--t3);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -59868,10 +59909,13 @@ function showView(){
   /* Price books and Templates live in the black bar, so they're one click away from anywhere. */
   /* Inside a price book, the price book title is "you are here"; Price books drops its underline and reads as the way back. */
   const navOn = lib ? L.libTab : (APP==='templates'?'template':'books');
-  $('tbNav').innerHTML=(APP==='templates'?[['template','Templates']]:[['books','Price books']]).map(([k,l])=>`<button type="button" class="tb-nav-i${k===navOn?' is-on':''}" onclick="navTo('${k}')"${!lib&&k==='books'?' title="Back to all price books"':''}>${l}</button>`).join('');
+  /* Breadcrumbs live in the black bar: Price books / this book, version. No separate crumb row on the page. */
+  const root = APP==='templates'?[['template','Templates']]:[['books','Price books']];
+  $('tbNav').innerHTML = lib
+    ? root.map(([k,l])=>`<button type="button" class="tb-nav-i${k===navOn?' is-on':''}" onclick="navTo('${k}')">${l}</button>`).join('')
+    : `<button type="button" class="tb-crumb" onclick="goBack()" title="Back to all price books">${L.fromTpl&&tplById(L.fromTpl)?esc(tplById(L.fromTpl).name):root[0][1]}</button><span class="tb-crumb-s">/</span><span class="tb-crumb-here">${bookName(b)}</span><span class="tb-crumb-v">${esc(version(b))}</span>`;
   document.querySelector('.work-hdr').hidden = lib;
-  $('bkCrumb').hidden = lib;
-  if(!lib) $('bkCrumb').innerHTML = `<button type="button" onclick="goBack()">${L.fromTpl&&tplById(L.fromTpl)?esc(tplById(L.fromTpl).name):'Price books'}</button><span class="bk-crumb-s">/</span><b>${bookName(b)}</b><span class="bk-crumb-v">${esc(version(b))}</span>`;
+  $('bkCrumb').hidden = true;
   document.body.classList.toggle('is-lib', lib);
   $('workTabs').innerHTML = lib ? ''
     : isMatching(b) ? tabsHtml([['review','Review'],['overview','Overview'],['trades','Trades & Departments','After review'],['pricing','Pricing','After review'],['shop','Shop','After review']], L.bookTab, 'bookTab')
@@ -59924,7 +59968,7 @@ function confirm2(b,n){ return window.__forcePublish || (toast(`${n} setup items
    Price books copy a template when they're created; later template edits
    only reach new price books. */
 /* Info tips: a small (i) beside a label explains what it does. */
-const TIP={"tasks": "Each task is an action on this item, like Replace refrigerator. Leave one out and it isn’t offered when someone scopes this item.", "details": "Where this item sits and who does it by default. Changes reach new price books built on this template, not ones already built.", "dept": "How products are grouped and shopped across the house, like Appliances. Price books set the GL code and who picks and buys by Department.", "trade": "Who does the work by default, like Plumbing. Price books assign contractors and set pricing by trade.", "unit": "How the item is counted and priced: EA each, SF square feet, LF linear feet, SY square yards, SQ roofing squares.", "ptype": "The kind of product this needs, like LVP or ceiling fan. Never a brand or SKU. Shop matches products to tasks by it.", "measure": "Where the quantity comes from on a scope’s Measurements tab. It follows the unit.", "rooms": "Groups where this item is offered when someone scopes. Solid groups are on; click one to remove it, or click a dashed group to add it. Its settings are the same in every group.", "budget": "Kai’s starting budget from market data, used until a price book sets its own rate. Pick a market to compare.", "across": "How each price book on this template prices the chosen task. Click a price book to change its answer.", "name": "What people call it on site, like Mailbox. Tasks are named from it, like Replace mailbox.", "usedby": "Price books built from this template. They copied it when they were created, so later edits here don’t change them.", "setup": "How a task is priced: Fixed, Allowance or Bid.\nAllowance: an amount to stay within; in Shop, Kai recommends products that fit it.\nBid: the contractor returns a price.\nDocument tasks need no price.", "bidreq": "Whether tasks in this trade require a bid prior to scope approval.", "cost": "How you view the cost.\nBlended: labor and material as one price.\nSplit: labor and material shown separately.", "perf": "Who does the work: your own crew (Org) or a contractor.", "dur": "Usual days on site. Scopes use it to set each task’s start and completion dates.", "ovr": "Tasks set differently in Pricing. They don’t follow these defaults.", "cos": "The default contractor for this trade. The list shows contractors assigned to this market. If none is picked, the General Contractor is used.", "gl": "The accounting code for purchases in this Department.", "sel": "Who picks the product: your org or the contractor.", "pur": "Who buys the product: your org or the contractor.", "roles": "Selected by: picks the product.\nPurchased by: buys it.\nPerformed by: does the work.\nEach is Org or Contractor.", "sees": "What shows on the Scope of Work and the bid request for this task.", "shelf": "The products and labor that make up this task. Picks here become the defaults for new scopes.", "timing": "Typical days on site. Each scope sets its own start and completion dates.", "thresh": "How far a job’s price can go below or above this before someone has to approve it.", "tpl": "The items, tasks and groups this price book starts from. Kai suggests one that fits the property type, job type or market."};
+const TIP={"tasks": "Each task is an action on this item, like Replace refrigerator. Leave one out and it isn’t offered when someone scopes this item.", "details": "Where this item sits and who does it by default. Changes reach new price books built on this template, not ones already built.", "dept": "How products are grouped and shopped across the house, like Appliances. Price books set the GL code and who picks and buys by Department.", "trade": "Who does the work by default, like Plumbing. Price books assign contractors and set pricing by trade.", "unit": "How the item is counted and priced: EA each, SF square feet, LF linear feet, SY square yards, SQ roofing squares.", "ptype": "The kind of product this needs, like LVP or ceiling fan. Never a brand or SKU. Shop matches products to tasks by it.", "measure": "Where the quantity comes from on a scope’s Measurements tab. It follows the unit.", "rooms": "Groups where this item is offered when someone scopes. Solid groups are on; click one to remove it, or click a dashed group to add it. Its settings are the same in every group.", "budget": "Kai’s starting budget from market data, used until a price book sets its own rate. Pick a market to compare.", "across": "How each price book on this template prices the chosen task. Click a price book to change its answer.", "name": "What people call it on site, like Mailbox. Tasks are named from it, like Replace mailbox.", "usedby": "Price books built from this template. They copied it when they were created, so later edits here don’t change them.", "setup": "How a task is priced: Fixed, Allowance or Bid.\nAllowance: an amount to stay within; in Shop, Kai recommends products that fit it.\nBid: the contractor returns a price.\nDocument tasks need no price.", "bidreq": "Whether tasks in this trade require a bid prior to scope approval.", "cost": "How you view the cost.\nBlended: labor and material as one price.\nSplit: labor and material shown separately.", "perf": "Who does the work: your own crew (Org) or a contractor.", "dur": "How long tasks in this trade take, in hours, days or weeks. A task can be set differently in Pricing.", "ovr": "Tasks set differently in Pricing. They don’t follow these defaults.", "cos": "The default contractor for this trade. The list shows contractors assigned to this market. If none is picked, the General Contractor is used.", "gl": "The accounting code for purchases in this Department.", "sel": "Who picks the product: your org or the contractor.", "pur": "Who buys the product: your org or the contractor.", "roles": "Selected by: picks the product.\nPurchased by: buys it.\nPerformed by: does the work.\nEach is Org or Contractor.", "sees": "What shows on the Scope of Work and the bid request for this task.", "shelf": "The products and labor that make up this task. Picks here become the defaults for new scopes.", "timing": "How long this task takes, in hours, days or weeks. Set by trade; a task can be set differently.", "thresh": "How far a job’s price can go below or above this before someone has to approve it.", "tpl": "The items, tasks and groups this price book starts from. Kai suggests one that fits the property type, job type or market."};
 const ti = t => `<span class="itip" tabindex="0" role="img" aria-label="${esc(t)}" data-tip="${esc(t)}"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".7" fill="currentColor" stroke="none"/></svg></span>`;
 const TPL = {};
 function tplData(id){
@@ -60796,17 +60840,16 @@ function fitNote(n,room,opt){
   if(n.noun==='Ceiling fan' && room==='Hallway' && opt!==3) return 'Hallway: a 52 in. fan is too wide for the 7 ft 2 in. ceiling clearance. Pick a flush mount.';
   return null;
 }
+/* Per task: each verb + noun that needs a product gets its own default (doc §6.2: a pick saves to the price book for that option). */
+const SHOP_VERBS=['Install new','Replace','Repair'];
+const prodTask = t => SHOP_VERBS.includes(t.verb);
+const nounTasks = n => TASKS.filter(t=>t.n.i===n.i);
 function shopState(b){
   if(SHOPS[b.id]) return SHOPS[b.id];
-  const d=bookData(b), S={focus:null, view:'groups', right:'measure', unit:'A2', pick:{}, set:{}, showAll:false, otherOpen:false};
-  shopNouns().forEach(n=>{ const t=nounTask(n), a=t&&d.tasks[t.key];
-    const unsetSeed = isMF(b) && n.noun==='Ceiling fan';
-    if(a && a.answered && a.product && !unsetSeed){ S.pick[n.i]=0; S.set[n.i]=new Set(roomsFor(b,n,S).filter(r=>!fitNote(n,r,0))); } });
-  /* Nothing picked yet? Kai's pick is preselected; it still has to be applied to the groups. */
-  shopNouns().forEach(n=>{ if(S.pick[n.i]==null) S.pick[n.i]=options(b,n).findIndex(o=>o.kai); });
-  const first = shopNouns().find(n=>n.noun==='Ceiling fan') || shopNouns()[0];
-  const open=shopNouns().filter(n=>!(S.set[n.i]&&S.set[n.i].size)).sort((x,y)=>y.rooms.length-x.rooms.length);
-  S.focus = isMF(b) ? first.i : (open[0]||first).i;
+  const d=bookData(b), S={focus:null, sel:null, view:'depts', right:'mood', unit:'A2', tp:{}};
+  shopNouns().forEach(n=>nounTasks(n).filter(prodTask).forEach(t=>{ const a=d.tasks[t.key]; if(a && a.answered && a.product && t.verb!=='Repair') S.tp[t.key]=0; }));
+  const open=shopNouns().find(n=>nounTasks(n).some(t=>prodTask(t)&&S.tp[t.key]==null)) || shopNouns()[0];
+  S.focus=open.i; S.sel=(nounTasks(open).find(t=>prodTask(t)&&S.tp[t.key]==null)||nounTasks(open).find(prodTask)).key;
   return (SHOPS[b.id]=S);
 }
 const nounById = i => NOUNS.find(n=>n.i===i);
@@ -60820,86 +60863,63 @@ const SLOT = {
   need:'<svg class="slot is-need" viewBox="0 0 14 14" aria-label="Needs a product"><circle cx="7" cy="7" r="2.6"/></svg>',
   set:'<svg class="slot is-set" viewBox="0 0 14 14" aria-label="Product set"><path d="M2.2 7.4 5.6 10.6 11.8 3.6"/></svg>',
   x:'<svg class="slot is-x" viewBox="0 0 14 14" aria-label="Won’t fit"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7"/></svg>' };
-function shopCounts(b,S){ const ns=shopNouns().filter(n=>roomsFor(b,n,S).length); return {picks:ns.length, set:ns.filter(n=>{ const rs=roomsFor(b,n,S); return S.pick[n.i]!=null && rs.every(r=>slotState(b,S,n,r)!=='need'); }).length}; }
+function shopCounts(b,S){ const ts=shopNouns().flatMap(n=>nounTasks(n).filter(prodTask)); return {tasks:ts.length, set:ts.filter(t=>S.tp[t.key]!=null).length}; }
 
 function renderShop(b,V){
-  const S=shopState(b), n=nounById(S.focus), rooms=roomsFor(b,n,S), c=shopCounts(b,S), d=bookData(b);
-  const mf=isMF(b), allRooms = mf ? UNIT_PLANS[S.unit].rooms.map(r=>r.n) : ROOMS;
-  /* ── left: the list ── */
-  /* One row per task, styled like the index's task rows: product picture, name, what's picked, status. */
-  const rowStat=st=>SLOT[st];   /* checkbox: set, needs a product, or won't fit */
-  const shRow=(nn,label,st,sub)=>{ const p=S.pick[nn.i], has=st==='set'&&p!=null, o=has?options(b,nn)[p]:null;
-    return `<button type="button" class="sh-row${nn.i===S.focus?' is-focus':''}" onclick="shopFocus('${b.id}',${nn.i})">
-      <span class="sh-th${has?'':' is-empty'}" style="${has?shopImg(nn,p):''}"></span>
-      <span class="sh-row-m"><b>${label}</b><i>${sub||(has?esc(o.short)+' · '+esc(nn.ptype):esc(nn.ptype)+' · 1 '+nn.unit)}</i></span>${rowStat(st)}</button>`; };
-  const row=(room,nn)=>{ const t=nounTask(nn); return shRow(nn, `${esc(t.verb)} ${esc(nn.noun.toLowerCase())}`, slotState(b,S,nn,room)); };
-  let list;
-  if(S.view==='groups'){
-    if(!S.showAll){
-      const other=allRooms.filter(r=>!rooms.includes(r));
-      list = `<div class="sh-focus"><span>Focused · ${esc(n.noun)} · ${rooms.length} ${rooms.length===1?'task':'tasks'}</span><button class="link" type="button" onclick="shopSet('${b.id}','showAll',true)">Show all</button></div>`
-        + rooms.map(r=>`<div class="sh-grp"><div class="sh-grp-h">${esc(r)}<i>1</i></div>${row(r,n)}</div>`).join('')
-        + (other.length?`<button type="button" class="sh-other" onclick="shopSet('${b.id}','showAll',true)">Other groups (${other.length})<span>▾</span></button>`:'');
-    } else {
-      /* Recommend what to shop next; any row below also opens its item. */
-      const left=x=>roomsFor(b,x,S).filter(r=>slotState(b,S,x,r)==='need').length;
-      const nx=shopNouns().filter(x=>x.i!==n.i && left(x)).sort((x,y)=>left(y)-left(x))[0];
-      list = `<div class="sh-focus is-next">${nx?`<span>Next up</span><button class="link" type="button" onclick="shopFocus('${b.id}',${nx.i})">${esc(nx.noun)} · ${left(nx)} ${left(nx)===1?'needs':'need'} a product</button>`:`<span>Everything has a product</span>`}</div>`
-        + allRooms.map(r=>{ const ns=shopNouns().filter(x=>roomsFor(b,x,S).includes(r)); return ns.length?`<div class="sh-grp"><div class="sh-grp-h">${esc(r)}<i>${ns.length}</i></div>${ns.map(x=>row(r,x)).join('')}</div>`:''; }).join('');
-    }
-  } else {
-    const keyOf = S.view==='depts' ? x=>x.dept : x=>{ const tr=d.trades[x.trade], who=tr.perf==='Org'?'Your crew':(tr.cos[0]||'No contractor'); return who; };
-    const keys=[...new Set(shopNouns().filter(x=>roomsFor(b,x,S).length).map(keyOf))];
-    list = keys.map(k=>{ const ns=shopNouns().filter(x=>roomsFor(b,x,S).length && keyOf(x)===k);
-      const sub = S.view==='contractors' ? `<em>${esc(ns.map(x=>x.trade).filter((v,i,a)=>a.indexOf(v)===i).join(', '))}</em>` : '';
-      return `<div class="sh-grp"><div class="sh-grp-h">${esc(k)}${sub}<i>${ns.length}</i></div>${ns.map(x=>{ const rs=roomsFor(b,x,S), sts=rs.map(r=>slotState(b,S,x,r)), done=sts.filter(s=>s!=='need').length;
-        const st = done===rs.length ? (sts.includes('x')?'x':'set') : 'need';
-        const p=S.pick[x.i], o=done&&p!=null?options(b,x)[p]:null;
-        return shRow(x, esc(x.noun), st, `${o?esc(o.short)+' · ':''}${done} of ${rs.length} set`); }).join('')}</div>`; }).join('');
-  }
+  const S=shopState(b), n=nounById(S.focus), c=shopCounts(b,S), d=bookData(b), mf=isMF(b);
+  const opts=options(b,n), ts=nounTasks(n), pts=ts.filter(prodTask);
+  if(!pts.some(t=>t.key===S.sel)) S.sel=pts[0]&&pts[0].key;
+  const selT=TASKS.find(t=>t.key===S.sel), selP=selT?S.tp[selT.key]:null;
+  /* ── left: one row per task that needs a product ── */
+  const tRow=t=>{ const p=S.tp[t.key], has=p!=null, o=has?options(b,t.n)[p]:null;
+    return `<button type="button" class="sh-row${t.key===S.sel?' is-focus':''}" onclick="shopTask('${b.id}','${t.key}')">
+      <span class="sh-th${has?'':' is-empty'}" style="${has?shopImg(t.n,p):''}"></span>
+      <span class="sh-row-m"><b>${esc(taskName(t))}</b><i>${has?esc(o.short)+' · '+esc(t.n.ptype):'No product yet'}</i></span>${SLOT[has?'set':'need']}</button>`; };
+  const keyOf = S.view==='depts' ? x=>x.dept : x=>{ const tr=d.trades[x.trade]; return tr.perf==='Org'?'Your crew':(tr.cos[0]||'No contractor'); };
+  const keys=[...new Set(shopNouns().map(keyOf))];
+  const list = keys.map(k=>{ const rows=shopNouns().filter(x=>keyOf(x)===k).flatMap(x=>nounTasks(x).filter(prodTask));
+    const left=rows.filter(t=>S.tp[t.key]==null).length;
+    return `<div class="sh-grp"><div class="sh-grp-h">${esc(k)}<i>${left?left+' to set':'Done'}</i></div>${rows.map(tRow).join('')}</div>`; }).join('');
   const left = `<aside class="sh-l">
-    <div class="pb-seg sh-seg"><button class="${S.view==='groups'?'active':''}" onclick="shopSet('${b.id}','view','groups')">Groups</button><button class="${S.view==='depts'?'active':''}" onclick="shopSet('${b.id}','view','depts')">Departments</button><button class="${S.view==='contractors'?'active':''}" onclick="shopSet('${b.id}','view','contractors')">Contractors</button></div>
-    <div class="sh-sum"><b>${mf?`Unit type ${S.unit} · ${UNIT_TYPES[S.unit].units} units`:'Whole home'}</b><span>${c.picks} picks · ${c.set} set</span></div>
+    <div class="pb-seg sh-seg"><button class="${S.view==='depts'?'active':''}" onclick="shopSet('${b.id}','view','depts')">Departments</button><button class="${S.view==='contractors'?'active':''}" onclick="shopSet('${b.id}','view','contractors')">Contractors</button></div>
+    <div class="sh-sum"><b>${mf?`Unit type ${S.unit}`:'Default products'}</b><span>${c.set} of ${c.tasks} tasks set</span></div>
     <div class="sh-list">${list}</div></aside>`;
-  /* ── center: the product card ── */
-  const t=nounTask(n), e=eff(b,t), opts=options(b,n), p=S.pick[n.i], allow=isAllow(e.setup)?e.allowance:null;
-  const tr=d.trades[n.trade], perfBy = e.perf==='Org' ? 'Org' : (tr.cos[0]||'Contractor');
-  const fits = rooms.filter(r=>p!=null && !fitNote(n,r,p)), notes=[...new Set(rooms.map(r=>p!=null?fitNote(n,r,p):null).filter(Boolean))];
-  const unsetFit = fits.filter(r=>!(S.set[n.i]&&S.set[n.i].has(r)));
+  /* ── center: the item, its product options, and one row per task ── */
+  const t0=selT||ts[0], e=eff(b,t0), allow=isAllow(e.setup)?e.allowance:null, tr=d.trades[n.trade], perfBy=e.perf==='Org'?'Org':(tr.cos[0]||'Contractor');
+  const usedBy=o=>pts.filter(t=>S.tp[t.key]===o.i).map(t=>t.verb);
+  const taskRows = ts.map(t=>{ const et=eff(b,t), p=S.tp[t.key], on=t.key===S.sel;
+    const price = et.setup==='None'?'—':et.setup==='Bid'?`target ${fmt(et.target)}`:isAllow(et.setup)?`allow. ${fmt(et.allowance)}`:fmt(et.rate);
+    const prod = !prodTask(t) ? `<span class="muted">No product needed</span>`
+      : `<select class="pr-sel sh-tp-sel" onclick="event.stopPropagation()" onchange="shopTaskPick('${b.id}','${t.key}',this.value)"><option value=""${p==null?' selected':''}>No product yet</option>${opts.map(o=>`<option value="${o.i}"${p===o.i?' selected':''}>${esc(o.short)} · ${fmt(o.price)}</option>`).join('')}</select>`;
+    return `<div class="sh-tp-r${on?' is-on':''}${prodTask(t)?'':' is-none'}"${prodTask(t)?` onclick="shopTask('${b.id}','${t.key}')"`:''}>
+      <span class="sh-tp-n">${esc(taskName(t))}</span><span>${prod}</span><span>${t.verb==='Document'?'<span class="muted">No price</span>':setupTag(et)}</span><span class="num">${price}${et.setup!=='None'?` <i>/${esc(n.unit)}</i>`:''}</span></div>`; }).join('');
   const card = `<section class="sh-card">
-    <div class="sh-card-h"><div><span class="sh-eb">${esc(n.dept)} · ${esc(n.noun)}</span>
-      <h3>${esc(t.verb)} · ${esc(n.noun)} <i>${rooms.length} ${rooms.length===1?'task':'tasks'}${mf?' · unit type '+S.unit:''}</i></h3>
-      <span class="sh-roles">Selected by <b>${esc(e.sel)}</b> · Purchased by <b>${esc(e.pur)}</b> · Performed by <b>${esc(perfBy)}</b></span></div>
-      <div class="sh-rate">${setupTag(e)}<span>${isAllow(e.setup)?'Allowance':'Rate'} <b>${isAllow(e.setup)?fmt(allow):fmt(e.rate)}</b> /${n.unit}</span></div></div>
-    <div class="sh-note">Picks made here become the <b>default</b> for every future scope that uses ${bookName(b)}. ${isAllow(e.setup)?'Showing products that fit the allowance.':e.setup==='Bid'?'Contractors bid on the product you pick.':'Your rate covers the product you pick.'}</div>
-    <div class="sh-opts">${[...opts].sort((x,y)=>(y.kai?1:0)-(x.kai?1:0)).map(o=>{ const on=p===o.i, delta=allow!=null?o.price-allow:null;
+    <div class="sh-card-h"><div><span class="sh-eb">${esc(n.dept)} · ${esc(n.trade)}</span>
+      <h3>${esc(n.noun)} <i>${pts.length} ${pts.length===1?'task needs':'tasks need'} a product</i></h3>
+      <span class="sh-roles">Selected by <b>${esc(e.sel)}</b> · Purchased by <b>${esc(e.pur)}</b> · Performed by <b>${esc(perfBy)}</b></span></div></div>
+    <div class="sh-note">Pick a default product for each task. Picks become the <b>default</b> for every future scope that uses ${bookName(b)}.${selT?` Choosing a product below sets it for <b>${esc(taskName(selT))}</b>.`:''}</div>
+    <div class="sh-opts">${[...opts].sort((x,y)=>(y.kai?1:0)-(x.kai?1:0)).map(o=>{ const on=selP===o.i, delta=allow!=null?o.price-allow:null, ub=usedBy(o);
       return `<div class="sh-opt${on?' is-on':''}">
         <div class="sh-img" style="${shopImg(n,o.i)}"></div>
         <div class="sh-opt-b">${o.kai?'<span class="sh-kai">Kai pick</span>':''}<b>${esc(o.short)}</b><span class="sh-pn">${esc(n.ptype)}</span>
           <span class="sh-pr">${fmt(o.price)} · ${delta!=null?`<i class="${delta>0?'is-over':''}">${fmt(Math.abs(round2(delta)))} ${delta>0?'over':'under'}</i>`:esc(o.store)}</span>
-          <span class="sh-st">${o.stock?'In stock':'Ships in 1–2 weeks'}</span></div>
-        ${on?`<span class="sh-def">${CHECK_SM} Default</span>`:`<button class="sh-setdef" type="button" onclick="shopPick('${b.id}',${n.i},${o.i})">Set as default</button>`}</div>`; }).join('')}</div>
-    ${p!=null?`<div class="sh-fit"><div class="sh-fit-l"><b>Same product, ${fits.length} of ${rooms.length} ${rooms.length===1?'task fits':'tasks fit'}</b>
-        <span class="sh-fit-gs">${rooms.map(r=>{ const st=slotState(b,S,n,r); return `<span class="sh-fit-g is-${st}" data-tip="${st==='set'?'Already set':st==='x'?'Won’t fit':'Will be set when you apply'}">${SLOT[st]}${esc(r)}</span>`; }).join('')}</span>
-        ${notes.length?`<span class="sh-fit-x">${SLOT.x}${esc(notes[0])}</span>`:''}</div>
-      ${unsetFit.length?`<button class="btn-s is-ink" type="button" onclick="shopApply('${b.id}',${n.i})">Apply to ${unsetFit.length}</button>`:`<span class="sh-done">${CHECK_SM} Set in ${fits.length} ${fits.length===1?'group':'groups'}</span>`}</div>`
-      :`<div class="sh-fit is-empty">Set a default to fill ${rooms.length} ${rooms.length===1?'task':'tasks'}.</div>`}
+          <span class="sh-st">${o.stock?'In stock':'Ships in 1–2 weeks'}</span>
+          <span class="sh-used">${ub.length?'Default for '+esc(ub.join(', ')):'&nbsp;'}</span></div>
+        ${!selT?'':on?`<span class="sh-def">${CHECK_SM} ${esc(selT.verb)}</span>`:`<button class="sh-setdef" type="button" onclick="shopTaskPick('${b.id}','${selT.key}',${o.i})">Use for ${esc(selT.verb)}</button>`}</div>`; }).join('')}</div>
+    <div class="sh-tp"><div class="sh-tp-h"><span>Task</span><span>Default product</span><span>Price source</span><span class="num">Rate</span></div>${taskRows}</div>
+    ${selP!=null&&pts.length>1&&pts.some(t=>S.tp[t.key]!==selP)?`<div class="sh-tp-all"><button class="btn-s" type="button" onclick="shopAll('${b.id}',${n.i},${selP})">Use ${esc(opts[selP].short)} for all ${pts.length} tasks</button></div>`:''}
   </section>`;
-  const sib = shopNouns().filter(x=>x.dept===n.dept && x.i!==n.i && roomsFor(b,x,S).length);
-  const sibs = sib.map(x=>{ const rs=roomsFor(b,x,S), set=rs.filter(r=>slotState(b,S,x,r)==='set').length, tx=nounTask(x), ex=eff(b,tx), px=S.pick[x.i], ox=set&&px!=null?options(b,x)[px]:null;
+  const sib = shopNouns().filter(x=>x.dept===n.dept && x.i!==n.i);
+  const sibs = sib.map(x=>{ const xs=nounTasks(x).filter(prodTask), set=xs.filter(t=>S.tp[t.key]!=null).length, first=xs.find(t=>S.tp[t.key]!=null), ox=first?options(b,x)[S.tp[first.key]]:null;
     return `<button type="button" class="sh-mini${ox?' is-picked':''}" onclick="shopFocus('${b.id}',${x.i})">
-      <span class="sh-th${ox?'':' is-empty'}" style="${ox?shopImg(x,px):''}"></span>
-      <span class="sh-mini-m"><span class="sh-eb">${esc(x.dept)} · ${esc(x.noun)}</span><b>${esc(tx.verb)} · ${esc(x.noun)}</b> <i>${rs.length} ${rs.length===1?'task':'tasks'}</i></span>
-      <span class="sh-mini-r">${ox?`<span class="sh-picked">${CHECK_SM}${esc(ox.short)} · ${set} of ${rs.length} set</span>`:`<span class="sh-cnt">No product yet</span>`}<span>${fmt(ex.rate)} /${x.unit}</span></span></button>`; }).join('');
+      <span class="sh-th${ox?'':' is-empty'}" style="${ox?shopImg(x,S.tp[first.key]):''}"></span>
+      <span class="sh-mini-m"><span class="sh-eb">${esc(x.dept)} · ${esc(x.trade)}</span><b>${esc(x.noun)}</b> <i>${xs.length} ${xs.length===1?'task':'tasks'}</i></span>
+      <span class="sh-mini-r">${set?`<span class="sh-picked">${CHECK_SM}${set} of ${xs.length} set</span>`:`<span class="sh-cnt">No product yet</span>`}</span></button>`; }).join('');
   const center = `<main class="sh-c">${card}${sibs?`<div class="sh-sibs">${sibs}</div>`:''}</main>`;
-  /* ── right: Measurements or mood board ── */
-  const right = `<aside class="sh-r">
-    <div class="sh-r-h"><div class="pb-seg sh-seg"><button class="${S.right==='measure'?'active':''}" onclick="shopSet('${b.id}','right','measure')">Measurements</button><button class="${S.right==='mood'?'active':''}" onclick="shopSet('${b.id}','right','mood')">Mood board</button></div>
-      ${mf?`<button class="btn-s" type="button" onclick="toast('Edit unit opens the reference unit’s scan')">Edit unit</button>`:''}</div>
-    ${S.right==='measure' ? planHtml(b,S,n) : moodHtml(b,S,n)}</aside>`;
+  /* ── right: mood board only. A price book has no house, so no floor plan or measurements; each job's floor plan is different. ── */
+  const right = `<aside class="sh-r">${moodHtml(b,S,n)}</aside>`;
   V.innerHTML = `<div class="sh">
-    ${mf?`<div class="sh-top"><label class="sh-unit">Unit type <select class="mini-sel" onchange="shopSet('${b.id}','unit',this.value)">${Object.entries(UNIT_TYPES).map(([k,u])=>`<option value="${k}"${k===S.unit?' selected':''}>${u.label} · ${u.units} units</option>`).join('')}</select></label>
-      <span class="sh-top-n">Shop one reference unit per unit type. Kai multiplies it across the building.</span></div>`:''}
+    ${mf?`<div class="sh-top"><label class="sh-unit">Unit type <select class="mini-sel" onchange="shopSet('${b.id}','unit',this.value)">${Object.entries(UNIT_TYPES).map(([k,u])=>`<option value="${k}"${k===S.unit?' selected':''}>${u.label} · ${u.units} units</option>`).join('')}</select></label></div>`:''}
     <div class="sh-cols">${left}${center}${right}</div></div>`;
 }
 const CHECK_SM='<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5 5 9l4.5-6"/></svg>';
@@ -60957,27 +60977,25 @@ function planHtml(b,S,n){
     <div class="pl-key"><span>${SLOT.need}Needs a product</span><span>${SLOT.set}Set</span><span>${SLOT.x}Won’t fit</span></div></div>`;
 }
 function moodHtml(b,S,n){
-  const rooms=roomsFor(b,n,S), p=S.pick[n.i], opt=p!=null?options(b,n)[p]:null;
+  const selT=TASKS.find(t=>t.key===S.sel), p=selT?S.tp[selT.key]:null, opt=p!=null?options(b,n)[p]:null;
   return `<div class="md"><div class="md-h"><b>Mood board · ${esc(b.market)} standard</b> <span>The org’s finish standard</span></div>
-    <div class="md-grid">${MOOD.map(m=>{ const on=m.nouns.includes(n.noun), ns=shopNouns().filter(x=>m.nouns.includes(x.noun) && roomsFor(b,x,S).length), tasks=ns.reduce((k,x)=>k+roomsFor(b,x,S).length,0);
+    <div class="md-grid">${MOOD.map(m=>{ const on=m.nouns.includes(n.noun), ns=shopNouns().filter(x=>m.nouns.includes(x.noun)), tasks=ns.reduce((k,x)=>k+nounTasks(x).filter(prodTask).length,0);
       return `<button type="button" class="md-t${on?' is-on':''}" onclick="${ns.length?`shopFocus('${b.id}',${ns[0].i})`:''}">
         <span class="md-img" style="background:${m.sw}"></span><b>${esc(m.t)}</b>
-        ${on?`<span class="md-rooms">${rooms.map(r=>`<span class="md-room">${esc(r)}${SLOT[slotState(b,S,n,r)]}</span>`).join('')}</span>${opt?`<span class="md-match">${esc(opt.short)} matches</span>`:''}`
-            :`<span class="md-sub">${ns.length?esc(ns.map(x=>x.noun).slice(0,2).join(', '))+' · '+tasks+' tasks':'Not in this book'}</span>`}</button>`; }).join('')}</div></div>`;
+        <span class="md-sub">${ns.length?esc(ns.map(x=>x.noun).slice(0,2).join(', '))+' · '+tasks+' tasks':'Not in this book'}</span>
+        ${on&&opt?`<span class="md-match">${esc(opt.short)} matches</span>`:''}</button>`; }).join('')}</div></div>`;
 }
-function shopFocus(id,i){ const b=BOOKS.find(x=>x.id===id); shopState(b).focus=i; renderBook(); }
-function shopFocusRoom(id,room){ toast(room); }
+function shopFocus(id,i){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), n=nounById(i); S.focus=i; const pts=nounTasks(n).filter(prodTask); S.sel=(pts.find(t=>S.tp[t.key]==null)||pts[0]||{}).key; renderBook(); }
+function shopTask(id,key){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), t=TASKS.find(x=>x.key===key); S.focus=t.n.i; S.sel=key; renderBook(); }
 function shopSet(id,k,v){ const b=BOOKS.find(x=>x.id===id); shopState(b)[k]=v; renderBook(); }
-function shopSync(b,n){ const S=shopState(b), d=bookData(b), on=S.set[n.i]&&S.set[n.i].size;
-  TASKS.filter(t=>t.n.i===n.i && (t.verb==='Replace'||t.verb==='Install new')).forEach(t=>{ d.tasks[t.key].product=!!on; });
-  markEdited(b); syncChk(b); }
-function shopPick(id,i,o){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), n=nounById(i), opt=options(b,n)[o];
-  S.pick[i]=o; if(S.set[i]) S.set[i]=new Set([...S.set[i]].filter(r=>!fitNote(n,r,o)));
-  shopSync(b,n); logChange(b,`Set ${opt.short} as the default ${n.noun.toLowerCase()}`, `${roomsFor(b,n,S).length} tasks`, []);
-  renderBook(); toast(`${opt.short} is the default ${n.noun.toLowerCase()}. Apply it to the groups it fits.`); }
-function shopApply(id,i){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), n=nounById(i), p=S.pick[i];
-  const fits=roomsFor(b,n,S).filter(r=>!fitNote(n,r,p)); S.set[i]=new Set(fits);
-  shopSync(b,n); renderBook(); toast(`${options(b,n)[p].short} set in ${fits.length} ${fits.length===1?'group':'groups'}`); }
+function shopSync(b,n){ const S=shopState(b), d=bookData(b); nounTasks(n).filter(prodTask).forEach(t=>{ d.tasks[t.key].product=S.tp[t.key]!=null; }); markEdited(b); syncChk(b); }
+function shopTaskPick(id,key,v){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), t=TASKS.find(x=>x.key===key);
+  if(v===''||v==null) delete S.tp[key]; else S.tp[key]=+v; S.focus=t.n.i; S.sel=key; shopSync(b,t.n);
+  if(S.tp[key]!=null){ const o=options(b,t.n)[S.tp[key]]; logChange(b,`Set ${o.short} as the default for ${taskName(t)}`, '1 task', []); toast(`${o.short} is the default for ${taskName(t)}.`); }
+  renderBook(); }
+function shopAll(id,i,o){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), n=nounById(i), pts=nounTasks(n).filter(prodTask), opt=options(b,n)[o];
+  pts.forEach(t=>{ S.tp[t.key]=o; }); shopSync(b,n); logChange(b,`Set ${opt.short} as the default ${n.noun.toLowerCase()}`, `${pts.length} tasks`, []);
+  renderBook(); toast(`${opt.short} is the default for all ${pts.length} ${n.noun.toLowerCase()} tasks.`); }
 
 function renderBook(){
   const b=BOOKS.find(x=>x.id===L.book), V=$('vBook');
@@ -61192,8 +61210,14 @@ function renderBookOverview(b,V){
 })();
 
 /* Overrides: click a count to list the tasks that don't follow that trade's or Department's defaults. */
+/* Duration: a number and a unit. Dec 9: a price book rule set by trade, with task overrides. Old values are plain day counts. */
+const DUR_U={h:['hour','hours','hr'],d:['day','days','d'],w:['week','weeks','wk']};
+function durP(v){ if(v==null||v==='') return null; if(typeof v==='number') return {n:v,u:'d'}; const m=String(v).match(/^([\d.]+)\s*([hdw])$/); return m?{n:+m[1],u:m[2]}:null; }
+function durFmt(v,short){ const d=durP(v); if(!d) return ''; return short?`${d.n} ${DUR_U[d.u][2]}`:`${d.n} ${DUR_U[d.u][d.n===1?0:1]}`; }
+function durCtl(v,on,cls,inh){ const own=durP(v), ih=!own&&durP(inh), d=own||{n:'',u:ih?ih.u:'d'}; if(ih) cls=(cls||'')+' is-inh'; else if(!own && /is-li/.test(cls||'')) cls+=' is-inh is-blank'; const fire=`(function(c){ const n=c.querySelector('input').value, u=c.querySelector('select').value; ${on}(n===''?'':n+u); })(this.closest('.dur-c'))`;
+  return `<span class="dur-c ${cls||''}" onclick="event.stopPropagation()"><input type="number" min="0" step="0.5" inputmode="decimal" placeholder="${ih?ih.n:'—'}" aria-label="Duration${ih?' (same as task)':''}" title="${ih?'Same as the task. Type a number to set this line item’s own duration.':''}" value="${d.n}" onchange="${fire}"><select aria-label="Duration unit" onchange="${fire}">${Object.entries(DUR_U).map(([k,x])=>`<option value="${k}"${d.u===k?' selected':''}>${x[1]}</option>`).join('')}</select></span>`; }
 const OV_LBL={setup:'Price source',cost:'Cost',bidReq:'Bid required',perf:'Performed by',dur:'Duration',sel:'Selected by',pur:'Purchased by'};
-const ovFmt=(k,v)=>k==='bidReq'?(v?'Yes':'No'):k==='dur'?`${v} ${v===1?'day':'days'}`:String(v);
+const ovFmt=(k,v)=>k==='bidReq'?(v?'Yes':'No'):k==='dur'?durFmt(v):String(v);
 function openOvr(scope,name){
   const b=BOOKS.find(x=>x.id===L.book), d=bookData(b), def=d[scope][name];
   const keys=scope==='trades'?['setup','cost','bidReq','perf','dur']:['sel','pur'];
@@ -61215,7 +61239,7 @@ function renderTrades(b,V){
   const overrides=(filter,keys)=>TASKS.filter(x=>filter(x) && d.tasks[x.key].answered && keys.some(k=>d.tasks[x.key].ov[k]!==undefined && !(k==='setup'&&x.verb==='Document'&&d.tasks[x.key].ov[k]==='None'))).length;
   let table;
   if(by==='trade'){
-    table=`<table class="tt"><thead><tr><th>Trade</th><th>Tasks in book</th><th>Contractors in ${esc(b.market)} ${ti(TIP.cos)}</th><th>Price source ${ti(TIP.setup)}</th><th>Bid required ${ti(TIP.bidreq)}</th><th>Cost ${ti(TIP.cost)}</th><th>Performed by ${ti(TIP.perf)}</th><th>Typical duration ${ti(TIP.dur)}</th><th>Overrides ${ti(TIP.ovr)}</th></tr></thead><tbody>
+    table=`<table class="tt"><thead><tr><th>Trade</th><th>Tasks in book</th><th>Contractors in ${esc(b.market)} ${ti(TIP.cos)}</th><th>Price source ${ti(TIP.setup)}</th><th>Bid required ${ti(TIP.bidreq)}</th><th>Cost ${ti(TIP.cost)}</th><th>Performed by ${ti(TIP.perf)}</th><th>Duration ${ti(TIP.dur)}</th><th>Overrides ${ti(TIP.ovr)}</th></tr></thead><tbody>
     ${TRADES2.map(t=>{ const tr=d.trades[t], n=TASKS.filter(x=>x.n.trade===t).length, ov=overrides(x=>x.n.trade===t,['setup','cost','bidReq','perf','dur']);
       const inUse=used.includes(t), nb=TASKS.filter(x=>x.n.trade===t&&d.tasks[x.key].inBook).length;
       return `<tr class="${inUse?'':'is-unused'}"><td class="nm">${esc(t)}${inUse?'':'<span class="tt-un">Not in this book</span>'}</td><td class="num">${nb}</td>
@@ -61224,7 +61248,7 @@ function renderTrades(b,V){
         <td>${tr.setup==='Bid'?`<select class="mini-sel" onchange="setDef('trades','${t}','bidReq',this.value==='Yes')"><option${tr.bidReq?' selected':''}>Yes</option><option${tr.bidReq?'':' selected'}>No</option></select>`:'<span class="muted">—</span>'}</td>
         <td>${sel('trades',t,'cost',['Blended','Split'])}</td>
         <td>${sel('trades',t,'perf',['Org','Contractor'])}</td>
-        <td><select class="mini-sel" onchange="setDef('trades','${t}','dur',+this.value)">${[1,2,3,4,5,7,9,10,14].map(x=>`<option value="${x}"${tr.dur===x?' selected':''}>${x} ${x===1?'day':'days'}</option>`).join('')}</select></td>
+        <td>${durCtl(tr.dur,`(v=>setDef('trades','${t}','dur',v))`,'is-mini')}</td>
         <td class="num ovr${ov?' has':''}">${ov?`<button type="button" class="ovr-n" onclick="openOvr('trades','${t}')">${ov}</button>`:ov}</td></tr>`; }).join('')}
     </tbody></table>`;
   } else {
@@ -61247,7 +61271,7 @@ function renderTrades(b,V){
 }
 function setDef(scope,name,k,v){
   const b=BOOKS.find(x=>x.id===L.book), old=bookData(b)[scope][name][k]; bookData(b)[scope][name][k]=v; markEdited(b); renderTrades(b,$('vBook'));
-  const fmtV=x=>x===true?'Yes':x===false?'No':k==='setup'?(SRC_LBL[x]||x):k==='dur'?x+(x===1?' day':' days'):x, lbl={setup:'Price source',dur:'Duration',cost:'Cost',bidReq:'Bid required',perf:'Performed by',sel:'Selected by',pur:'Purchased by',gl:'GL code'}[k];
+  const fmtV=x=>x===true?'Yes':x===false?'No':k==='setup'?(SRC_LBL[x]||x):k==='dur'?durFmt(x):x, lbl={setup:'Price source',dur:'Duration',cost:'Cost',bidReq:'Bid required',perf:'Performed by',sel:'Selected by',pur:'Purchased by',gl:'GL code'}[k];
   const inScope=TASKS.filter(t=>scope==='trades'?t.n.trade===name:t.n.dept===name);
   const lines=inScope.slice(0,4).map(t=>({dept:t.n.dept, code:tcode(t), name:`${t.verb} ${t.n.noun.toLowerCase()}`, txt:`${lbl} ${fmtV(old)} \u2192 ${fmtV(v)}`}));
   logChange(b, `Changed ${name} ${lbl.toLowerCase()} to ${fmtV(v)}`, `${inScope.length} tasks`, lines);
@@ -61382,6 +61406,8 @@ function liRefresh(b){ markEdited(b); syncChk(b); const w=document.querySelector
 function prExp(key){ const E=L.pr.exp; E.has(key)?E.delete(key):E.add(key); liRefresh(BOOKS.find(x=>x.id===L.book)); }
 function prExpAll(on){ const b=BOOKS.find(x=>x.id===L.book); L.pr.exp = on ? new Set([...document.querySelectorAll('.pr-r[data-k]')].map(r=>r.dataset.k).filter(k=>!k.startsWith('ns:'))) : new Set(); liRefresh(b); }
 function prLi(key,i,f,v){ const b=BOOKS.find(x=>x.id===L.book), t=TASKS.find(x=>x.key===key), ls=liFor(b,t), l=ls[i];
+  if(f==='dur'){ if(v) l.dur=v; else delete l.dur; logChange(b,`Set a line item duration on ${taskName(t)}`,'1 line item',[]); return liRefresh(b); }
+  if(f==='allow'){ const n=parseFloat(String(v).replace(/[^0-9.\-]/g,'')); if(String(v).trim()===''||isNaN(n)) delete l.allow; else l.allow=round2(n); logChange(b,`Set a line item allowance on ${taskName(t)}`,'1 line item',[]); return liRefresh(b); }
   if(f==='name'||f==='sku'){ l[f]=String(v).trim(); } else { const n=parseFloat(String(v).replace(/[^0-9.\-]/g,'')); if(isNaN(n)) return; l[f]=f==='qty'?n:round2(n); }
   if(f==='cost'||f==='kind') liSum(b,key);
   const a=bookData(b).tasks[key]; if(!a.answered&&(a.labor||a.mat)){ a.answered=true; }
@@ -61390,15 +61416,15 @@ function prLiAdd(key){ const b=BOOKS.find(x=>x.id===L.book), t=TASKS.find(x=>x.k
 function prLiDel(key,i){ const b=BOOKS.find(x=>x.id===L.book), t=TASKS.find(x=>x.key===key), ls=liFor(b,t); ls.splice(i,1); liSum(b,key); liRefresh(b); }
 function liBlock(b,t,e){ if(e.setup==='None') return ''; const ls=liFor(b,t), u=t.n.unit, k=t.key, stop='onclick="event.stopPropagation()"';
   const priced=e.setup!=='None'&&e.setup!=='Bid';
-  const note=e.setup==='None'?'Document captures photos and notes. It has no line items.':e.setup==='Bid'?'Bid: the contractor prices this task on each job. Line items list what the bid covers.':!e.answered?'No price yet. Enter costs on the line items to price this task.':'';
+  const note=e.setup==='None'?'Document captures photos and notes. It has no line items.':e.setup==='Bid'?'Bid: the contractor prices this task on each job. Line items list what the bid covers.':!e.answered?'No price yet. Enter costs on the line items to price this task.':isAllow(e.setup)?`Material lines share the task’s ${fmt(e.allowance)} allowance unless you give one its own.`:'';
   const inp=(i,f,v,cls,ph)=>`<input class="li-in${cls?' '+cls:''}" value="${v==null?'':esc(String(v))}" placeholder="${ph||''}" ${stop} onchange="prLi('${k}',${i},'${f}',this.value)">`;
   return `<div class="pli">${note?`<div class="pli-note">${note}</div>`:''}
     ${ls.length?`<div class="pli-hd"><span>Line item</span><span>Type</span><span>Unit</span><span>SKU</span><span>Default qty</span><span></span><span class="m">Cost</span></div>
     ${ls.map((l,i)=>`<div class="pli-r"><span>${inp(i,'name',l.name)}</span>
       <span><select class="pr-sel pli-k" ${stop} onchange="prLi('${k}',${i},'kind',this.value)">${['Material','Labor'].map(o=>`<option${l.kind===o?' selected':''}>${o}</option>`).join('')}</select></span>
       <span></span><span>${inp(i,'qty',l.qty,'is-num pli-qty')}</span><span>${inp(i,'sku',l.sku,'is-mono',l.kind==='Material'?'Add SKU':'')}</span>
-      <span></span><span></span><span></span><span></span>
-      <span class="m pli-c">${priced?inp(i,'cost',l.cost.toFixed(2),'is-num'):'<span class="muted">—</span>'}<button type="button" class="pli-x" aria-label="Remove ${esc(l.name)}" ${stop} onclick="prLiDel('${k}',${i})">${XS}</button></span></div>`).join('')}`:''}
+      <span></span><span></span><span></span><span>${durCtl(l.dur,`(v=>prLi('${k}',${i},'dur',v))`,'is-li',e.dur)}</span>
+      <span class="m pli-c">${isAllow(e.setup)&&l.kind==='Material'?`<span class="pli-al${l.allow!=null?' is-own':''}"><i>allow.</i>${inp(i,'allow',l.allow!=null?l.allow.toFixed(2):'','is-num','Task')}</span>`:priced?inp(i,'cost',l.cost.toFixed(2),'is-num'):'<span class="muted">—</span>'}<button type="button" class="pli-x" aria-label="Remove ${esc(l.name)}" ${stop} onclick="prLiDel('${k}',${i})">${XS}</button></span></div>`).join('')}`:''}
     ${e.setup!=='None'?`<div class="pli-ft"><button type="button" class="link" ${stop} onclick="prLiAdd('${k}')">+ Add line item</button>${priced&&e.answered?`<span>Per ${esc(u)}: material ${fmt(e.mat||0)} · labor ${fmt(e.labor||0)}</span>`:''}</div>`:''}</div>`; }
 /* Decisions Kai needs from the admin, as rows of the Pricing table itself: same columns, highlighted, on top. */
 function needRows(b){
@@ -61462,7 +61488,7 @@ function renderPricing(b,V){
   const stop='onclick="event.stopPropagation()" onmousedown="event.stopPropagation()"';
   const srcSel=(t,e)=>`<select class="pr-sel" ${stop} aria-label="Price source" onchange="prRow('${t.key}','setup',this.value)">${e.answered?'':'<option value="" selected>No price</option>'}${['Fixed','Allowance','Bid'].map(o=>`<option value="${o}"${e.answered&&(e.setup===o||(o==='Allowance'&&e.setup==='Budget'))?' selected':''}>${SRC_SHORT[o]}</option>`).join('')}</select>`;
   const roleSel=(t,e,k,lbl)=>`<select class="pr-sel pr-role" ${stop} aria-label="${lbl}" title="${lbl}" onchange="prRow('${t.key}','${k}',this.value)">${[['Org','Org'],['Contractor','Contractor']].map(([o,l])=>`<option value="${o}"${e[k]===o?' selected':''}>${l}</option>`).join('')}</select>`;
-  const durSel=(t,e)=>`<select class="pr-sel pr-dur" ${stop} aria-label="Days" onchange="prRow('${t.key}','dur',this.value)"><option value="">—</option>${[1,2,3,4,5,7,9,10,14].map(x=>`<option value="${x}"${e.dur===x?' selected':''}>${x}d</option>`).join('')}</select>`;
+  const durSel=(t,e)=>durCtl(e.dur,`(v=>prRow('${t.key}','dur',v))`);
   const row=({t,e})=>{ const n=t.n, open=!e.answered;
     const price=open?'—':priceCell(e,t.key);
     return `<div class="pr-r${open?' is-open':''}${P.key===t.key?' is-sel':''}" data-k="${t.key}" onclick="prOpen('${t.key}')">
@@ -61500,15 +61526,14 @@ function renderPricing(b,V){
       <label class="pb-search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>
         <input type="text" id="prQ" placeholder="Search a task" value="${esc(P.q)}" oninput="L.pr.q=this.value;prKeep()"></label>
       ${P.show==='look'||P.show==='need'?'':`<div class="pr-rows" role="group" aria-label="Rows">${[['all','Tasks and line items'],['tasks','Tasks only']].map(([k,l])=>`<button type="button" class="${(P.rows||'all')===k?'on':''}" onclick="prSet('rows','${k}')">${l}</button>`).join('')}</div>`}
-      ${P.show==='look'?'':`<details class="pr-colm"><summary class="pb-sel">Columns${P.hide.size?` · ${P.hide.size} hidden`:''}</summary><div class="pr-colm-p">
-        ${PR_COLS.map((c,j)=>`<label${j===0||j===PR_COLS.length-1?' class="is-fixed"':''}><input type="checkbox"${P.hide.has(j+1)?'':' checked'}${j===0||j===PR_COLS.length-1?' disabled':''} onchange="prHide(${j+1},!this.checked)">${c.n}</label>`).join('')}
-        ${P.hide.size?`<button type="button" class="link" onclick="prShowAll()">Show all columns</button>`:''}</div></details>`}
       <span class="pb-tools-sp"></span>${P.show==='look'?'':'<span class="pr-legend"><i></i>Overrides its trade or Department default</span>'}
     </div>
     ${NEED.n?(P.show==='need'
       ?`<div class="pr-strip is-in"><span><b>Showing the ${NEED.n} ${NEED.n===1?'thing':'things'} that need you</b></span><button type="button" class="link" onclick="prSet('show','all')">Back to the full book</button></div>`
       :`<div class="pr-strip"><span><b>${NEED.n} ${NEED.n===1?'thing needs':'things need'} you</b> · ${NEED.parts.join(' · ')}</span><button type="button" class="btn-s is-ink" onclick="prSet('show','need')">Review them</button></div>`):''}
-    ${P.show==='look'?lookTbl:`<div class="pr" id="prT">${P.show!=='need'&&groups.length>1?`<nav class="pr-jb" aria-label="Jump to a group">${groups.map(([g,xs],gi)=>`<button type="button" data-g="${gi}" onclick="prJump(${gi})">${esc(g)}<i>${xs.length}</i></button>`).join('')}</nav>`:''}<div class="pr-hd is-2"><span>Task<i>Line item</i></span>${PR_COLS.slice(1,9).map((c,j)=>`<span class="pr-hc">${c.h}${c.s?`<i>${c.s}</i>`:''}<button type="button" class="pr-hx" title="Hide ${c.n}" aria-label="Hide ${c.n} column" onclick="prHide(${j+2},true)"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg></button></span>`).join('')}<span class="m">Price<i>Cost</i></span></div>
+    ${P.show==='look'?lookTbl:`<div class="pr" id="prT">${P.show!=='need'&&groups.length>1?`<nav class="pr-jb" aria-label="Jump to a group">${groups.map(([g,xs],gi)=>`<button type="button" data-g="${gi}" onclick="prJump(${gi})">${esc(g)}<i>${xs.length}</i></button>`).join('')}</nav>`:''}<div class="pr-hd is-2">${PR_COLS.map((c,j)=>{ const i=j+1, lab=j===0?'Task<i>Line item</i>':j===PR_COLS.length-1?'Price<i>Cost</i>':`${c.h}${c.s?`<i>${c.s}</i>`:''}`;
+        let k=i-1, gap=[]; while(k>=1&&P.hide.has(k)){ gap.unshift(k); k--; }
+        return `<span class="pr-hc${j===PR_COLS.length-1?' m':''}">${gap.length?`<button type="button" class="pr-hgap" title="Show ${gap.map(g=>PR_COLS[g-1].n).join(', ')}" aria-label="Show hidden columns" onclick="prShowCols([${gap}])">‹›</button>`:''}${lab}<button type="button" class="pr-hx" aria-label="${esc(c.n)} column options" onclick="prHm(event,${i})"><svg viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3"/></svg></button></span>`; }).join('')}</div>
       ${P.show==='need'?NEED.html:`
       ${P.show==='add'?'':nsRows}
       ${groups.length?groups.map(([g,xs],gi)=>`<div class="pr-g" id="prg-${gi}">${esc(g)}<span>${xs.length} tasks</span></div>${xs.map(row).join('')}`).join(''):(nsRows?'':'<div class="pr-more">No tasks match.</div>')}`}
@@ -61516,12 +61541,23 @@ function renderPricing(b,V){
   prCols(); prJbSync();
 }
 /* Columns, like a spreadsheet: any but Task and Price can be hidden. The table also drops some on its own as it narrows. */
-const PR_COLS=[{n:'Task',min:150,w:'minmax(150px,1.6fr)'},{n:'Cost type',h:'&nbsp;',s:'Cost type',min:96,w:'96px'},{n:'Unit',h:'Unit',min:40,w:'40px'},{n:'Default qty',h:'&nbsp;',s:'Default qty',min:84,w:'84px'},
+const PR_COLS=[{n:'Task',min:150,w:'minmax(150px,1.6fr)'},{n:'Cost type',h:'Cost type',min:96,w:'96px'},{n:'Unit',h:'Unit',min:40,w:'40px'},{n:'Default qty',h:'Default qty',min:84,w:'84px'},
   {n:'Price source · SKU',h:'Price source',s:'SKU',min:132,w:'132px'},{n:'Selected by',h:'Selected by',min:112,w:'minmax(112px,.75fr)'},{n:'Purchased by',h:'Purchased by',min:112,w:'minmax(112px,.75fr)'},
-  {n:'Performed by',h:'Performed by',min:112,w:'minmax(112px,.75fr)'},{n:'Days',h:'Days',min:64,w:'64px'},{n:'Price · Cost',min:128,w:'minmax(128px,1fr)'}];
+  {n:'Performed by',h:'Performed by',min:112,w:'minmax(112px,.75fr)'},{n:'Duration',h:'Duration',min:132,w:'132px'},{n:'Price · Cost',min:128,w:'minmax(128px,1fr)'}];
 /* When the table is too narrow for every column, these go first. */
 const PR_DROP=[4,9,3,2,7,6,8,5];
-function prHide(i,on){ const H=L.pr.hide; on?H.add(i):H.delete(i); const d=document.querySelector('.pr-colm'), open=d&&d.open; renderPricing(BOOKS.find(x=>x.id===L.book),$('vBook')); if(open){ const n=document.querySelector('.pr-colm'); if(n) n.open=true; } }
+function prHide(i,on){ const H=L.pr.hide; on?H.add(i):H.delete(i); renderPricing(BOOKS.find(x=>x.id===L.book),$('vBook')); }
+function prShowCols(xs){ xs.forEach(i=>L.pr.hide.delete(i)); renderPricing(BOOKS.find(x=>x.id===L.book),$('vBook')); }
+function prHmClose(){ document.querySelectorAll('.pr-hm').forEach(m=>m.remove()); document.querySelectorAll('.pr-hc.is-menu').forEach(c=>c.classList.remove('is-menu')); }
+function prHm(ev,i){ ev.stopPropagation(); const open=document.querySelector('.pr-hm[data-i="'+i+'"]'); prHmClose(); if(open) return;
+  const btn=ev.currentTarget, r=btn.getBoundingClientRect(), fixed=i===1||i===PR_COLS.length, H=[...L.pr.hide].sort((a,b)=>a-b);
+  btn.closest('.pr-hc').classList.add('is-menu');
+  const m=document.createElement('div'); m.className='pr-hm'; m.dataset.i=i;
+  m.innerHTML=`<div class="pr-hm-t">${esc(PR_COLS[i-1].n)}</div>${fixed?'<span class="pr-hm-n">This column always shows.</span>':`<button type="button" onclick="prHmClose();prHide(${i},true)">Hide column</button>`}
+    ${H.length?`<div class="pr-hm-s">Hidden</div>${H.map(h=>`<button type="button" onclick="prHmClose();prShowCols([${h}])">Show ${esc(PR_COLS[h-1].n)}</button>`).join('')}${H.length>1?`<button type="button" onclick="prHmClose();prShowAll()">Show all columns</button>`:''}`:''}`;
+  document.body.appendChild(m); const w=m.offsetWidth; m.style.top=(r.bottom+4)+'px'; m.style.left=Math.max(8,Math.min(r.right-w,window.innerWidth-w-8))+'px'; }
+document.addEventListener('click',e=>{ if(!e.target.closest('.pr-hm')) prHmClose(); });
+document.addEventListener('scroll',e=>{ if(!(e.target.closest&&e.target.closest('.pr-hm'))) prHmClose(); },true);
 function prShowAll(){ L.pr.hide.clear(); renderPricing(BOOKS.find(x=>x.id===L.book),$('vBook')); }
 function prCols(){
   const t=$('prT'), st=document.getElementById('prColsCss')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'prColsCss'}));
@@ -61606,9 +61642,9 @@ function renderPrPanel(){
       <span class="inh">Goes to the contractor in the Scope of Work${e.setup==='Bid'?' and the bid request':''}.</span></div>
     <div class="side-sec"><span class="side-h">Directions · this option</span>
       <div class="pf"><textarea class="pf-ta" placeholder="How to do this task" onchange="prNote('opt','directions',this.value)">${esc(a.directions||'')}</textarea><span class="inh">Shows on the Scope of Work.</span></div></div>
-    <div class="side-sec"><span class="side-h">Timing ${ti(TIP.timing)}</span><div class="pf"><span class="pf-l">Typical duration</span>
-      <select class="mini-sel" style="width:140px" onchange="prDur(this.value)"><option value="">Not set</option>${[1,2,3,4,5,7,9,10,14].map(x=>`<option value="${x}"${e.dur===x?' selected':''}>${x} ${x===1?'day':'days'}</option>`).join('')}</select></div>
-      <span class="inh">Each scope sets this task’s start and completion dates from it.</span></div>
+    <div class="side-sec"><span class="side-h">Timing ${ti(TIP.timing)}</span><div class="pf"><span class="pf-l">Duration</span>
+      ${durCtl(e.dur,'prDur','is-side')}</div>
+      </div>
     <div class="side-sec"><span class="side-h">Product shelf · line items ${ti(TIP.shelf)}</span>
       <div class="li">${lines.map(l=>`<div class="li-r"><span class="li-k">${l.kind}</span><span class="li-n${l.prod&&!e.product&&!A.outside?' is-gap':''}">${esc(l.name)}${l.pick?'<span class="tpick">Kai pick</span>':''}</span><span class="li-c">${l.cost}</span>
         ${l.prod?`<div class="li-sub">${A.outside?'':`<label class="li-ck"><input type="checkbox"${A.subs?' checked':''} onchange="prLine('subs',this.checked)">Allow substitutes</label>
@@ -61652,7 +61688,7 @@ function prToggle(k,x){ const b=BOOKS.find(y=>y.id===L.book), t=TASKS.find(y=>y.
 function prNote(scope,k,v){ const b=BOOKS.find(x=>x.id===L.book), d=bookData(b), t=TASKS.find(x=>x.key===L.pr.key);
   (scope==='noun'?d.nouns[t.n.i]:d.tasks[t.key])[k]=v; markEdited(b); toast('Directions saved'); }
 function prNoun(k,v){ const b=BOOKS.find(x=>x.id===L.book), d=bookData(b), t=TASKS.find(x=>x.key===L.pr.key); d.nouns[t.n.i][k]=v||null; afterPr(); }
-function prDur(v){ const b=BOOKS.find(x=>x.id===L.book), a=bookData(b).tasks[L.pr.key]; a.hasDur=!!v; if(v) a.ov.dur=+v; else delete a.ov.dur; afterPr(); }
+function prDur(v){ const b=BOOKS.find(x=>x.id===L.book), a=bookData(b).tasks[L.pr.key]; a.hasDur=!!v; if(v) a.ov.dur=v; else delete a.ov.dur; afterPr(); }
 function prAnswer(){ const b=BOOKS.find(x=>x.id===L.book), a=bookData(b).tasks[L.pr.key]; a.answered=true; a.missing=null; if(a.labor===undefined) a.labor=null; if(a.mat===undefined) a.mat=null; afterPr(); toast('Choose a price source and enter the rate.'); }
 /* An edit made right in a Pricing row. */
 function prRow(key,k,v){ L.pr.key=key; const b=BOOKS.find(x=>x.id===L.book), a=bookData(b).tasks[key];
@@ -63850,7 +63886,7 @@ const SCREENS = [
     what:'<b>One row per verb and noun</b>: setup, rates, roles, duration. Rows open to their <b>line items</b>, the products and labor that make up the specification.',
     src:['Design reference §2, frame 4.3', 'Dec 11 · everything the template editor does'] },
   { t:'Shop: default products', go: async w => { await wizard(w); await tab(w, 'shop'); },
-    what:'Shop in a price book: <b>picks become defaults for future scopes</b>. One product goes to every task with the same Product Type.',
+    what:'Shop in a price book: <b>each task gets its own default product</b> (Replace, Install new, Repair), or one product for all of an item’s tasks. Picks become defaults for future scopes. The mood board sits beside it; no floor plan, since every house is different.',
     src:['Design reference §6.2, frame 4.4'] },
 ];
 
