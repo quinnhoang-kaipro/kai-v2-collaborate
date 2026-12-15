@@ -57462,6 +57462,7 @@ body:has(.wz-step.is-on .nb-2col.is-wide) .wz-ft-in{max-width:1180px}
 .dur-c input::-webkit-outer-spin-button,.dur-c input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .dur-c select{border:0;border-left:1px solid var(--stroke);padding:0 18px 0 6px;font-family:var(--body);font-size:13px;color:var(--t2);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5l3 3 3-3' fill='none' stroke='%238A8475' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 5px center/9px;-webkit-appearance:none;appearance:none;cursor:pointer}
 .dur-c.is-mini{height:30px}.dur-c.is-side{height:36px}.dur-c.is-side input{width:64px}
+.dur-c.is-side{width:auto;align-self:flex-start;border:0;background:none;gap:6px}.dur-c.is-side input{border:1px solid var(--stroke);background:var(--white)}.dur-c.is-side input:focus{border-color:var(--ink);outline:0}.dur-c.is-side select{border-left:0}
 .tb-crumb{border:0;background:none;padding:0 4px 0 14px;font-family:var(--display);font-size:13px;font-weight:700;color:rgba(255,255,255,.55);cursor:pointer;white-space:nowrap;align-self:center}
 .tb-crumb:hover{color:var(--white)}
 .tb-crumb-s{align-self:center;padding:0 6px;color:rgba(255,255,255,.3);font-size:13px}
@@ -61642,8 +61643,7 @@ function renderPrPanel(){
       <span class="inh">Goes to the contractor in the Scope of Work${e.setup==='Bid'?' and the bid request':''}.</span></div>
     <div class="side-sec"><span class="side-h">Directions · this option</span>
       <div class="pf"><textarea class="pf-ta" placeholder="How to do this task" onchange="prNote('opt','directions',this.value)">${esc(a.directions||'')}</textarea><span class="inh">Shows on the Scope of Work.</span></div></div>
-    <div class="side-sec"><span class="side-h">Timing ${ti(TIP.timing)}</span><div class="pf"><span class="pf-l">Duration</span>
-      ${durCtl(e.dur,'prDur','is-side')}</div>
+    <div class="side-sec"><span class="side-h">Timing ${ti(TIP.timing)}</span><div class="pf">${durCtl(e.dur,'prDur','is-side')}</div>
       </div>
     <div class="side-sec"><span class="side-h">Product shelf · line items ${ti(TIP.shelf)}</span>
       <div class="li">${lines.map(l=>`<div class="li-r"><span class="li-k">${l.kind}</span><span class="li-n${l.prod&&!e.product&&!A.outside?' is-gap':''}">${esc(l.name)}${l.pick?'<span class="tpick">Kai pick</span>':''}</span><span class="li-c">${l.cost}</span>
