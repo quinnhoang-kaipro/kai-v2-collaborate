@@ -139,7 +139,7 @@ const S = {
   poDraft: new Set(),       // orders shown as a draft PO, waiting for Place order
   planRoom: null, todoOpen: false, tkOpen: new Set(), tkShut: new Set(), tkRank: new Map(),
   g: {on: false, cur: null, more: '', done: new Set(), sureOpen: false, list: null, out: new Set()},   // out: tasks unticked from their type's decision; each becomes its own decision   // list: the decisions on the page, fixed while you work through them   // Guided Shop (Option C): decisions, one at a time
-  picks: {st: 'none', p: 0, t0: 0, at: '', changed: new Map(), refresh: new Set(), rt0: 0},   // product picks: made on request from the finished scope   // tkOpen/tkShut: which shelves are open on a room or department page   // todoOpen: Shop's bar, the Still to pick list
+  picks: {st: 'none', p: 0, t0: 0, at: '', changed: new Map(), refresh: new Set(), rt0: 0, doneT: new Set(), front: [], ms: 0},   // product picks: made on request from the finished scope   // tkOpen/tkShut: which shelves are open on a room or department page   // todoOpen: Shop's bar, the Still to pick list
             // the floor plan, filtered to Needs product: the room whose list shows
   track: false, trackDay: 0,  // Track orders: the grid for what's been ordered or bought; trackDay moves 'today' for the demo
   tlCon: new Set(),         // Merged Timeline: contractors picked in the filter (none = all)
@@ -155,7 +155,8 @@ const S = {
   subDraft: null,           // the substitution dialog while it's open
   dQty: null,               // the product sheet's count before Add
   dSup: null,               // the product sheet's store before Add (a pick changes store at once)
-  car: {}                   // need id → how far its room-view carousel is scrolled
+  car: {},                  // need id → how far its room-view carousel is scrolled
+  shOpen: new Set(), shShut: new Set(), shAll: new Set(), shMode: {}, shRow: new Set(), shAlt: {}, shDD: null, shQ: {}, shBig: false   // shared products: need id → set no, groups opened / folded, rooms selected, full lists, searches, the set being changed
 };
 
 /* ── Helpers: needs, quantities, stock ── */
@@ -665,6 +666,141 @@ function pickHtml(needs){
   const sum = [`${needs.length} ${needs.length === 1 ? 'task' : 'tasks'}`, prods ? `${prods} ${prods === 1 ? 'product' : 'products'}` : '', open ? `${open} ${open === 1 ? 'needs' : 'need'} a product` : ''].filter(Boolean).join(' · ');
   return `<div class="split"><div class="split-hd"><b>Tasks</b><span>${sum}${needs.length > 1 ? ' · pick a product below, then choose its tasks' : ''}</span></div>${rows}</div>`;
 }
+/* ═════════════ SHOP: shared products ═════════════
+   The same scope item in more than one room (Replace : LVP in four rooms) is one product
+   decision. Every ticked room gets that product, and choosing it in any one of them changes
+   them all. Untick a room to choose its own product there. KaiWeb calls these "Common
+   products" and labels them Trade → Task → Option; here the title is the product and the
+   rooms are listed by name, each with its own task and amount. */
+const LINK = '<svg class="ic-link" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.6 9.4a2.6 2.6 0 0 0 3.7 0l2.3-2.3a2.6 2.6 0 0 0-3.7-3.7l-.9.9M9.4 6.6a2.6 2.6 0 0 0-3.7 0L3.4 8.9a2.6 2.6 0 0 0 3.7 3.7l.9-.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+const shKey = n => `${n.cat}|${optShort(n).toLowerCase().replace(/s$/, '')}`;
+let SH_G = null, SH_ALL = false, SH_PER = false;   // SH_PER: drawing a shared item's "Choose per task" shelves   // SH_ALL: drawing the every-room page, where shared items are chosen in their own section
+const SH_L = 'ABCDEFGH';
+/* Demo, "Bigger job": copies each room of a shared item into Units 2–4, so an item covers 12–16 rooms.
+   Only this section grows; the left panel and totals stay the six-room job. */
+const SH_UNITS = ['Unit 2', 'Unit 3', 'Unit 4'], SH_SYN = {};
+function shSyn(n, u, ui){
+  const rid = `u${ui}-${n.room}`;
+  if(!ROOM[rid]) ROOM[rid] = {...ROOM[n.room], id: rid, name: `${u} · ${ROOM[n.room].name}`, base: n.room, u: ui, syn: true};
+  const id = `${rid}~${n.id}`;
+  return SH_SYN[id] || (SH_SYN[id] = {...n, id, room: rid, of: undefined, more: [], backups: [], syn: true});
+}
+function shGroups(){
+  if(SH_G) return SH_G;
+  const m = new Map(), rix = n => (ROOM[n.room].u || 0) * 100 + ROOMS.findIndex(r => r.id === (ROOM[n.room].base || n.room));
+  NEEDS.forEach(n => { const k = shKey(n); if(!m.has(k)) m.set(k, []); m.get(k).push(n); });
+  SH_G = [...m.entries()].filter(([, ns]) => new Set(ns.map(n => n.room)).size > 1)
+    .map(([k, ns]) => ({k, cat: ns[0].cat, ns: (S.shBig ? ns.concat(SH_UNITS.flatMap((u, i) => ns.map(n => shSyn(n, u, i + 2)))) : ns).sort((a, b) => rix(a) - rix(b))}))
+    .sort((a, b) => leftIx(a.ns[0]) - leftIx(b.ns[0]));
+  return SH_G;
+}
+const shOf = n => n && shGroups().find(g => g.ns.includes(n));
+// Rooms are "together" simply when they have the same product. No sets, no codes: each room shows its product.
+const shMates = n => { const g = shOf(n); return g && n.pick ? g.ns.filter(m => m.pick === n.pick) : [n]; };
+const shLinked = n => { const g = shOf(n); return g && shMates(n).length > 1 ? g : null; };
+const shUsed = g => { const c = new Map(); g.ns.forEach(n => { if(n.pick) c.set(n.pick, (c.get(n.pick) || 0) + 1); });
+  return [...c.entries()].sort((a, b) => b[1] - a[1]).map(([sku]) => ({sku, ns: g.ns.filter(n => n.pick === sku)})); };
+const roomsTxt = ns => andList(ns.map(n => esc(ROOM[n.room].name)));
+const shRoomsTxt = ns => ns.length > 3 ? `${ns.slice(0, 2).map(n => esc(ROOM[n.room].name)).join(', ')} and ${ns.length - 2} more rooms` : roomsTxt(ns);
+const shRm = n => esc(ROOM[n.room].name);
+const shTk = n => `${esc(ROOM[n.room].name)} › ${esc(n.task)}`;   // a shared row is a task, named the way the left panel names it
+const shTasksTxt = ns => ns.length > 3 ? `${ns.slice(0, 2).map(shTk).join(', ')} and ${ns.length - 2} more tasks` : andList(ns.map(shTk));
+// "Paragon Mix Plus LVP · Bedroom 2 uses Sterling Oak LVP": the usual product, then who differs and how
+const shOddTxt = used => { const odd = used.slice(1).flatMap(u => u.ns);
+  return `${esc(shortName(CATALOG[used[0].sku]))} · <em>${odd.length === 1 ? `${shRm(odd[0])} uses ${esc(shortName(CATALOG[odd[0].pick]))}` : odd.length === 2 ? `${roomsTxt(odd)} use something else` : `${odd.length} tasks use something else`}</em>`; };
+function shareHtml(){
+  const G = shGroups(); if(!G.length) return '';
+  const done = G.filter(g => pkSecReady(g.ns.filter(n => !n.syn)) && g.ns.every(n => n.pick)).length;
+  return `<div class="rm shp" data-sh="1"><div class="rm-hd"><h3>Shared products</h3><span>One pick for several tasks · ${done} of ${G.length} chosen</span></div>
+    ${G.map(shGroupHtml).join('')}</div>`;
+}
+const SH_CAR = open => `<span class="nb-car${open ? ' o' : ''}" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M4.5 3L7.5 6l-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+const SH_DD = '<svg class="nb-dd-car" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* One shared item, opened: a plain list of rooms. Each room shows its product in a dropdown; the
+   dropdown offers the products the other rooms use ("Same as Kitchen and Bathroom") or another one.
+   One button changes every room at once. Rooms that are missing it get one button to catch up. */
+/* A shared item whose recommendations are still loading: everything the scope already knows (name, tasks,
+   rooms) is there; only the product, the price and the shelf are placeholders. The first item shows its shelf. */
+const SK = (w, h) => `<i class="sk" style="width:${w};height:${h || 10}px"></i>`;
+function shLoadHtml(g){
+  const N = g.ns.length, k = esc(g.k), q0 = pkQueue()[0], cur = !!q0 && g.ns.includes(q0);
+  const chips = g.ns.slice(0, 2).map(n => `<span class="shg-rm">${shRm(n)}</span>`).join('') + (N > 2 ? `<span class="shg-more">+${N - 2}</span>` : '');
+  const open = (shGroups()[0] || {}).k === g.k && !S.shShut.has(g.k), LIM = 6;
+  const hd = `<header class="shg-hd"><span class="shg-th sk-b"></span><span class="shg-t"><b>${esc(CAT_INFO[g.cat].label)}</b><span class="shg-opt">${cur ? '<i class="pk-spin" aria-hidden="true"></i>Loading recommendations' : SK('190px')}</span></span>
+      <span class="shg-where">${LINK}<b>${N} tasks</b>${chips}</span><span class="shg-amt">${SK('74px', 14)}</span><span class="nb-car" aria-hidden="true"></span></header>`;
+  if(!open) return `<section class="shg shut pkw-g${cur ? ' cur' : ''}" data-shk="${k}">${hd}</section>`;
+  const names = g.ns.slice(0, g.ns.length <= LIM + 1 ? N : LIM).map(n => `${shTk(n)} <i>(${qtyText(n.cat, n.qty)})</i>`).join(', ') + (N > LIM + 1 ? ` and ${N - LIM} more` : '');
+  const card = `<div class="skc"><span class="skc-im sk-b"></span><span class="skc-tx">${SK('42%', 8)}${SK('88%')}${SK('60%')}${SK('46%', 14)}</span></div>`;
+  return `<section class="shg pkw-g${cur ? ' cur' : ''}" data-shk="${k}">${hd}<div class="shg-bd3"><div class="sh-top"><div class="sh-for"><b>For ${N} tasks:</b> ${names}</div></div>
+      <div class="sk-shelf" aria-hidden="true">${card.repeat(5)}</div></div></section>`;
+}
+function shGroupHtml(g){
+  if(!pkSecReady(g.ns.filter(n => !n.syn))) return shLoadHtml(g);
+  const used = shUsed(g), top = used[0], p = top && CATALOG[top.sku], miss = g.ns.filter(n => !n.pick), k = esc(g.k), N = g.ns.length;
+  const first = (shGroups()[0] || {}).k === g.k;   // the first item starts open, so the shelf is visible without a click
+  const open = S.shOpen.has(g.k) || (!S.shShut.has(g.k) && (first || miss.length > 0));
+  const tot = g.ns.reduce((a, n) => a + needTotal(n), 0);
+  const status = miss.length ? `<span class="tag warn">${miss.length === N ? 'Needs product' : `${miss.length} ${miss.length === 1 ? 'task needs' : 'tasks need'} it`}</span>` : '';
+  const chips = g.ns.slice(0, 2).map(n => `<span class="shg-rm">${shRm(n)}</span>`).join('') + (N > 2 ? `<span class="shg-more">+${N - 2}</span>` : '');
+  const hd = `<header class="shg-hd" data-act="sh-tog" data-k="${k}">
+      <span class="shg-th${p ? '' : ' empty'}">${p ? `<img src="${ART.product(p)}" alt="">` : '+'}</span>
+      <span class="shg-t"><b>${esc(CAT_INFO[g.cat].label)}</b><span class="shg-opt">${used.length > 1 ? shOddTxt(used) : p ? esc(shortName(p)) : 'No product yet'}</span></span>
+      <span class="shg-where">${LINK}<b>${N} tasks</b>${chips}</span>
+      ${status}<span class="shg-amt"><b class="num">${tot ? money(tot) : '—'}</b></span>${SH_CAR(open)}</header>`;
+  if(!open) return `<section class="shg shut" data-shk="${k}">${hd}</section>`;
+  /* Like KaiWeb's Common products: by default every task here gets one product, picked from the shelf below.
+     "Choose per task" swaps the shelf for each task's own shelf, the same as on its room's page. */
+  const per = S.shMode[g.k] ? S.shMode[g.k] === 'per' : used.length > 1, ref = (g.ns.find(n => !n.syn) || g.ns[0]).id;
+  const tasks = g.ns.map(n => `<span class="sht2${n.pick ? '' : ' none'}">${n.syn ? shTk(n) : `<button type="button" class="link" data-act="task-open" data-id="${n.id}" title="Open this task">${shTk(n)}</button>`} <i>(${qtyText(n.cat, n.qty)})</i></span>`);
+  const LIM = 6, all = g.ns.length <= LIM + 1 || S.shAll.has(g.k);
+  const forLine = `<div class="sh-for"><b>For ${N} tasks:</b> ${(all ? tasks : tasks.slice(0, LIM)).join(', ')}${all ? '' : ` <button type="button" class="link" data-act="sh-all" data-k="${k}">and ${N - LIM} more</button>`}${all && S.shAll.has(g.k) ? ` <button type="button" class="link" data-act="sh-all" data-k="${k}">Show fewer</button>` : ''}</div>`;
+  const mode = `<div class="sh-mode" role="group" aria-label="How to choose"><button type="button" class="${per ? '' : 'on'}" data-act="sh-per" data-k="${k}" data-v="0" aria-pressed="${!per}">One product for all</button><button type="button" class="${per ? 'on' : ''}" data-act="sh-per" data-k="${k}" data-v="1" aria-pressed="${per}">Choose per task</button></div>`;
+  let body;
+  if(per){
+    /* One compact row per task: what it has, its price, and Change. Change opens that task's shelf under its row. */
+    const row = n => { const q = n.pick && CATALOG[n.pick], on = S.shRow.has(n.id);
+      const nm = n.syn ? `<span class="shr-nm shr-tk"><b>${esc(n.task)}</b><span>${shRm(n)}</span></span>` : `<button type="button" class="shr-nm shr-tk" data-act="task-open" data-id="${n.id}" title="Open this task"><b>${esc(n.task)}</b><span>${shRm(n)}</span></button>`;
+      const shelf = on && !n.syn ? (SH_PER = true, needBlock(n)) : ''; SH_PER = false;
+      return `<div class="shpr${on ? ' on' : ''}"><div class="shr">${nm}<span class="shr-q">${qtyText(n.cat, n.qty)}</span>
+        <span class="shpr-p${q ? '' : ' none'}">${q ? `<img src="${ART.product(q)}" alt="">${esc(shortName(q))}` : 'No product yet'}</span>
+        <b class="num shr-p">${q ? money(needTotal(n)) : '—'}</b>
+        ${n.syn ? '<span class="shpr-demo">Demo copy</span>' : `<button type="button" class="btn ${q ? 'ghost' : 'pri'} sm" data-act="sh-row" data-id="${n.id}" aria-expanded="${on}">${on ? 'Done' : q ? 'Change' : 'Choose'}</button>`}</div>${shelf}</div>`; };
+    body = `<div class="sh-per">${g.ns.map(row).join('')}</div>`;
+  } else {
+    const forAll = c => g.ns.reduce((a, n) => a + buy(c, n.qty, prefOffer(c, n)).total, 0), base = p ? forAll(p) : 0;
+    const gap = p ? g.ns.filter(n => !n.pick && fitsNeed(p, n)) : [];
+    const note = used.length > 1 ? `<div class="sh-note">These tasks are on ${used.length} different products now. Choosing one below puts all ${N} on it.</div>` : '';
+    const chosen = p ? `<div class="nb-pick shp-pick"><div class="im" data-act="detail" data-sku="${p.sku}" data-id="${ref}"><img src="${ART.product(p)}" alt="${esc(p.name)}"><span class="nb-tags"><span class="tag ink">Chosen</span>${isTpl(p.sku, g.ns) ? '<span class="tag acc">Template pick</span>' : ''}</span></div>
+        <div class="tx"><span class="brand">${esc(p.brand)}</span><b class="nm" data-act="detail" data-sku="${p.sku}" data-id="${ref}">${esc(p.name)}</b>
+          <span class="ln"><b class="num">${money(base)}</b> for all ${N} tasks</span>
+          ${gap.length ? `<button type="button" class="btn pri sm" data-act="sh-fill" data-k="${k}" data-sku="${p.sku}">Add to the ${gap.length === 1 ? 'task' : `${gap.length} tasks`} without one</button>` : ''}</div></div>` : '';
+    const q = (S.shQ[g.k] || '').trim().toLowerCase(), hit = c => !q || (c.brand + ' ' + c.name).toLowerCase().includes(q);   // search: every product of this type, not just the best 16
+    const list = BY_CAT[g.cat].filter(c => sold(c) && !(p && c.sku === p.sku) && g.ns.every(n => fitsNeed(c, n)) && hit(c)).sort((a, b) => score(b, g.ns) - score(a, g.ns)).slice(0, q ? 99 : 16);
+    const card = c => { const t = forAll(c);
+      return `<article class="nb-alt" data-act="detail" data-sku="${c.sku}" data-id="${ref}"><div class="im" data-act="detail" data-sku="${c.sku}" data-id="${ref}"><img src="${ART.product(c)}" alt="" loading="lazy"><span class="nb-alt-tags">${isTpl(c.sku, g.ns) ? '<span class="tag acc">Template pick</span>' : c.std ? '<span class="tag ink">Team standard</span>' : ''}</span></div>
+        <span class="brand">${esc(c.brand)}</span><span class="nm" title="${esc(c.name)}">${esc(c.name)}</span><span class="ln">${altLnHtml({total: t}, t - base, !!p)}</span>
+        <span class="acts"><button type="button" class="btn ${p ? 'ghost' : 'pri'} sm" data-act="sh-use" data-k="${k}" data-to="*" data-sku="${c.sku}">Choose for all ${N}</button></span></article>`; };
+    body = `${note}<div class="shg-ak"><b>${p ? 'Change it for all' : 'Choose one for all'}</b><label class="sh-srch">${IC.search}<input type="search" class="sh-q" data-k="${k}" value="${esc(S.shQ[g.k] || '')}" placeholder="Search ${esc(CAT_INFO[g.cat].label.toLowerCase())}" aria-label="Search ${esc(CAT_INFO[g.cat].label.toLowerCase())}"></label>
+        <button type="button" class="link" data-act="sel-type" data-cat="${g.cat}">View all ${BY_CAT[g.cat].filter(sold).length} →</button>
+        <span class="rcar-n" aria-live="polite"></span><button type="button" class="rcar-b" data-act="car" data-d="-1" aria-label="Previous products">‹</button><button type="button" class="rcar-b" data-act="car" data-d="1" aria-label="Next products">›</button></div>
+      <div class="nb-bd shp-bd${p ? '' : ' none'}">${chosen}<div class="rcar" data-car="sh-${k}"><div class="rcar-track" role="list">${list.length ? list.map(card).join('') : `<div class="sh-none">No ${esc(CAT_INFO[g.cat].label.toLowerCase())} match “${esc(S.shQ[g.k])}”. <button type="button" class="link" data-act="sh-qx" data-k="${k}">Clear search</button></div>`}</div></div></div>`;
+  }
+  return `<section class="shg" data-shk="${k}">${hd}
+    <div class="shg-bd3"><div class="sh-top">${forLine}${mode}</div>${body}</div></section>`;
+}
+function shUse(k, to, sku){
+  const g = shGroups().find(x => x.k === k); if(!g) return;
+  const top = shUsed(g)[0], main = g.ns.filter(n => !n.pick || !top || n.pick === top.sku);   // 'main': every task on the chosen product, plus those without one
+  const ns = (to === 'main' ? main : to === '*' ? g.ns : g.ns.filter(n => n.id === to)).filter(n => fitsNeed(CATALOG[sku], n)), undo = setAllTo(sku, ns);
+  S.shAlt[k] = null; S.tkRank.clear(), S.youSet = null; render();
+  toast(`${esc(shortName(CATALOG[sku]))} for ${shTasksTxt(ns)}.`, () => { undo(); render(); });
+}
+function shSetOne(k, id, sku){
+  const g = shGroups().find(x => x.k === k), n = g && g.ns.find(m => m.id === id); if(!n) return;
+  S.shDD = null; if(n.pick === sku){ renderWork(); return; }
+  const undo = setAllTo(sku, [n]); render();
+  toast(`${shTk(n)} now uses ${esc(shortName(CATALOG[sku])).replace(/\.$/, '')}.`, () => { undo(); render(); });
+}
 /* ═════════════ SHOP: the room view ═════════════
    Every shelf in a room, stacked: the room's look at the top, then one row per
    item with your pick, what happens if it's out, and the next best options. "See all" opens
@@ -771,7 +907,7 @@ function taskAmtHtml(os){
 const TEMPLATE_NAME = 'Default Flow';   // the job's template, as Overview names it
 const verbObj = n => { const [v, o] = (n.opt || '').split(' : '); return o ? `${esc(v)} ${esc(o)}` : esc(n.opt || n.task); };   // demo: "Replace Quartz", no dot
 // On a room's page the room is in the header, so the task titles leave it out
-const rmPre = n => S.sel.kind === 'room' && !(S.sel.room === 'all' && S.pv === 'materials') ? '' : `${esc(ROOM[n.room].name)} · `;
+const rmPre = n => S.sel.kind === 'room' && !(S.sel.room === 'all' && S.pv !== 'all') ? '' : `${esc(ROOM[n.room].name)} · `;
 const tkMat = t => optsOf(t).reduce((a, o) => a + needTotal(o), 0);
 // days a task's product gets there after the task needs it (0 when on time)
 const lateOf = n => { const L = orderLines().find(L => L.needs.includes(n)); return L && L.arrive > neededBy(n) ? Math.round((+L.arrive - +neededBy(n)) / 864e5) : 0; };
@@ -797,7 +933,7 @@ function tkShutHtml(t){
     <span class="nb-sth">${ps.length ? `<img src="${ART.product(ps[0])}" alt="">${ps.length > 1 ? `<b>+${ps.length - 1}</b>` : ''}` : ''}</span>
     <span class="nb-stx"><span class="nb-k">${esc(t.task)}${os.length > 1 ? ` · ${os.length} options` : ''}</span>
       <h3>${rmPre(t)}${os.length > 1 ? esc(t.task) : verbObj(t)}<span class="q"> · ${os.length > 1 ? os.map(o => qtyText(o.cat, o.qty)).join(' + ') : qtyText(t.cat, t.qty)}</span></h3></span>
-    <span class="nb-hd-r">${ps.length ? `<span class="nb-chosen">${esc(shortName(ps[0]))}${ps.length > 1 ? ` +${ps.length - 1}` : ''}</span>` : ''}${tkAllowHtml(t)}</span>${tkCar(t, false)}</header></section>`;
+    <span class="nb-hd-r">${os.every(o => shLinked(o)) ? `<span class="tag sh">${LINK}Shared</span>` : ''}${ps.length ? `<span class="nb-chosen">${esc(shortName(ps[0]))}${ps.length > 1 ? ` +${ps.length - 1}` : ''}</span>` : ''}${tkAllowHtml(t)}</span>${tkCar(t, false)}</header></section>`;
 }
 /* Order on the page: tasks that need a product, then those that need a review (or arrive
    late), then the ones that are fine. Within each, the left panel's order (department,
@@ -813,7 +949,7 @@ const leftIx = n => { if(!LEFT_IX){ LEFT_IX = new Map(); let i = 0;
 function tkRank(t){ const k = tkOf(t); if(!S.tkRank.has(k)) S.tkRank.set(k, tkTier(t)); return S.tkRank.get(k); }
 function taskBlocks(ns){
   return firstPerTask(ns).sort((a, b) => tkRank(a) - tkRank(b) || leftIx(a) - leftIx(b)).map(t => {
-    if(!tkIsOpen(t)) return tkShutHtml(t);
+    if(!tkIsOpen(t) || (SH_ALL && optsOf(t).every(o => shLinked(o)))) return tkShutHtml(t);   // on the every-room page a shared task is chosen up top
     if(!multiOpt(t)) return needBlock(t);
     const os = optsOf(t), shown = ns.filter(n => tkOf(n) === tkOf(t));
     return `<div class="nb-grp" data-task="${tkOf(t)}"><header class="nb-hd2" data-act="tk-tog" data-id="${t.id}">
@@ -843,6 +979,8 @@ function flashPick(id){
   const r = el.getBoundingClientRect(); if(r.top < 90 || r.bottom > innerHeight) el.scrollIntoView({block: 'nearest', behavior: 'smooth'});
 }
 function needBlock(n, inTask){
+  if(!SH_ALL && !SH_PER && shLinked(n)) return shLineHtml(n);
+  if(SH_ALL && shLinked(n)) return `<div class="nb-shref">${LINK}<span><b>${verbObj(n)}</b> · same product as ${shTasksTxt(shMates(n).filter(m => m !== n))} · chosen in Shared products above</span><button type="button" class="link" data-act="sh-go" data-k="${esc(shOf(n).k)}">See it ↑</button></div>`;
   const p = n.pick && CATALOG[n.pick], all = BY_CAT[n.cat].filter(sold).length, pt = needTotal(n);
   // Every other product that fits, best matches first, in a carousel: no leaving the room.
   const alts = roomAlts(n);
@@ -894,7 +1032,7 @@ function needBlock(n, inTask){
   const pick = p ? `<div class="nb-picks">${withMore(n).filter(x => x.pick).map(pickOf).join('')}</div>` : '';
   const sibs = firstPerTask(NEEDS.filter(m => m.cat === n.cat && tkOf(m) !== tkOf(n)));
   const alt = c => {
-    const fm = sibs.filter(m => fitsNeed(c, m) && !hasSku(m, c.sku)).length;   // shown before you pick: where else it would go
+    const fm = shLinked(n) ? 0 : sibs.filter(m => fitsNeed(c, m) && !hasSku(m, c.sku)).length;   // shown before you pick: where else it would go (a shared item goes to its rooms anyway)
     const o = prefOffer(c, n), kD = ALT_Q[n.id + '|' + c.sku], b = kD ? buy(c, qtyForCount(c, kD), o) : buy(c, n.qty, o), av = avail(c, n.qty, o), bk = n.backups.includes(c.sku);
     /* no praise for staying under: only a flag when this pick would take the task's materials over its allowance */
     const tA = (n.of ? need(n.of) : n), aw = (optsOf(tA).find(o => !o.of) || tA).allow, overA = aw ? tkMat(tA) - needTotal(n) + b.total - aw : 0;
@@ -937,12 +1075,12 @@ function needBlock(n, inTask){
       : `<header class="nb-hd2" data-act="tk-tog" data-id="${n.id}"><span class="nb-k">${esc(n.task)}</span>
       <div class="nb-row"><h3><button type="button" data-act="task-open" data-id="${n.id}" title="See this task">${rmPre(n)}${verbObj(n)}</button><span class="q"> · ${qtyText(n.cat, n.qty)}${n.fit ? ` · ${n.fit}″ opening` : ''}</span></h3>
         <span class="nb-hd-r">${st}${tkAllowHtml(n)}</span>${tkCar(n, true)}</div><div class="nb-row2">${tkWho(n)}${pager}</div></header>`}
-    ${notes.length ? `<div class="nb-notes">${notes.join('')}</div>` : ''}
+    ${notes.length ? `<div class="nb-notes">${notes.join('')}</div>` : ''}${shBandHtml(n)}
     <div class="nb-bd${p ? '' : ' none'}${withMore(n).filter(x => x.pick).length > 1 ? ` np${Math.min(3, withMore(n).filter(x => x.pick).length)}` : ''}">${pick}
       <div class="rcar" data-car="${n.id}"><div class="rcar-track" role="list">${xAlts.map(altX).join('')}${alts.map(alt).join('')}</div></div></div>
     ${(() => { /* other tasks of this type, always: before picking, so you can shop once for all of them;
          after, whether the chosen product fits them and can be applied */
-      const others = firstPerTask(NEEDS.filter(m => m.cat === n.cat && tkOf(m) !== tkOf(n))); if(!others.length) return '';
+      const others = firstPerTask(NEEDS.filter(m => m.cat === n.cat && tkOf(m) !== tkOf(n))); if(!others.length || shOf(n)) return '';   // shared items say so in their band instead
       const where = ms => ms.map(m => `<button type="button" class="link" data-act="task-open" data-id="${m.id}" title="Open ${esc(ROOM[m.room].name)} · ${esc(taskLabel(m))}">${esc(ROOM[m.room].name)}</button>`).join(', ');   // each opens that task's details
       if(!p) return `<div class="nb-ft"><b>${esc(CAT_INFO[n.cat].label)} in ${others.length} more ${others.length === 1 ? 'task' : 'tasks'}</b>
         <span class="nb-ft-w">${where(others)}</span><button type="button" class="btn ink sm" data-act="sel-type" data-cat="${n.cat}">One style for all ${others.length + 1}</button></div>`;
@@ -952,13 +1090,28 @@ function needBlock(n, inTask){
         ${no.length ? `<span class="nb-nofit">Won’t fit ${no.map(m => `<button type="button" class="link" data-act="task-open" data-id="${m.id}">${esc(ROOM[m.room].name)} · ${esc(optShort(m) || m.task)}</button>${m.fit ? ` (${m.fit}″ opening)` : ''}`).join(', ')}${xAlts.length ? ' · matching sets for both are first in the row above' : ''}</span>` : ''}</div>`; })()}
   </section>`;
 }
+// In a room: a shared item says which rooms it's shared with, and that a choice here changes them all
+/* A shared task outside Shared products: what it gets, who it shares with, and one way to change it.
+   Choosing happens only in Shared products, so nobody splits a share by accident from a room page. */
+function shLineHtml(n){
+  const g = shOf(n), p = CATALOG[n.pick], mates = shMates(n).filter(m => m !== n);
+  return `<div class="nb nb-shline" data-need="${n.id}">
+    <div class="shl-hd"><span class="nb-k">${esc(n.task)}</span><h3><button type="button" data-act="task-open" data-id="${n.id}" title="See this task">${verbObj(n)}</button> <span>· ${qtyText(n.cat, n.qty)}</span></h3></div>
+    <div class="shl-row"><img src="${ART.product(p)}" alt="" data-act="detail" data-sku="${p.sku}" data-id="${n.id}"><span class="shl-p"><b data-act="detail" data-sku="${p.sku}" data-id="${n.id}">${esc(p.name)}</b><span>${LINK}Same product as ${shTasksTxt(mates)}</span></span>
+      <b class="num shl-amt">${money(needTotal(n))}</b><button type="button" class="btn ghost sm" data-act="sh-go" data-k="${esc(g.k)}">Change in Shared products →</button></div></div>`;
+}
+function shBandHtml(n){
+  return ''; const g = shOf(n); if(!g) return '';
+  const mates = shMates(n).filter(m => m !== n); if(!mates.length) return '';
+  return `<div class="nb-share">${LINK}<span><b>Same product as ${shTasksTxt(mates)}</b> · a change here is for this task only</span><button type="button" class="link" data-act="sh-go" data-k="${esc(g.k)}">Change all ${mates.length + 1} tasks →</button></div>`;
+}
 function deptHtml(){
   const d = S.sel.dept, scope = NEEDS.filter(n => DEPT[n.cat] === d), shown = scope.filter(listFilter);
   const cats = CAT_ORDER.filter(c => scope.some(n => n.cat === c));
   const chosen = scope.filter(n => n.pick).length, total = scope.reduce((a, n) => a + needTotal(n), 0);
   const fl = {todo: 'Needs product', changed: 'Needs review'}[S.filter];
-  const sub = `<span>${chosen} of ${scope.length} chosen</span>${pkAt()}`;
-  const head = `<div class="shelf-hd cmp rm-stick"><div><h2>${shopFor(esc(d))}</h2><div class="shelf-sub">${sub}</div>${pgTot(total)}</div>${hdSrc()}</div>
+  const sub = pkGen() ? `<span class="pk-live"><i class="pk-spin" aria-hidden="true"></i>Kai is shopping · rows fill in as they're ready</span>` : `<span>${chosen} of ${scope.length} chosen</span>${pkAt()}`;
+  const head = `<div class="shelf-hd cmp rm-stick"><div><h2>${shopFor(esc(d))}</h2><div class="shelf-sub">${sub}</div>${pkGen() ? '' : pgTot(total)}</div>${hdSrc()}</div>
     ${fl ? bannerHtml('info', IC.search, `Showing ${fl} only`, `${shown.length} of ${scope.length} items`, '<button class="btn" data-act="filter" data-v="all">Show everything</button>') : ''}`;
   // one section per product type, in the list's order; each can open on its own shelf
   const sec = c => { const all = scope.filter(n => n.cat === c), ns = all.filter(listFilter); if(!ns.length) return '';
@@ -982,16 +1135,17 @@ function crewHtml(){   // demo: every task one contractor installs, room by room
 function roomHtml(){
   if(S.sel.kind === 'dept') return deptHtml();
   if(S.sel.kind === 'crew') return crewHtml();
-  if(S.sel.room === 'all' && S.pv === 'materials') return allTypesHtml();
+  if(S.sel.room === 'all' && S.pv !== 'all') return allTypesHtml();   // Labor: by contractor · Materials: by department
   const rid = S.sel.room, isAll = rid === 'all', rooms = isAll ? ROOMS : [ROOM[rid]];
   const scope = NEEDS.filter(n => isAll || n.room === rid), shown = scope.filter(listFilter);
   const chosen = scope.filter(n => n.pick).length, total = scope.reduce((a, n) => a + needTotal(n), 0);
   const fl = {todo: 'Needs product', changed: 'Needs review'}[S.filter];
-  const sub = `<span>${chosen} of ${scope.length} chosen</span>${pkAt()}`;
-  const head = `<div class="shelf-hd cmp${isAll ? '' : ' rm-stick'}"><div><h2>${shopFor(isAll ? 'every room' : esc(ROOM[rid].name))}</h2><div class="shelf-sub">${sub}</div>${pgTot(total)}</div>${hdSrc()}</div>
+  const sub = pkGen() ? `<span class="pk-live"><i class="pk-spin" aria-hidden="true"></i>Kai is shopping · rows fill in as they're ready</span>` : `<span>${chosen} of ${scope.length} chosen</span>${pkAt()}`;
+  const head = `<div class="shelf-hd cmp${isAll ? '' : ' rm-stick'}"><div><h2>${shopFor(isAll ? 'every room' : esc(ROOM[rid].name))}</h2><div class="shelf-sub">${sub}</div>${pkGen() ? '' : pgTot(total)}</div>${hdSrc()}</div>
     ${fl ? bannerHtml('info', IC.search, `Showing ${fl} only`, `${shown.length} of ${scope.length} items`, '<button class="btn" data-act="filter" data-v="all">Show everything</button>') : ''}`;
   const roomSec = r => {
     const all = NEEDS.filter(n => n.room === r.id), ns = all.filter(listFilter);
+    if(all.length && !pkSecReady(all)) return pkRowWait('r:' + r.id, esc(r.name), all);
     if(!ns.length) return isAll ? '' : `<div class="nb-empty">Nothing in ${esc(r.name)} matches “${fl}”. <button class="link" data-act="filter" data-v="all">Show everything</button></div>`;
     return `<div class="rm" data-room="${r.id}">${isAll ? `<div class="rm-hd"><h3>${esc(r.name)}</h3><span>${all.filter(n => n.pick).length} of ${all.length} chosen</span>${secTot(all)}</div>` : ''}
       ${taskBlocks(ns)}</div>`;   /* no "All selected products" strip: the shelves below already show each pick */
@@ -1001,23 +1155,26 @@ function roomHtml(){
     const i = ROOMS.findIndex(r => r.id === rid), nx = ROOMS[i + 1];
     foot = `<div class="rm-foot">${nx ? `<button type="button" class="btn" data-act="sel-room" data-room="${nx.id}">Next room: ${esc(nx.name)} →</button>` : `<button type="button" class="btn pri" data-act="screen" data-v="review">Review &amp; order →</button>`}</div>`;
   }
-  return `${head}<div class="roomv">${rooms.map(roomSec).join('')}${foot}</div>`;
+  SH_ALL = isAll; const secs = rooms.map(roomSec).join(''); SH_ALL = false;
+  return `${head}<div class="roomv">${isAll && S.filter === 'all' ? shareHtml() : ''}${secs}${foot}</div>`;
 }
-/* "All materials" in the left panel: every item, one section per department like the list beside it */
+/* The whole job, sorted the way the left panel is: Labor → one section per contractor, Materials →
+   one per department (All is room by room, in roomHtml). Shared products stay on top in every mode. */
 function allTypesHtml(){
-  const scope = NEEDS, shown = scope.filter(listFilter), depts = [...new Set(NEEDS.map(n => DEPT[n.cat]))].sort();
-  const cats = CAT_ORDER.filter(c => scope.some(n => n.cat === c));
+  const labor = S.pv === 'labor', scope = NEEDS, shown = scope.filter(listFilter);
+  const keys = labor ? [...new Set(NEEDS.map(crew))].sort((a, b) => (a === 'Unassigned') - (b === 'Unassigned')) : [...new Set(NEEDS.map(n => DEPT[n.cat]))].sort();
+  const keyOf = n => labor ? crew(n) : DEPT[n.cat];
   const chosen = scope.filter(n => n.pick).length, total = scope.reduce((a, n) => a + needTotal(n), 0);
   const fl = {todo: 'Needs product', changed: 'Needs review'}[S.filter];
-  const sub = `<span>${chosen} of ${scope.length} chosen</span>${pkAt()}`;
-  const head = `<div class="shelf-hd cmp"><div><h2>${shopFor('all product types')}</h2><div class="shelf-sub">${sub}</div>${pgTot(total)}</div>${hdSrc()}</div>
+  const head = `<div class="shelf-hd cmp"><div><h2>${shopFor(labor ? 'every contractor' : 'every department')}</h2><div class="shelf-sub">${pkGen() ? `<span class="pk-live"><i class="pk-spin" aria-hidden="true"></i>Kai is shopping · rows fill in as they're ready</span>` : `<span>${chosen} of ${scope.length} chosen</span>`}</div>${pkGen() ? '' : pgTot(total)}</div>${hdSrc()}</div>
     ${fl ? bannerHtml('info', IC.search, `Showing ${fl} only`, `${shown.length} of ${scope.length} items`, '<button class="btn" data-act="filter" data-v="all">Show everything</button>') : ''}`;
   const sec = d => {
-    const all = scope.filter(n => DEPT[n.cat] === d), ns = all.filter(listFilter); if(!ns.length) return '';
-    const body = CAT_ORDER.filter(c => DEPT[c] === d).map(c => { const cn = ns.filter(n => n.cat === c); return cn.length ? typeDecisionHtml(c) + taskBlocks(cn) : ''; }).join('');
-    return `<div class="rm" data-dept="${esc(d)}"><div class="rm-hd"><h3>${esc(d)}</h3><span>${all.filter(n => n.pick).length} of ${all.length} chosen</span>${secTot(all)}</div>${body}</div>`;
+    const all = scope.filter(n => keyOf(n) === d), ns = all.filter(listFilter); if(!ns.length) return '';
+    if(!pkSecReady(all)) return pkRowWait((labor ? 'c:' : 'd:') + d, esc(d), all);
+    return `<div class="rm" data-${labor ? 'crew' : 'dept'}="${esc(d)}"><div class="rm-hd"><h3>${esc(d)}</h3><span>${all.filter(n => n.pick).length} of ${all.length} chosen</span>${secTot(all)}</div>${taskBlocks(ns)}</div>`;
   };
-  return `${head}<div class="roomv">${depts.map(sec).join('') || `<div class="nb-empty">Nothing matches “${fl}”. <button class="link" data-act="filter" data-v="all">Show everything</button></div>`}</div>`;
+  SH_ALL = true; const secs = keys.map(sec).join(''); SH_ALL = false;
+  return `${head}<div class="roomv">${S.filter === 'all' ? shareHtml() : ''}${secs || `<div class="nb-empty">Nothing matches “${fl}”. <button class="link" data-act="filter" data-v="all">Show everything</button></div>`}</div>`;
 }
 function shelfProducts(needs){
   const cat = needs[0].cat, q = needs.reduce((a, n) => a + n.qty, 0);
@@ -2303,23 +2460,83 @@ function qFinish(ds){
    them. A scope change afterwards flags just those tasks; the user refreshes them
    when ready (a few minutes), so nothing reshuffles under someone mid-shop.
    The demo runs 15 minutes in 12 seconds. */
-const PK_MIN = 15, PK_MS = 12000, PK_REF_MIN = 3, PK_REF_MS = 3500;
+const PK_MIN = 15, PK_MS = 30000, PK_REF_MIN = 3, PK_REF_MS = 3500;
 let PK_T = null;
 const picksReady = () => S.picks.st === 'ready';
 const pkChanged = n => S.picks.changed.has(tkOf(n));
 const pkNow = () => `${md(TODAY)}, ${new Date().toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'})}`;
 function pkStart(keys){
   const P = S.picks;
-  if(!keys){ P.st = 'gen'; P.p = 0; P.t0 = Date.now(); MD.pop = 'run'; }   // the run window opens
+  if(!keys){ P.st = 'gen'; P.p = 0; P.t0 = Date.now(); P.doneT = new Set(); P.front = []; P.ms = 0; P.last = Date.now();
+    if(S.screen !== 'shop'){ MD.pop = 'run'; } else { S.sel = {kind: 'room', room: 'all'}; S.filter = 'all'; } }   // in Shop the rows fill in on the page; elsewhere the run window opens
   else { keys.forEach(k => P.refresh.add(k)); P.rt0 = Date.now(); }
   pkLoop(); render();
+}
+/* Picks arrive row by row, in the order the page shows them (Shared products first, then each room,
+   contractor or department, whichever mode the left panel is in). A waiting row can be moved to the front. */
+const pkSecOf = n => S.pv === 'labor' ? 'c:' + crew(n) : S.pv === 'materials' ? 'd:' + DEPT[n.cat] : 'r:' + n.room;
+const pkGen = () => S.picks.st === 'gen';
+const pkDone = n => !pkGen() || S.picks.doneT.has(tkOf(n));
+const pkSecReady = ns => ns.every(pkDone);
+function pkQueue(){   // every task not done yet, in the order Kai will get to it
+  const P = S.picks, ts = firstPerTask(NEEDS).filter(n => !P.doneT.has(tkOf(n)));
+  const shared = new Map(); shGroups().forEach((g, gi) => g.ns.forEach(n => { if(!n.syn) shared.set(tkOf(n), gi); }));   // shared items one at a time, top to bottom
+  const secs = S.pv === 'labor' ? [...new Set(NEEDS.map(crew))].sort((a, b) => (a === 'Unassigned') - (b === 'Unassigned')).map(c => 'c:' + c) : S.pv === 'materials' ? [...new Set(NEEDS.map(n => 'd:' + DEPT[n.cat]))].sort() : ROOMS.map(r => 'r:' + r.id);
+  const rank = n => { const f = P.front.indexOf(pkSecOf(n)); return f >= 0 ? f : shared.has(tkOf(n)) ? 50 + shared.get(tkOf(n)) / 100 : 100 + secs.indexOf(pkSecOf(n)); };
+  return ts.map((n, i) => [n, rank(n), i]).sort((a, b) => a[1] - b[1] || leftIx(a[0]) - leftIx(b[0]) || a[2] - b[2]).map(x => x[0]);
+}
+function pkStep(){   // mark the tasks Kai has finished since the last tick; true when any did
+  const P = S.picks, T = firstPerTask(NEEDS).length, step = (P.ms || PK_MS) / T, now = Date.now();
+  let n = Math.floor((now - P.last) / step); if(n <= 0) return false; P.last += n * step;
+  while(n-- > 0){ const q = pkQueue(); if(!q.length) break; P.doneT.add(tkOf(q[0])); }
+  P.p = P.doneT.size / T;
+  return true;
+}
+// a row that isn't ready yet: its name, what's in it, and where it is in line
+function pkRowWait(key, title, ns){
+  const shT = new Set(shGroups().flatMap(g => g.ns.map(tkOf))), q = pkQueue(), own = q.filter(n => !shT.has(tkOf(n)) || S.picks.front.includes(pkSecOf(n)));
+  const secs = [...new Set(own.map(pkSecOf))], pos = secs.indexOf(key), cur = q[0] && own[0] === q[0] && pkSecOf(q[0]) === key;
+  const nth = i => i + (['st', 'nd', 'rd'][i - 1] || 'th');
+  const ts = firstPerTask(ns).sort((a, b) => leftIx(a) - leftIx(b)), done = ts.filter(pkDone).length;
+  const w = pos - (q[0] && own[0] === q[0] ? 1 : 0);
+  const st = cur ? `<i class="pk-spin" aria-hidden="true"></i>Loading recommendations · ${done} of ${ts.length} tasks` : `${ts.length} ${ts.length === 1 ? 'task' : 'tasks'} · ${pos < 0 || w <= 0 ? 'next up' : `${nth(w + 1)} in line`}`;
+  return `<div class="rm pkw${cur ? ' cur' : ''}"><div class="rm-hd"><h3>${title}</h3><span>${st}</span>
+      ${cur ? '' : `<button type="button" class="btn sm" data-act="pk-bump" data-k="${esc(key)}">Do this next</button>`}</div>
+    ${ts.map(pkTaskRow).join('')}</div>`;
+}
+function pkTaskRow(t){   // the folded task row, with placeholders until its product is in
+  const os = optsOf(t), ok = pkDone(t), ps = ok ? [...new Set(os.flatMap(withMore).map(x => x.pick).filter(Boolean))].map(k => CATALOG[k]) : [];
+  return `<section class="nb nb-shut pkr${ok ? ' ok' : ''}" data-pkt="${esc(tkOf(t))}"><header class="nb-hd2 nb-shut-hd">
+    <span class="nb-sth${ok ? '' : ' sk-b'}">${ps.length ? `<img src="${ART.product(ps[0])}" alt="">` : ''}</span>
+    <span class="nb-stx"><span class="nb-k">${esc(t.task)}</span><h3>${rmPre(t)}${os.length > 1 ? esc(t.task) : verbObj(t)}<span class="q"> · ${os.map(o => qtyText(o.cat, o.qty)).join(' + ')}</span></h3></span>
+    <span class="nb-hd-r">${ok && os.every(o => shLinked(o)) ? `<span class="tag sh">${LINK}Shared</span>` : ''}${ok ? `<span class="nb-chosen">${ps.length ? `${esc(shortName(ps[0]))}${ps.length > 1 ? ` +${ps.length - 1}` : ''}` : 'No product yet'}</span>` : SK('170px')}</span></header></section>`;
+}
+/* Update only what's still loading, so a shelf someone opened, scrolled or is searching stays put. */
+function pkPatch(){
+  const rv = $('#work .roomv'); if(!rv) return renderWork();
+  const tmp = document.createElement('div'); tmp.innerHTML = roomHtml(); const nv = $('.roomv', tmp);
+  if(!nv || nv.children.length !== rv.children.length) return renderWork();
+  const swap = (o, n) => { o.replaceWith(n); n.querySelectorAll('.rcar').forEach(c => { $('.rcar-track', c).scrollLeft = S.car[c.dataset.car] || 0; carSync(c); }); };
+  const pair = (o, n) => { if(o.outerHTML === n.outerHTML) return;
+    const or = [...o.querySelectorAll(':scope > .pkr')], nr = [...n.querySelectorAll(':scope > .pkr')];
+    if(or.length && or.length === nr.length){   // same row, further along: just its header and the tasks that changed
+      o.className = n.className; or.forEach((r, i) => { if(r.outerHTML !== nr[i].outerHTML) r.replaceWith(nr[i]); });
+      const oh = $('.rm-hd', o), nh = $('.rm-hd', n); if(oh.outerHTML !== nh.outerHTML) oh.replaceWith(nh); return; }
+    swap(o, n); };
+  const kids = [...nv.children];   // a copy: swapping a row in takes it out of nv
+  [...rv.children].forEach((o, i) => { const n = kids[i];
+    if(o.classList.contains('shp')){ const og = [...o.querySelectorAll('.shg')], ng = [...n.querySelectorAll('.shg')];
+      og.forEach((x, j) => { if(x.classList.contains('pkw-g') && ng[j]) pair(x, ng[j]); });
+      const oh = $('.rm-hd', o), nh = $('.rm-hd', n); if(oh && nh && oh.outerHTML !== nh.outerHTML) oh.replaceWith(nh); }
+    else if(o.classList.contains('pkw')) pair(o, n); });
 }
 function pkFirstView(){ S.shopFresh = true; if(!tabPageOn()){ S.sel = {kind: 'room', room: 'all'}; S.tkOpen.clear(); S.tkShut.clear(); S.tkRank.clear(), S.youSet = null; } }   // Shop opens on All materials
 function pkLoop(){
   clearInterval(PK_T);
   PK_T = setInterval(() => {
     const P = S.picks, now = Date.now(); let msg = '';
-    if(P.st === 'gen'){ P.p = Math.min(1, (now - P.t0) / PK_MS); if(P.p >= 1){ P.st = 'ready'; P.at = pkNow(); pkFirstView(); msg = `Product selections are ready for ${taskCount(NEEDS)} tasks.`; } }
+    if(P.st === 'gen'){ const ch = pkStep(); if(P.p >= 1){ P.st = 'ready'; P.at = pkNow(); if(S.screen !== 'shop') pkFirstView(); msg = `Product selections are ready for ${taskCount(NEEDS)} tasks.`; }
+      else if(ch && S.screen === 'shop' && S.sel.kind === 'room' && !tabPageOn()) pkPatch(); }
     if(P.refresh.size && now - P.rt0 >= PK_REF_MS){ const k = P.refresh.size; P.refresh.forEach(t => P.changed.delete(t)); P.refresh.clear(); msg = msg || `New selections for ${k} changed ${k === 1 ? 'task' : 'tasks'} are ready.`; }
     if(msg){ if(P.st !== 'gen' && !P.refresh.size) clearInterval(PK_T);
       P.unseen = !(S.screen === 'shop' && !tabPageOn()); /* the Shop tab keeps a yellow dot until it's opened */ S.tkRank.clear(), S.youSet = null; render(); if(MD.pop !== 'done') toast(msg, S.screen === 'shop' && !tabPageOn() ? null : () => go('shop'), 'Open Shop'); return; }   // the done window says it already
@@ -2396,7 +2613,7 @@ function pkCardHtml(where){
       <p>Made from this scope on ${esc(P.at)}.${ch ? ` <b>${ch} ${ch === 1 ? 'task has' : 'tasks have'} changed since</b>.` : ''}</p>
       <div class="pk-acts">${ch ? (rf ? `<span class="pk-ref"><i class="pk-spin"></i>Refreshing ${rf} ${rf === 1 ? 'task' : 'tasks'}…</span>` : `<button type="button" class="btn pri" data-act="pk-refresh">Refresh ${ch} changed ${ch === 1 ? 'task' : 'tasks'} · about ${PK_REF_MIN} min</button>`) : ''}<button type="button" class="btn" data-act="screen" data-v="shop">Open Shop →</button></div></section>`;
 }
-const pkAt = () => S.picks.at ? `<span class="sep">·</span><span class="pk-at" title="Kai's selections were made from the scope at this time">Selections from ${esc(S.picks.at)}</span>` : '';
+const pkAt = () => '';   // demo: the "Selections from <time>" stamp is gone from the page headers
 /* Before the run, the stores and shopping method are laid out in full: they shape every pick */
 /* Demo: where Kai shops and how you get things, picked from lists (Lowe's-style), never typed in free.
    Delivery: the job site or another saved address. In store: a ZIP from a search. Each store: a branch from its list. */
@@ -2504,7 +2721,7 @@ function renderWork(resetScroll){
   { const ps0 = curPanes(); SRC_HD = picksReady() && stackSel() && !(ps0.length === 2 && ps0.includes('shop')) && !(S.ref.full || S.pair); }   // the page header carries Delivery & stores
   const guided = picksReady() && S.g.on && !tabPageOn() && !S.pair;
   $('#shop').classList.toggle('q-mode', guided);
-  const body = !picksReady() && !tabPageOn() ? `<div class="pk-wrap">${pkCardHtml('shop')}</div>` : guided ? guidedHtml() : stackSel() ? roomHtml(needs)
+  const body = !picksReady() && !tabPageOn() && !(pkGen() && S.sel.kind === 'room') ? `<div class="pk-wrap">${pkCardHtml('shop')}</div>` : guided ? guidedHtml() : stackSel() ? roomHtml(needs)
     : `${headHtml(needs)}${S.sel.kind === 'type' && firstPerTask(selNeeds()).length > 1 ? `<div class="td-wrap">${typeDecisionHtml(S.sel.cat, true)}</div>` : ''}${bannersHtml(needs)}${ctxHtml(needs)}${pickHtml(needs)}${toolsHtml(needs)}<div class="grid" id="grid">${gridHtml(needs)}</div>`;
   const ps = curPanes(), shopT = ps.length === 2 && ps.includes('shop') ? `<div class="pane-hd shelf-t"><h2 class="pane-t">Shop</h2>${picksReady() ? srcHtml() : ''}</div>` : S.ref.full || S.pair || SRC_HD || !picksReady() ? '' : `<div class="src-pin">${srcHtml()}</div>`;
   el.innerHTML = `<div class="work-main">${shopT}${body}${shopBarHtml()}</div>
@@ -3527,7 +3744,8 @@ function choose(sku, forId, count, rep){
   if(!forId && S.sel.kind === 'type' && selNeeds().length > 1){ S.detail = null; S.dQty = null; S.dSup = null; render(); pickAsk(sku); return; }   // product first, then its tasks
   if(forId && !rep){ const h = hostOf(need(forId)); if(h && h.pick && h.pick !== sku){ addMore(h, sku, count); return; } }   // adding adds; Replace swaps
   const p = CATALOG[sku], single = !!forId || S.sel.kind === 'need' || (S.sel.kind === 'type' && selNeeds().length === 1);   // one task: Replace says what it replaced
-  const tgt = (forId ? [need(forId)] : single ? selNeeds() : inclNeeds()).filter(n => fitsNeed(p, n));
+  const shG = null;   // a choice in one room is for that room; Shared products changes them all
+  const tgt = (forId ? (shG ? [need(forId), ...shMates(need(forId)).filter(m => m.id !== forId)] : [need(forId)]) : single ? selNeeds() : inclNeeds()).filter(n => fitsNeed(p, n));
   const skipped = (single ? [] : inclNeeds()).filter(n => !fitsNeed(p, n));
   const before = tgt.map(n => [n, n.pick, n.backups.slice(), n.qty, S.offer[n.id]]);
   if(S.dSup && S.detail === sku) tgt.forEach(n => { S.offer[n.id] = S.dSup; });   // the store picked on the product sheet
@@ -3535,9 +3753,9 @@ function choose(sku, forId, count, rep){
   const was = single && tgt[0].pick && tgt[0].pick !== sku ? CATALOG[tgt[0].pick] : null;
   tgt.forEach(n => { n.backups = n.backups.filter(s => s !== sku); n.pick = sku; if(count && single) setCount(n, p, count); });
   S.detail = null; S.dQty = null; S.dSup = null;
-  const short = x => esc(x.name.split(/,|\(/)[0].trim());
-  if(forId && youSettled(need(forId))) return;   // settled: fold it and move on, no toast
-  toast(`${was ? `Replaced ${short(was)} with ${short(p)}` : `Added ${short(p)}`}${single ? '' : ` to ${tgt.map(n => esc(ROOM[n.room].name)).join(', ')}`}.${skipped.length ? ` ${skipped.map(n => esc(ROOM[n.room].name)).join(', ')} needs a ${skipped[0].fit}″ one — add it on its own.` : ''}`,
+  const short = x => shG ? shortName(x) : esc(x.name.split(/,|\(/)[0].trim());   // shared: keep the colour, it's often the only difference
+  if(forId && youSettled(need(forId)) && !(shG && tgt.length > 1)) return;   // settled: fold it and move on, no toast (unless other rooms changed with it)
+  toast(`${was ? `Replaced ${short(was)} with ${short(p)}` : `Added ${short(p)}`}${shG && tgt.length > 1 ? ` in ${roomsTxt(tgt)}` : single ? '' : ` to ${tgt.map(n => esc(ROOM[n.room].name)).join(', ')}`}.${skipped.length ? ` ${skipped.map(n => esc(ROOM[n.room].name)).join(', ')} needs a ${skipped[0].fit}″ one — add it on its own.` : ''}`,
     () => { before.forEach(([n, pk, bk, q, of]) => { n.pick = pk; n.backups = bk; n.qty = q; if(of) S.offer[n.id] = of; else delete S.offer[n.id]; }); render(); });
   render();
   if(forId){ delete ALT_Q[forId + '|' + sku]; flashPick(forId); }
@@ -3621,7 +3839,13 @@ document.addEventListener('click', e => {
     case 'pk-start': pkStart(null); break;
     case 'pk-refresh': { const ks = t.dataset.k ? [t.dataset.k] : [...S.picks.changed.keys()].filter(k => !S.picks.refresh.has(k)); if(ks.length) pkStart(ks); break; }
     case 'pk-demo-change': pkChangeDemo(); break;
-    case 'pk-demo-ready': { const P = S.picks; P.st = 'ready'; P.p = 1; P.at = pkNow(); pkFirstView(); clearInterval(PK_T); render(); break; }
+    case 'pk-demo-ready': { const P = S.picks, inShop = P.st === 'gen' && S.screen === 'shop'; P.st = 'ready'; P.p = 1; P.at = pkNow(); if(!inShop) pkFirstView(); clearInterval(PK_T); render(); break; }
+    case 'pk-demo-load': {   // demo step: Shop from the moment Kai starts, at half speed so there's time to talk over it
+      const P = S.picks; MD.pop = null; MD.popMore = false; S.g.on = false; P.changed.clear(); P.refresh.clear();
+      S.shOpen.clear(); S.shShut.clear(); S.shRow.clear(); S.shQ = {}; S.tkOpen.clear(); S.tkShut.clear(); S.tkRank.clear(); S.youSet = null;
+      if(S.screen !== 'shop') go('shop'); else if(!curPanes().includes('shop')) setPanes(['shop']);
+      pkStart(null); P.ms = PK_MS * 2; const m = $('#shop .work-main'); if(m) m.scrollTop = 0; break; }
+    case 'pk-bump': { const P = S.picks, k = t.dataset.k; P.front = [k, ...P.front.filter(x => x !== k)]; pkPatch(); toast('Kai will do this one next.'); break; }
     case 'undo': if(toast.undo){ const u = toast.undo; toast.undo = null; $('#toast').innerHTML = ''; u(); } break;
     case 'group': S.group = t.dataset.v; render(); break;
     case 'pv': S.pv = t.dataset.v; S.pvAuto = false; if(S.sel.room === 'all') render(); else renderList(); break;   // picked by hand: leaving Shop keeps it
@@ -3650,6 +3874,21 @@ document.addEventListener('click', e => {
       if(t.closest('.nv-gh') && S.sel.kind === 'crew' && S.sel.crew === c){ nvFlip('l:' + c); break; }
       S.pvShut.delete('l:' + c); select({kind: 'crew', crew: c}); break; }
     case 'style-all': styleAll(t.dataset.cat, t.dataset.key); break;
+    case 'sh-tog': { const k = t.dataset.k, el = t.closest('.shg'), o = el && !el.classList.contains('shut'); if(o){ S.shOpen.delete(k); S.shShut.add(k); } else { S.shShut.delete(k); S.shOpen.add(k); } renderWork(); break; }
+    case 'sh-use': shUse(t.dataset.k, t.dataset.to, sku); break;
+    case 'sh-qx': S.shQ[t.dataset.k] = ''; renderWork(); break;
+    case 'sh-row': S.shRow.has(id) ? S.shRow.delete(id) : S.shRow.add(id); renderWork(); break;
+    case 'sh-per': { const k = t.dataset.k; S.shMode[k] = t.dataset.v === '1' ? 'per' : 'all'; S.shOpen.add(k); S.shShut.delete(k); renderWork(); break; }
+    case 'sh-all': { const k = t.dataset.k; S.shAll.has(k) ? S.shAll.delete(k) : S.shAll.add(k); renderWork(); break; }
+    case 'sh-dd': { const k = t.dataset.k; S.shDD = S.shDD && S.shDD.k === k && S.shDD.id === id ? null : {k, id}; renderWork(); break; }
+    case 'sh-set': case 'sh-join': shSetOne(t.dataset.k, id, sku); break;
+    case 'sh-fill': { const g = shGroups().find(x => x.k === t.dataset.k), ns = g.ns.filter(n => !n.pick && fitsNeed(CATALOG[sku], n)), undo = setAllTo(sku, ns); render(); toast(`${esc(shortName(CATALOG[sku]))} for ${shTasksTxt(ns)}.`, () => { undo(); render(); }); break; }
+    case 'sh-pick': { const k = t.dataset.k; S.shDD = null; S.shAlt[k] = id && S.shAlt[k] !== id ? id : null; renderWork(); if(S.shAlt[k]){ const el = document.querySelector(`.shg[data-shk="${CSS.escape(k)}"] .shg-alts`); if(el) el.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } break; }
+    case 'sh-big': S.shBig = !S.shBig; SH_G = null; S.sel = {kind: 'room', room: 'all'}; render(); toast(S.shBig ? 'Demo: Units 2–4 added to Shared products, so each item covers more rooms. Only that section grows.' : 'Back to the six-room job.'); break;
+    case 'sh-go': { const k = t.dataset.k; S.shShut.delete(k); S.shOpen.add(k);   // open the item in Shared products, from wherever you are
+      const away = S.sel.kind !== 'room' || S.sel.room !== 'all' || S.filter !== 'all';
+      if(away){ S.filter = 'all'; select({kind: 'room', room: 'all'}); } else renderWork();
+      setTimeout(() => { const el = document.querySelector(`.shg[data-shk="${CSS.escape(k)}"]`); if(el) el.scrollIntoView({block: 'start', behavior: away ? 'auto' : 'smooth'}); }, away ? 60 : 0); break; }
     case 'q-go': { const c = t.dataset.cat; S.g.cur = c; if(S.g.list && !S.g.list.includes(c)) S.g.list.push(c), S.g.list.sort((a, b) => qRank(a) - qRank(b)); S.g.done.delete(c); renderList(); renderWork(); setTimeout(() => qScrollTo(c), 40); break; }
     case 'q-ph': { const qid = t.dataset.id, d = qDecisions().find(y => y.id === qid), x = d && qSuggest(d); if(!x) break;
       const L = qPhotoList(d, x), cur = (S.g.ph = S.g.ph || {})[qid] || 0;
@@ -3869,8 +4108,10 @@ document.addEventListener('change', e => {
   if(t.matches('input[data-src], select[data-src]')) srcSet(t);
   if(t.matches('.cq-in')) cqSet(need(t.dataset.id), t.value);
 });
+document.addEventListener('click', e => { if(S.shDD && !e.target.closest('.sh-dd-w')){ S.shDD = null; if(!e.target.closest('[data-act]')) renderWork(); } }, true);
 document.addEventListener('input', e => {
   if(e.target.id === 'q'){ S.q = e.target.value; renderGridOnly(); }
+  if(e.target.classList.contains('sh-q')){ const k = e.target.dataset.k, v = e.target.value; S.shQ[k] = v; renderWork(); const i = [...document.querySelectorAll('.sh-q')].find(x => x.dataset.k === k); if(i){ i.focus(); i.setSelectionRange(v.length, v.length); } }
   if(e.target.id === 'nvQ'){ const v = e.target.value; S.pvQ = v; renderList(); const i = $('#nvQ'); if(i){ i.focus(); i.setSelectionRange(v.length, v.length); } }
   if(e.target.id === 'subNote' && S.subDraft) S.subDraft.note = e.target.value;
 });
