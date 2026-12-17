@@ -30,7 +30,7 @@ const STEPS = [
   `w.eval("L.pr.show='all'"); await tab('overview');`,
   `await tab('trades');`,
   `await tab('groups'); try{ w.grpOpen(w.eval("grpData(BOOKS.find(b=>b.id===L.book)).find(g=>g.name==='Kitchen').id")); }catch(e){} await z(400);`,
-  `try{ w.closeSide(); }catch(e){} w.eval("L.pr.show='all'"); await tab('pricing'); const r=d.querySelector('.pr-r[data-k]:not(.is-need)'); if(r) scrollIn(r,0);`,
+  `try{ w.closeSide(); }catch(e){} w.eval("L.pr.rows='all'; L.pr.show='all'"); await tab('pricing'); w.prJump(0); await z(200);`,
   `try{ w.closeSide(); }catch(e){} await tab('shop');`,
 ];
 for (let i = 0; i < STEPS.length; i++) {

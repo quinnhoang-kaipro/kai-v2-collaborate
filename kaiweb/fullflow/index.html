@@ -57424,7 +57424,8 @@ body:has(.wz-step.is-on .nb-2col.is-wide) .wz-ft-in{max-width:1180px}
 .pr-strip .btn-s{flex:none}
 .pr-strip.is-in{background:#FFFCE3}
 .pr-hc{position:relative;padding-right:22px;white-space:nowrap}
-.pr-hc.m{padding-right:22px}
+.pr-hc.m{padding-right:0;padding-left:22px}.pr-hc.m .pr-hx{right:auto;left:0}
+.pr-hc.m:has(.pr-hgap){padding-left:34px}.pr-hc.m:has(.pr-hgap) .pr-hx{left:14px}
 .pr-hx{position:absolute;right:0;top:-3px;width:18px;height:18px;padding:0;border:0;background:none;color:var(--t2);cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity .1s}
 .pr-hx svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.6}
 .pr-hc:hover .pr-hx,.pr-hc.is-menu .pr-hx{opacity:1}
@@ -57432,7 +57433,7 @@ body:has(.wz-step.is-on .nb-2col.is-wide) .wz-ft-in{max-width:1180px}
 .pr-hx:hover,.pr-hc.is-menu .pr-hx{background:var(--ink);color:#fff}
 .pr-hgap{position:absolute;left:-9px;top:-3px;height:18px;padding:0 3px;border:1px solid var(--stroke);background:var(--white);font-family:var(--body);font-size:10px;line-height:16px;letter-spacing:-.05em;color:var(--t2);cursor:pointer}
 .pr-hgap:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.pr-hc:has(.pr-hgap){padding-left:12px}
+.pr-hc:not(.m):has(.pr-hgap){padding-left:12px}
 .pr-hm{position:fixed;z-index:3000;min-width:200px;padding:6px 0;background:var(--white);border:1px solid var(--stroke);box-shadow:0 8px 24px rgba(0,0,0,.1);display:flex;flex-direction:column;font-family:var(--body)}
 .pr-hm-t{padding:6px 14px 8px;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
 .pr-hm-s{margin-top:4px;padding:8px 14px 4px;border-top:1px solid var(--stroke);font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
@@ -57444,14 +57445,18 @@ body:has(.wz-step.is-on .nb-2col.is-wide) .wz-ft-in{max-width:1180px}
 .pli-qty{width:100%}
 .side-dd{width:100%}
 .pr{--pr-jb:0px}.pr:has(.pr-jb){--pr-jb:40px}
-.pr-jb{position:sticky;top:0;z-index:4;height:40px;box-sizing:border-box;display:flex;gap:2px;align-items:center;padding:0 8px;background:var(--white);border-bottom:1px solid var(--stroke);overflow-x:auto;scrollbar-width:none}
+.pr-jb{position:sticky;top:var(--pr-tb,0px);z-index:4;height:40px;box-sizing:border-box;display:flex;gap:2px;align-items:center;padding:0 8px;background:var(--white);border-bottom:1px solid var(--stroke);overflow-x:auto;scrollbar-width:none}
 .pr-jb::-webkit-scrollbar{display:none}
 .pr-jb button{flex:none;height:28px;padding:0 10px;border:0;background:none;font-family:var(--body);font-size:12px;color:var(--t2);cursor:pointer;white-space:nowrap}
 .pr-jb button i{font-style:normal;margin-left:6px;color:var(--t3);font-size:11px}
 .pr-jb button:hover{color:var(--ink);background:var(--app-bg)}
 .pr-jb button.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)}
-.pr-hd{top:var(--pr-jb)!important}
-.pr-g{position:sticky;top:calc(var(--pr-jb) + var(--pr-hd-h,34px))!important}
+.pr-hd{top:calc(var(--pr-tb,0px) + var(--pr-jb))!important}
+.pr-g{position:sticky;top:calc(var(--pr-tb,0px) + var(--pr-jb) + var(--pr-hd-h,34px))!important}
+/* With tabs, the pinned tab names the group you're in. Group rows are plain dividers that scroll away, and the first isn't needed. */
+.pr:has(.pr-jb) .pr-g{position:static;padding-top:7px;padding-bottom:7px}
+.pr:has(.pr-jb) .pr-g>span{display:none}
+.pr:has(.pr-jb) .pr-g.is-first{height:0;padding:0;border:0;overflow:hidden}
 .pr-rows{display:inline-flex;border:1px solid var(--stroke);background:var(--white);height:36px;box-sizing:border-box}
 .pr-rows button{border:0;background:none;padding:0 12px;font-family:var(--body);font-size:13px;color:var(--t2);cursor:pointer}
 .pr-rows button.on{background:var(--ink);color:#fff}
@@ -57493,6 +57498,47 @@ body:has(.wz-step.is-on .nb-2col.is-wide) .wz-ft-in{max-width:1180px}
 .pli-al{display:inline-flex;align-items:center;gap:4px}
 .pli-al i{font-style:normal;font-size:11.5px;color:var(--t3)}
 .pli-al .li-in::placeholder{color:var(--t3)}
+/* The toolbar is the table's own top row: same border, no gap. */
+.pr-box{min-width:0}
+.pr-tools.sec-tools{position:sticky;top:0;z-index:5;margin:0;padding:10px 12px;border:1px solid var(--stroke);border-bottom:0;background:var(--white)}
+.pr-box>.pr{margin-top:0}
+/* The remove × sits in the row's margin, so line item costs end where the task price ends. */
+.pli-c{position:relative}.pli-c .pli-x{position:absolute;right:-14px;top:50%;transform:translateY(-50%);width:14px;padding:0;opacity:0}.pli-r:hover .pli-x,.pli-x:focus-visible{opacity:1}.pli-x svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.pr-ex{position:relative;display:inline-block;max-width:100%}.pr-ex.is-w{display:block}
+.pr-ex::after{content:'*';position:absolute;left:100%;top:-3px;margin-left:2px;font-family:var(--body);font-size:15px;font-weight:700;line-height:1;color:var(--ink)}
+.pr-ex.is-l::after{left:auto;right:100%;margin:0 2px 0 0}
+.pr-ex .pr-sel{border-color:var(--ink);font-weight:600}.pr-ex .dur-c{border-color:var(--ink)}.pr-ex .dur-c input{font-weight:600}
+.pr-r{scroll-margin-top:calc(var(--pr-tb,0px) + var(--pr-jb) + var(--pr-hd-h,34px))}
+.pli-r{scroll-margin-top:calc(var(--pr-tb,0px) + var(--pr-jb) + var(--pr-hd-h,34px))}
+.pli-r.is-shop{background:#FFFCE3;box-shadow:inset 3px 0 0 var(--ink)}
+.pli-sku{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-width:0;padding:3px 6px;border:1px solid transparent;background:none;text-align:left;cursor:pointer;line-height:1.3}
+.pli-sku b,.pli-sku i{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pli-sku b{font-family:var(--body);font-size:13px;font-weight:400;color:var(--ink)}.pli-sku i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--t3)}
+.pli-sku:hover{border-color:var(--stroke);background:var(--white)}.pli-sku:focus-visible,.pli-r.is-shop .pli-sku,.pli-r.is-shop .pli-add{outline:0;border-color:var(--ink);background:var(--white)}
+.pli-add{cursor:pointer}.pli-add:focus{cursor:text}
+.sk-top{position:sticky;top:0;z-index:2;padding:14px 22px;background:var(--white);border-bottom:1px solid var(--stroke)}
+.sk-ctx{display:flex;flex-direction:column;gap:8px;padding:12px 22px;border-bottom:1px solid var(--stroke)}
+.sk-hi{height:210px;border-bottom:1px solid var(--stroke)}
+.sk-hb{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px 22px 18px}
+.sk-ht{display:flex;justify-content:space-between;align-items:baseline;gap:14px;width:100%}.sk-ht b{font-family:var(--display);font-size:17px;font-weight:700;color:var(--ink);line-height:1.25}.sk-ht span{font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap}.sk-ht i{font-style:normal;font-weight:400;font-size:13px;color:var(--t3)}
+.sk-hb .link{font-size:13px}.sk-hb p{margin:0;font-size:13.5px;line-height:1.5;color:var(--t2)}
+.sk-hb dl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:5px 10px;margin:0;width:100%;font-size:13px}.sk-hb dt{color:var(--t3)}.sk-hb dd{margin:0;color:var(--ink)}
+.sk-ch{padding:14px 22px 0;border-top:8px solid var(--sunken);font-family:var(--display);font-size:14px;font-weight:700;color:var(--ink)}
+.pb-search.sk-q{width:100%;box-sizing:border-box}
+.sk-md{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--t2)}.sk-md span{width:18px;height:18px;border:1px solid var(--stroke)}
+.sk-nt{font-size:12.5px;color:var(--t2);line-height:1.45}
+.sk-o{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 22px;border-bottom:1px solid var(--stroke)}
+.sk-o.is-on{background:var(--app-bg);box-shadow:inset 3px 0 0 var(--ink)}
+.sk-im{width:64px;height:64px;box-sizing:border-box;border:1px solid var(--stroke)}
+.sk-b{display:flex;flex-direction:column;gap:2px;min-width:0}.sk-b b{font-size:13.5px;font-weight:500;color:var(--ink);line-height:1.3}
+.sk-pr{font-size:13px;color:var(--ink)}.sk-pr i{font-style:normal;color:var(--t3)}.sk-s{font-size:12px;color:var(--t3)}
+.sk-on{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12.5px}.sk-on>span{display:inline-flex;align-items:center;gap:5px;color:var(--success);font-weight:500;white-space:nowrap}
+.sk-more{padding:12px 22px;font-size:12.5px;color:var(--t3)}
+.sk-none{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px 22px;font-size:13px;color:var(--t2)}.sk-none b{font-weight:500;color:var(--ink)}
+.sk-fn{font-size:12.5px;color:var(--t3)}.side-ft#skFt .btn-s{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rq-3{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.8fr);gap:8px}.rq-3 .lk-b:last-child{grid-column:3}.rq-3 .lk-b:first-child:nth-last-child(2){grid-column:1 / 3}.rq-3 .lk-b{padding:0 8px;height:32px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px}.rq-3 svg{width:13px;height:13px;flex:none}
+@container (max-width:1080px){ .rq-3{grid-template-columns:minmax(0,1.6fr) minmax(0,1.1fr) minmax(0,.7fr);gap:6px}.rq-3 .lk-b{padding:0 2px;font-size:12.5px}.rq-3 svg{display:none} }
+.pr-why b{font-weight:500;color:var(--ink)}.rq-g .link{white-space:nowrap}
 .pr-cx{width:18px;height:18px;flex:none;display:inline-grid;place-items:center;border:0;background:none;padding:0;cursor:pointer;color:var(--t3)}
 .pr-cx svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .15s}
 .pr-cx.is-on svg{transform:rotate(90deg)}.pr-cx:hover{color:var(--ink)}
@@ -57554,8 +57600,6 @@ body:has(.wz-step.is-on .nb-2col.is-wide) .wz-ft-in{max-width:1180px}
 .pr-r.is-add{cursor:default}
 .pr-addb{height:26px;padding:0 12px}
 .pr-roles{font-size:12px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pr-legend{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--t3)}
-.pr-legend i{width:6px;height:6px;border-radius:50%;background:var(--ink)}
 .pr-more{padding:12px 14px;font-size:13px;color:var(--t3);text-align:center}
 
 /* panel form */
@@ -58300,7 +58344,7 @@ body.dw-open .dw-scrim:not(.tm-scrim){opacity:0}
 .bk-ver-k.is-red::before{content:'';width:7px;height:7px;flex:0 0 7px;margin-top:2.5px;background:#E0564A}
 
 /* ═══ Shop ═══ */
-.sh{display:flex;flex-direction:column;height:calc(100vh - 138px);min-height:560px}
+.sh{display:flex;flex-direction:column;height:calc(100vh - 100px);min-height:560px}
 .sh-top{display:flex;align-items:center;gap:16px;padding:10px 20px;border-bottom:1px solid var(--stroke);background:var(--white)}
 .sh-unit{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
 .sh-unit .mini-sel{height:32px;font-family:var(--body);font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink)}
@@ -58308,7 +58352,7 @@ body.dw-open .dw-scrim:not(.tm-scrim){opacity:0}
 .sh-cols{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr) 400px}
 .sh-l,.sh-c,.sh-r{min-height:0;overflow-y:auto}
 .sh-l{border-right:1px solid var(--stroke);background:var(--white);display:flex;flex-direction:column}
-.sh-seg{margin:14px 16px 0;align-self:flex-start}
+.sh-seg{margin:14px 16px 0;align-self:flex-start;flex:none}
 .sh-seg button{height:32px;font-size:13px}
 .sh-sum{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:14px;padding:12px 16px;background:var(--sunken);border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke)}
 .sh-sum b{font-family:var(--display);font-size:15px;font-weight:700;color:var(--ink)}
@@ -59852,6 +59896,8 @@ function bookData(b){
     const jitter = 1+((hash(b.id+t.n.dept)%19)-9)/100+((hash(b.id+t.key)%9)-4)/100;   // each Department leans a little high or low
     const o={ answered:ans, labor: rec.labor==null?null:round2(rec.labor/(FACTOR[b.market]||1)*f*jitter), mat: rec.mat==null?null:round2(rec.mat/(FACTOR[b.market]||1)*f*jitter),
               ov:{}, hasDur: i<durs, product: !(i>=ansN-shop && i<ansN), noteInt:'', noteCon:'', inBook: i<inBookN };
+    /* A task with a default product costs that product plus its supplies. */
+    if(ans && o.product && o.mat && (t.verb==='Replace'||t.verb==='Install new')) o.mat=round2(prodPrice(t.n,0)+supPrice(t.n));
     if(ans && partial && i>=ansN-partial && t.verb!=='Document' && rec.labor!=null && rec.mat){ o.labor=null; o.missing='labor'; }
     if(ans){
       if(t.verb==='Document') o.ov.setup='None';
@@ -59876,10 +59922,15 @@ function eff(b, t){
            target:a.target!=null?a.target:tgt, ceiling:a.ceiling!=null?a.ceiling:(tgt!=null?round2(tgt*1.2):null),
            ask:a.ask||['Price'], sees,
            gl:d.nouns[t.n.i].gl||dp.gl, glOwn:!!d.nouns[t.n.i].gl,
-           changed:isChanged(t,a), product:a.product, inBook:!!a.inBook, missing:a.missing||null, unpriced:!!a.inBook && (!a.answered || !!a.missing) };
+           diff:ovDiff(t,a,tr,dp), changed:Object.keys(ovDiff(t,a,tr,dp)).length>0, product:a.product, inBook:!!a.inBook, missing:a.missing||null, unpriced:!!a.inBook && (!a.answered || !!a.missing) };
 }
 /* Document takes no price by Kai's rule, so that alone isn't the org setting it differently. */
-const isChanged = (t,a) => Object.keys(a.ov).some(k=>!(k==='setup' && a.ov[k]==='None' && t.verb==='Document'));
+/* The fields set differently from their default, and what that default is. No default means nothing to differ from. */
+function ovDiff(t,a,tr,dp){ const out={}, nm=(k,v)=>k==='setup'&&v==='Budget'?'Allowance':k==='dur'?durFmt(v):v;
+  Object.keys(a.ov).forEach(k=>{ if(k==='setup'&&t.verb==='Document') return; if(k==='cost'&&!['Split','Blended'].includes(a.ov[k])) return;
+    const dept=k==='sel'||k==='pur', def=nm(k,(dept?dp:tr)[k]); if(def==null||def===''||def===nm(k,a.ov[k])) return;
+    out[k]=`${dept?t.n.dept:t.n.trade} default: ${k==='bidReq'?(def?'bid required':'bid not required'):def}`; });
+  return out; }
 /* Keep the book's checklist (and so its card) in step with its answers. */
 const usedTrades = b => { const d=bookData(b); return TRADES2.filter(t=>TASKS.some(x=>x.n.trade===t && d.tasks[x.key].inBook)); };
 function syncChk(b){
@@ -59894,7 +59945,7 @@ function syncChk(b){
 /* ═══ Views ═══════════════════════════════════════════════════════════ */
 const L = { view:'library', libTab:'books', book:null, bookTab:'overview',
             tpl:{id:null, tab:'tasks', mode:'grid', axis:'dept', q:'', dept:'', trade:'', noun:null, verb:null},
-            pr:{group:'dept', show:'all', q:'', key:null, finish:'Standard', exp:new Set(), hide:new Set(), rows:'all'} };
+            pr:{group:'dept', show:'all', q:'', key:null, finish:'Standard', exp:new Set(), hide:new Set(), rows:'tasks'} };
 const $ = id => document.getElementById(id);
 const XSV='<svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8"/></svg>';
 const LOCK='<svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>';
@@ -59946,7 +59997,7 @@ function showView(){
 }
 const nextV = v => 'v'+((parseInt((v||'v0').slice(1))||0)+1);
 function libTab(k){ L.libTab=k; if(k==='template'){ L.tpl.id=null; closeSide(); } showView(); if(k==='template') renderTemplate(); else render(); }
-function bookTab(k){ if(SC.on) closeSide(); if(L.grp&&k!=='groups'){ L.grp=null; closeSide(); } L.bookTab=k; showView(); renderBook(); }
+function bookTab(k){ if(SC.on||L.pr.sku) closeSide(); if(L.grp&&k!=='groups'){ L.grp=null; closeSide(); } const moved=L.bookTab!==k; L.bookTab=k; showView(); renderBook(); if(moved) document.querySelector('.work-body').scrollTop=0; }
 function openBook(id, tab){ if(SC.on) closeSide(); if(!tab||tab==='review'){ const bb=BOOKS.find(x=>x.id===id); if(bb&&isMatching(bb)){ if(bb.reading) tab='review'; else { toDecide(bb); tab='decide'; } } } L.fromTpl = L.view==='library' && L.libTab==='template' ? L.tpl.id : (L.view==='book' ? L.fromTpl : null); L.view='book'; L.book=id; L.bookTab=tab||'overview'; L.pr.key=null; showView(); renderBook(); }
 function closeBook(){ L.view='library'; L.libTab='books'; L.fromTpl=null; showView(); render(); }
 function backToTpl(id){ L.fromTpl=null; openTpl(id); }
@@ -60239,7 +60290,7 @@ function renderScopes(){
         :'<div class="sc-none">No scopes here.</div>'}</div>
     </div>`;
 }
-function closeSide(){ SC.on=false; SC.st=null; SC.v=null; document.querySelectorAll('.sst-i.is-sel').forEach(e=>e.classList.remove('is-sel')); const s=$('side'); if(s) s.classList.remove('on'); L.tpl.noun=null; L.pr.key=null; document.querySelectorAll('.is-sel').forEach(e=>{ if(e.matches('.tg-n,.tl-r,.pr-r')) e.classList.remove('is-sel'); }); }
+function closeSide(){ SC.on=false; SC.st=null; SC.v=null; document.querySelectorAll('.sst-i.is-sel').forEach(e=>e.classList.remove('is-sel')); const s=$('side'); if(s) s.classList.remove('on'); L.tpl.noun=null; L.pr.key=null; L.pr.sku=null; document.querySelectorAll('.pli-r.is-shop').forEach(e=>e.classList.remove('is-shop')); document.querySelectorAll('.is-sel').forEach(e=>{ if(e.matches('.tg-n,.tl-r,.pr-r')) e.classList.remove('is-sel'); }); }
 
 /* Detail pane: opens beside the page, below the tabs. The grip hides it to a tab on the edge; drag the divider to resize. */
 function openPane(){ $('side').classList.add('on'); }
@@ -60385,6 +60436,9 @@ function revPick(id,lid){ const l=revLine(id,lid), i=+(document.querySelector(`i
   l.res={how:'match', key:tk(...l.sug).key, price:l.srcs[i].price}; revAfter(id); }
 function revUnit(id,lid){ const l=revLine(id,lid); l.res={how:'match', key:tk(...l.sug).key, price:l.conv}; revAfter(id); }
 function revLookMatch(id,lid){ const l=revLine(id,lid), v=l.pick||(l.sug&&(tk(...l.sug)||{}).key); if(!v) return toast('Pick the Kai task first'); l.res={how:'match', key:v, price:l.price}; revAfter(id); }
+/* Search Kai's list; choosing a task merges the line into it. */
+function revMerge(id,lid){ const l=revLine(id,lid); openTaskPicker(`Merge “${l.raw}” with a task`, key=>{ l.pick=key; revLookMatch(id,lid); toast(`“${l.raw}” merged with ${taskName(TASKS.find(t=>t.key===key))}.`); }); }
+function nsMerge(xid){ const b=BOOKS.find(x=>x.id===L.book), x=b.dec.ns.find(y=>y.id===xid); openTaskPicker(`Merge “${x.said}” with a task`, key=>{ x.near=taskName(TASKS.find(t=>t.key===key)); decSet(xid,'near'); }); }
 function revNS(id,lid){ revLine(id,lid).res={how:'ns'}; revAfter(id); }
 function revSkip(id,lid){ revLine(id,lid).res={how:'skip'}; revAfter(id); }
 function revUndo(id,lid){ revLine(id,lid).res=null; revAfter(id); }
@@ -60614,7 +60668,7 @@ function finishDecide(id, stay){
   (D.cf||[]).forEach(x=>{ const a=d.tasks[x.key]; a.answered=true; a.missing=null; a.labor=x.opts[x.res].price; });
   (D.nt||[]).filter(x=>x.res==='add').forEach(x=>{ const a=d.tasks[x.key]; a.inBook=true; a.answered=true; a.missing=null; a.labor=x.price; });
   D.rates.forEach(x=>{ const a=d.tasks[x.key]; a.answered=true; a.labor = x.res==='yours'?x.yours:x.kai; });
-  D.prods.forEach(x=>{ if(x.key){ const a=d.tasks[x.key]; a.product=true; a.pick=x.res; } });
+  D.prods.forEach(x=>{ if(x.key){ const a=d.tasks[x.key]; a.product=true; a.pick=x.res; a.pickI=x.opts[x.res]?x.opts[x.res].i:0; const t=TASKS.find(y=>y.key===x.key); if(a.answered&&prodTask(t)) setProd(b,t,mainLine(b,t),options(b,t.n)[a.pickI]); } });
   (D.bg||[]).forEach(x=>{ if(x.res!=='allow') return; const a=d.tasks[x.key]; a.answered=true; a.missing=null; a.ov.setup='Allowance'; a.allowance=x.val; });
   (D.bd||[]).forEach(x=>{ const a=d.tasks[x.key]; a.inBook=true; a.answered=true; a.missing=null; a.ov.setup = x.res==='bid'?'Bid':'Fixed'; if(x.res==='bid') a.ov.cost=x.gc; });
   D.ns.filter(x=>x.res==='ns').forEach((x,i)=>d.nonstd.push({key:'ns:d'+i, noun:'Mailbox post', verb:'Replace', dept:'Exterior', trade:'Carpentry', unit:'EA', labor:45, mat:60, from:D.src, said:`“${x.said}”`, near:x.near}));
@@ -60831,11 +60885,267 @@ function roomsFor(b,n,S){
   (EXTRA_ROOMS[n.noun]||[]).forEach(x=>{ if(have.has(x) && !out.includes(x)) out.push(x); });
   const order=plan.rooms.map(r=>r.n); return out.sort((a,c)=>order.indexOf(a)-order.indexOf(c));
 }
+/* Product pictures for the catalog, in the Shop demo's drawn style. */
+const ART = (() => {
+  const cache = new Map();
+  const uri = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+  const wrap = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice">${body}</svg>`;
+  const rgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  const hex = (r, g, b) => '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+  const shade = (h, f) => { const [r, g, b] = rgb(h), t = f < 0 ? 0 : 255, p = Math.abs(f); return hex(r + (t - r) * p, g + (t - g) * p, b + (t - b) * p); };
+  const lum = h => { const [r, g, b] = rgb(h); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
+  const rnd = seed => { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; };
+  const hs = s => { let h = 7; for(const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+  const BG = `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9F6F0"/><stop offset="1" stop-color="#ECE6DA"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#FFFBEA"/><stop offset="1" stop-color="#FFFBEA" stop-opacity="0"/></radialGradient></defs>
+    <rect width="240" height="180" fill="url(#bg)"/>`;
+  const shadow = (cx, cy, rx) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${Math.max(4, rx * .1)}" fill="#3b3326" opacity=".12"/>`;
+  const metal = c => `<linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(c, .35)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${shade(c, -.25)}"/></linearGradient>`;
+
+  /* ── surfaces ── */
+  function planks(c, seed, w = 240, h = 180){
+    const r = rnd(seed), rows = 7, rh = h / rows; let s = '';
+    for(let i = 0; i < rows; i++){
+      let x = -Math.floor(r() * 120);
+      while(x < w){
+        const len = 95 + Math.floor(r() * 70), f = (r() - .5) * .12;
+        const fill = f < 0 ? shade(c, f) : shade(c, f);
+        s += `<rect x="${x}" y="${i * rh}" width="${len}" height="${rh}" fill="${fill}" stroke="${shade(c, -.22)}" stroke-width=".7"/>`;
+        for(let g = 0; g < 3; g++){
+          const y = i * rh + rh * (.25 + g * .25) + (r() - .5) * 3;
+          s += `<path d="M${x + 4} ${y.toFixed(1)}c${len * .25} ${(r() - .5) * 4} ${len * .5} ${(r() - .5) * 4} ${len - 8} ${(r() - .5) * 3}" stroke="${shade(c, -.14)}" stroke-width=".6" fill="none" opacity=".55"/>`;
+        }
+        x += len;
+      }
+    }
+    return s;
+  }
+  function bricks(c, name, seed){
+    const dark = lum(c) < .45, grout = dark ? shade(c, .22) : shade(c, -.16), r = rnd(seed);
+    let s = `<rect width="240" height="180" fill="${grout}"/>`;
+    if(/hex/i.test(name)){
+      const R = 13, dx = R * 1.732, dy = R * 1.5;
+      for(let row = -1; row < 15; row++) for(let col = -1; col < 11; col++){
+        const cx = col * dx + (row % 2 ? dx / 2 : 0), cy = row * dy;
+        const pts = [...Array(6)].map((_, k) => { const a = Math.PI / 6 + k * Math.PI / 3; return `${(cx + (R - 1.2) * Math.cos(a)).toFixed(1)},${(cy + (R - 1.2) * Math.sin(a)).toFixed(1)}`; }).join(' ');
+        s += `<polygon points="${pts}" fill="${shade(c, (r() - .5) * .08)}"/>`;
+      }
+      return s;
+    }
+    const sq = /4×4/.test(name), long = /3×12/.test(name), zel = /2×8|Zellige/i.test(name);
+    const bw = sq ? 34 : long ? 96 : zel ? 66 : 54, bh = sq ? 34 : zel ? 18 : 27, g = 2.6;
+    for(let y = 0, row = 0; y < 180; y += bh, row++){
+      for(let x = (row % 2 && !sq ? -bw / 2 : 0); x < 240; x += bw){
+        const f = (r() - .5) * (zel ? .16 : .05);
+        s += `<rect x="${x + g / 2}" y="${y + g / 2}" width="${bw - g}" height="${bh - g}" fill="${shade(c, f)}" ${zel ? 'rx="1.5"' : ''}/>`;
+        s += `<rect x="${x + g / 2}" y="${y + g / 2}" width="${bw - g}" height="${(bh - g) * .45}" fill="url(#sheen)" opacity="${/Glossy|Bevel/.test(name) ? .9 : .35}"/>`;
+      }
+    }
+    return s;
+  }
+  function slabs(c, name, seed, tw = 120, th = 60){
+    const r = rnd(seed), grout = shade(c, -.12), vein = /Gold/.test(name) ? '#C6A46A' : lum(c) < .4 ? shade(c, .35) : shade(c, -.28);
+    let s = `<rect width="240" height="180" fill="${grout}"/>`;
+    for(let y = 0, row = 0; y < 180; y += th, row++) for(let x = (row % 2 ? -tw / 2 : 0); x < 240; x += tw){
+      s += `<rect x="${x + 1}" y="${y + 1}" width="${tw - 2}" height="${th - 2}" fill="${shade(c, (r() - .5) * .05)}"/>`;
+      if(!/Gray|Volume/.test(name)) for(let v = 0; v < 2; v++){
+        const x0 = x + r() * tw, y0 = y + 2;
+        s += `<path d="M${x0.toFixed(1)} ${y0}c${(r() * 30 - 15).toFixed(1)} ${(th * .3).toFixed(1)} ${(r() * 40 - 20).toFixed(1)} ${(th * .6).toFixed(1)} ${(r() * 50 - 25).toFixed(1)} ${th - 4}" stroke="${vein}" stroke-width="${(.5 + r() * .9).toFixed(2)}" fill="none" opacity=".6"/>`;
+      }
+    }
+    return s;
+  }
+
+  /* ── products ── */
+  const P = {
+    floor: (p, v, sd) => v === 1 ? `<g transform="scale(1.9)">${planks(p.color, sd)}</g>`
+      : v === 2 ? `<rect width="240" height="180" fill="#E8E2D7"/><rect y="58" width="240" height="6" fill="#F6F3EE"/><g transform="translate(0 64) scale(1 .64)"><g transform="skewX(-28) translate(40 0)">${planks(p.color, sd, 420)}</g></g><rect x="150" y="10" width="54" height="44" fill="#F5F3EE" stroke="#d6cfc2"/><path d="M177 10v44M150 32h54" stroke="#d6cfc2"/>`
+      : planks(p.color, sd),
+    tile: (p, v, sd) => v === 1 ? `<g transform="scale(1.8)">${bricks(p.color, p.name, sd)}</g>`
+      : v === 2 ? `${bricks(p.color, p.name, sd)}<rect y="128" width="240" height="14" fill="#EFECE6"/><rect y="142" width="240" height="38" fill="#F3F1EC"/><path d="M0 142h240" stroke="#d2cbbf"/><rect x="110" y="96" width="20" height="28" rx="2" fill="#FBFBF9" stroke="#cfc8bb"/>`
+      : bricks(p.color, p.name, sd),
+    shower: (p, v, sd) => /Hex/.test(p.name) ? bricks(p.color, p.name, sd)
+      : v === 1 ? `<g transform="scale(1.7)">${slabs(p.color, p.name, sd)}</g>` : /24×48/.test(p.name) ? slabs(p.color, p.name, sd, 160, 80) : slabs(p.color, p.name, sd),
+    counter: (p, v, sd) => {
+      const c = p.color, wood = /Butcher/.test(p.name), r = rnd(sd);
+      const top = wood ? [...Array(9)].map((_, i) => `<path d="M${30 + i * 22} 52 L${15 + i * 22} 118" stroke="${shade(c, -.18)}" stroke-width="${8 + r() * 6}" opacity=".35"/>`).join('')
+        : [...Array(4)].map(() => `<path d="M${20 + r() * 200} 50c${r() * 40 - 20} 20 ${r() * 50 - 25} 40 ${r() * 60 - 30} 68" stroke="${/Gold/.test(p.name) ? '#C9A86B' : lum(c) < .5 ? shade(c, .3) : shade(c, -.22)}" stroke-width="${.6 + r()}" fill="none" opacity=".7"/>`).join('');
+      return `${BG}${shadow(120, 150, 110)}<defs><clipPath id="t"><polygon points="32,50 228,50 212,118 14,118"/></clipPath></defs>
+        <polygon points="32,50 228,50 212,118 14,118" fill="${c}"/><g clip-path="url(#t)">${top}<rect width="240" height="180" fill="url(#sheen)" opacity=".5"/></g>
+        <polygon points="14,118 212,118 212,134 14,134" fill="${shade(c, -.12)}"/><polygon points="212,118 228,50 228,66 212,134" fill="${shade(c, -.2)}"/>`;
+    },
+    cabinet: (p, v) => {
+      const c = p.color, edge = shade(c, -.16), pull = lum(c) < .4 ? '#C9CACB' : '#8E9091';
+      const door = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="${edge}"/><rect x="${x + 9}" y="${y + 10}" width="${w - 18}" height="${h - 20}" fill="${shade(c, -.05)}" stroke="${edge}" stroke-width=".8"/><rect x="${x + 9}" y="${y + 10}" width="${w - 18}" height="5" fill="${shade(c, -.1)}" opacity=".6"/>`;
+      if(v === 2) return `${BG}<rect x="0" y="0" width="240" height="180" fill="#E9E4DA"/>${door(20, 10, 48, 62)}${door(68, 10, 48, 62)}${door(124, 10, 48, 62)}${door(172, 10, 48, 62)}<rect x="10" y="98" width="220" height="8" fill="#EFEDE8"/>${door(20, 106, 64, 62)}${door(84, 106, 64, 62)}${door(148, 106, 72, 62)}<rect x="0" y="168" width="240" height="12" fill="#3a3530" opacity=".55"/>`;
+      return `${BG}${shadow(120, 166, 92)}<rect x="34" y="34" width="172" height="10" fill="#EFEDE8" stroke="#d8d2c6"/>${door(38, 44, 82, 112)}${door(120, 44, 82, 112)}
+        <rect x="108" y="76" width="4" height="30" rx="2" fill="${pull}"/><rect x="128" y="76" width="4" height="30" rx="2" fill="${pull}"/><rect x="38" y="156" width="164" height="8" fill="${shade(c, -.35)}"/>`;
+    },
+    appliance: (p) => `${BG}<defs>${metal(p.color)}</defs>${shadow(120, 166, 100)}
+      <rect x="26" y="18" width="84" height="146" rx="3" fill="url(#m)" stroke="${shade(p.color, -.3)}"/><path d="M26 66h84" stroke="${shade(p.color, -.35)}"/><rect x="98" y="28" width="4" height="30" rx="2" fill="${shade(p.color, -.4)}"/><rect x="98" y="74" width="4" height="50" rx="2" fill="${shade(p.color, -.4)}"/>
+      <rect x="122" y="74" width="94" height="90" rx="2" fill="url(#m)" stroke="${shade(p.color, -.3)}"/><rect x="122" y="70" width="94" height="8" fill="#2c2c2c"/><rect x="132" y="98" width="74" height="40" rx="3" fill="#2f3133"/><rect x="132" y="98" width="74" height="12" fill="#fff" opacity=".08"/>
+      ${[0, 1, 2, 3].map(i => `<circle cx="${136 + i * 22}" cy="88" r="3.5" fill="#3a3a3a"/>`).join('')}<rect x="122" y="18" width="94" height="40" rx="2" fill="url(#m)" stroke="${shade(p.color, -.3)}"/><rect x="132" y="26" width="58" height="24" rx="2" fill="#2f3133"/>`,
+    paint: (p) => {
+      const c = p.color;
+      return `${BG}<path d="M14 54c40-18 120-10 210-22 4 14 2 34-4 44-70 6-150 2-206 16-4-12-4-26 0-38z" fill="${c}" opacity=".95"/><path d="M14 54c40-18 120-10 210-22" stroke="${shade(c, -.12)}" stroke-width="2" fill="none" opacity=".5"/>
+        ${shadow(120, 162, 58)}<defs>${metal('#C9CBCC')}</defs><rect x="70" y="78" width="100" height="82" fill="url(#m)"/><ellipse cx="120" cy="78" rx="50" ry="10" fill="#B9BBBC"/><ellipse cx="120" cy="78" rx="42" ry="7" fill="#D7D8D9"/>
+        <rect x="70" y="98" width="100" height="44" fill="#FBFAF7"/><rect x="80" y="104" width="34" height="32" fill="${c}" stroke="${shade(c, -.2)}" stroke-width=".6"/><path d="M122 110h38M122 118h30M122 126h34" stroke="#bdb7ac" stroke-width="2.4"/><ellipse cx="120" cy="160" rx="50" ry="6" fill="${shade('#C9CBCC', -.2)}"/>`;
+    },
+    lighting: (p) => {
+      const c = p.color, wafer = /Wafer/.test(p.name), dome = /Dome/.test(p.name);
+      return `${BG}<rect width="240" height="36" fill="#F3F0EA"/><path d="M0 36h240" stroke="#ddd5c7"/><defs>${metal(c)}</defs><circle cx="120" cy="110" r="90" fill="url(#glow)"/>
+        ${wafer ? `<ellipse cx="120" cy="44" rx="70" ry="9" fill="#FBFBF9" stroke="#d5d1c8"/><ellipse cx="120" cy="47" rx="60" ry="5" fill="#fff"/>`
+          : `<rect x="78" y="36" width="84" height="8" fill="url(#m)"/><path d="M${dome ? 76 : 70} 44h${dome ? 88 : 100}c0 ${dome ? 54 : 44}-${dome ? 88 : 100} ${dome ? 54 : 44}-${dome ? 88 : 100} 0z" fill="${dome ? c : '#FBFAF6'}" stroke="${shade(c, -.2)}" stroke-width=".8"/>${dome ? '' : `<path d="M74 52h92" stroke="url(#m)" stroke-width="4"/><ellipse cx="120" cy="70" rx="30" ry="10" fill="#fff" opacity=".8"/>`}`}`;
+    },
+    door: (p) => {
+      const c = p.color, e = shade(c, -.14), n = p.name;
+      const panels = /Flush/.test(n) ? [] : /1-Panel/.test(n) ? [[96, 30, 48, 120]] : /2-Panel/.test(n) ? [[96, 28, 48, 50], [96, 92, 48, 58]] : /3-Panel/.test(n) ? [[96, 26, 48, 36], [96, 70, 48, 36], [96, 114, 48, 38]]
+        : /5-Panel/.test(n) ? [0, 1, 2, 3, 4].map(i => [96, 26 + i * 25.5, 48, 20]) : [[96, 26, 21, 34], [123, 26, 21, 34], [96, 68, 21, 40], [123, 68, 21, 40], [96, 116, 21, 36], [123, 116, 21, 36]];
+      return `${BG}<rect x="72" y="8" width="96" height="164" fill="#F7F5F0" stroke="#d9d2c5"/>${shadow(120, 172, 50)}<rect x="82" y="16" width="76" height="156" fill="${c}" stroke="${e}"/>
+        ${panels.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${shade(c, -.04)}" stroke="${e}"/>`).join('')}<circle cx="150" cy="98" r="5" fill="#A6A7A4"/><circle cx="150" cy="98" r="2.6" fill="#cfd0ce"/>`;
+    },
+    ceilingfan: (p) => {
+      const c = p.color, blade = /White/.test(p.name) ? '#F2F1EE' : lum(c) < .35 ? '#5b4636' : '#CDBFAA';
+      return `${BG}<circle cx="120" cy="90" r="96" fill="url(#glow)" opacity=".6"/>${[0, 72, 144, 216, 288].map(a => `<g transform="rotate(${a} 120 90)"><path d="M126 84 L208 72 Q218 90 208 106 L126 96z" fill="${blade}" stroke="${shade(blade, -.18)}"/><rect x="118" y="86" width="24" height="8" fill="${c}"/></g>`).join('')}
+        <defs>${metal(c)}</defs><circle cx="120" cy="90" r="24" fill="url(#m)"/><circle cx="120" cy="90" r="15" fill="#FBF9F2" stroke="${shade(c, -.2)}"/>`;
+    },
+    blinds: (p) => {
+      const c = p.color, cell = /Cellular/.test(p.name), paper = /Paper/.test(p.name);
+      let s = `${BG}<rect x="40" y="16" width="160" height="150" fill="#DCE7EF"/><rect x="40" y="110" width="160" height="56" fill="#CFDCCB" opacity=".7"/><rect x="34" y="10" width="172" height="10" fill="#F7F5F0" stroke="#d6cfc2"/>`;
+      for(let y = 22; y < 140; y += cell ? 12 : paper ? 9 : 10) s += cell ? `<path d="M42 ${y}h156v10c-26 3-130 3-156 0z" fill="${c}" stroke="${shade(c, -.12)}"/>` : `<rect x="42" y="${y}" width="156" height="${paper ? 7 : 7.5}" fill="${shade(c, paper ? (y % 18 ? -.03 : .02) : 0)}" stroke="${shade(c, -.14)}" stroke-width=".6"/>`;
+      return s + `<rect x="34" y="166" width="172" height="8" fill="#F7F5F0" stroke="#d6cfc2"/>`;
+    },
+    detector: (p) => `${BG}${shadow(120, 150, 64)}<circle cx="120" cy="86" r="62" fill="#FBFBF9" stroke="#dcd7cd"/><circle cx="120" cy="86" r="46" fill="none" stroke="#e3dfd6"/>${[...Array(16)].map((_, i) => `<rect x="118" y="34" width="4" height="12" rx="2" fill="#e7e3da" transform="rotate(${i * 22.5} 120 86)"/>`).join('')}<circle cx="120" cy="86" r="18" fill="#F3F2EE" stroke="#d8d3c9"/><circle cx="146" cy="70" r="3" fill="#3FA35B"/>`,
+    vanity: (p) => {
+      const c = p.color, dbl = (p.size || 48) >= 48, e = shade(c, -.16);
+      return `${BG}<rect x="${dbl ? 46 : 80}" y="8" width="${dbl ? 148 : 80}" height="44" fill="#E3E9EC" stroke="#cfd5d8"/>${shadow(120, 168, 96)}
+        <rect x="${dbl ? 22 : 60}" y="74" width="${dbl ? 196 : 120}" height="10" fill="#F6F5F2" stroke="#dcd7cc"/>${(dbl ? [76, 164] : [120]).map(x => `<ellipse cx="${x}" cy="76" rx="20" ry="3.5" fill="#E6E3DC"/><path d="M${x} 74v-12h7" stroke="#A9AAA8" stroke-width="3" fill="none"/>`).join('')}
+        <rect x="${dbl ? 26 : 64}" y="84" width="${dbl ? 188 : 112}" height="76" fill="${c}" stroke="${e}"/>${dbl ? `<rect x="34" y="92" width="80" height="60" fill="${shade(c, -.04)}" stroke="${e}"/><rect x="126" y="92" width="80" height="60" fill="${shade(c, -.04)}" stroke="${e}"/><rect x="112" y="108" width="3" height="22" fill="#9A9B99"/><rect x="125" y="108" width="3" height="22" fill="#9A9B99"/>`
+          : `<rect x="72" y="92" width="96" height="60" fill="${shade(c, -.04)}" stroke="${e}"/><rect x="116" y="110" width="8" height="3" fill="#9A9B99"/>`}`;
+    },
+    toilet: (p) => `${BG}${shadow(124, 164, 66)}<rect x="132" y="30" width="56" height="62" rx="4" fill="#FCFCFA" stroke="#d6d2c9"/><rect x="128" y="24" width="64" height="10" rx="3" fill="#F7F7F4" stroke="#d6d2c9"/>
+      <path d="M60 96h134c0 28-22 44-50 46l-4 20h-48l4-22c-22-6-36-22-36-44z" fill="#FCFCFA" stroke="#d6d2c9"/><path d="M58 92h136v6H58z" fill="#F2F1ED" stroke="#d6d2c9"/>`,
+    exhaust: (p) => `${BG}<rect width="240" height="180" fill="#F3F0EA"/><rect x="62" y="32" width="116" height="116" rx="6" fill="#FBFBF9" stroke="#d3cfc6"/>${[...Array(8)].map((_, i) => `<rect x="74" y="${46 + i * 12}" width="92" height="5" rx="2.5" fill="#e3dfd7"/>`).join('')}`,
+    hardware: (p) => `${BG}<rect x="0" y="0" width="150" height="180" fill="#F6F4EF" stroke="#ddd6c9"/><defs><radialGradient id="k" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="${shade(p.color, .5)}"/><stop offset=".6" stop-color="${p.color}"/><stop offset="1" stop-color="${shade(p.color, -.35)}"/></radialGradient></defs>
+      ${shadow(128, 128, 30)}<circle cx="118" cy="92" r="30" fill="${shade(p.color, -.1)}"/><circle cx="124" cy="90" r="38" fill="url(#k)"/><ellipse cx="112" cy="78" rx="12" ry="7" fill="#fff" opacity=".35"/>`,
+    storage: (p) => `${BG}<rect width="240" height="180" fill="#ECE7DD"/><path d="M20 40h200" stroke="#bdb7ac" stroke-width="3"/>${[...Array(25)].map((_, i) => `<path d="M${22 + i * 8} 40v14" stroke="#cfcac0" stroke-width="1.2"/>`).join('')}<path d="M20 56h200" stroke="#bdb7ac" stroke-width="2"/>
+      ${[[40, '#B9C2C9'], [70, '#D8CDBE'], [100, '#9DA79A'], [130, '#E5DDD0'], [160, '#C6B7A6']].map(([x, c]) => `<path d="M${x} 58l-9 12h18z" fill="none" stroke="#8e8a83" stroke-width="1.4"/><path d="M${x - 14} 70h28l4 64h-36z" fill="${c}"/>`).join('')}<path d="M20 150h200" stroke="#bdb7ac" stroke-width="3"/>`
+  };
+  return {P,BG,shadow,metal,shade,planks,bricks,slabs,lum,rnd,wrap,uri,hs};
+})();
+const PIC = (() => {
+  const {P,BG,shadow,metal,shade,planks,bricks,slabs,lum,rnd,wrap,uri,hs}=ART, e=c=>shade(c,-.28);
+  const box=(x,y,w,h,c,r=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${e('#E9E4DA')}"/>`, met=(c,b)=>`${BG}<defs>${metal(c)}</defs>${b}`, M='fill="url(#m)"';
+  const laundry=(c,dry)=>met(c,`${shadow(120,168,60)}<rect x="68" y="14" width="104" height="152" rx="5" ${M} stroke="${e(c)}"/><rect x="68" y="14" width="104" height="26" rx="5" fill="${shade(c,-.08)}" stroke="${e(c)}"/><circle cx="88" cy="27" r="7" fill="${shade(c,.3)}" stroke="${e(c)}"/><rect x="120" y="21" width="40" height="12" rx="2" fill="#2f3133"/><circle cx="120" cy="104" r="40" fill="${shade(c,-.16)}" stroke="${e(c)}"/><circle cx="120" cy="104" r="30" fill="${dry?shade(c,-.05):'#39424a'}"/>${dry?`<rect x="146" y="96" width="5" height="18" rx="2" fill="${e(c)}"/>`:'<path d="M98 112c12 10 30 10 44 0a30 30 0 0 1-44 0z" fill="#A9C4D6" opacity=".7"/><ellipse cx="110" cy="92" rx="10" ry="6" fill="#fff" opacity=".2"/>'}`);
+  const kit=(c,t)=>`${BG}${shadow(120,152,70)}<polygon points="56,66 132,52 190,68 114,84" fill="${shade(c,.2)}"/><polygon points="56,66 114,84 114,154 56,134" fill="${shade(c,-.08)}"/><polygon points="114,84 190,68 190,136 114,154" fill="${c}"/><polygon points="126,98 178,87 178,117 126,129" fill="#FBFAF7"/><path d="M132 105l34-7M132 113l26-5.5M132 121l30-6.4" stroke="#b9b2a5" stroke-width="2.4"/>${t||''}`;
+  const screws=`${BG}${shadow(120,140,80)}${[[62,60,-18],[92,50,-6],[122,56,8],[152,48,16],[180,62,26]].map(([x,y,a])=>`<g transform="rotate(${a} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="11" ry="5" fill="#B9BBBC" stroke="#8d8f90"/><path d="M${x-5} ${y}h10" stroke="#77797a" stroke-width="1.6"/><path d="M${x-4} ${y+4}h8l-1 58-3 10-3-10z" fill="#CDCFD0" stroke="#8d8f90"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${x-4} ${y+16+i*7}l8 3" stroke="#8d8f90"/>`).join('')}</g>`).join('')}`;
+  const tube=(c)=>`${BG}${shadow(120,166,40)}<path d="M114 10h12l5 34h-22z" fill="#F4F2EC" stroke="#cfc8bb"/><rect x="98" y="44" width="44" height="118" rx="3" fill="#FBFAF7" stroke="#cfc8bb"/><rect x="98" y="66" width="44" height="60" fill="${c}"/><path d="M106 80h28M106 90h20M106 100h24" stroke="#fff" stroke-width="3" opacity=".8"/>`;
+  const pipes=met('#C08457',`${shadow(120,150,80)}<path d="M50 118h44a18 18 0 0 0 18-18V58" fill="none" stroke="url(#m)" stroke-width="22"/><rect x="40" y="104" width="14" height="28" rx="3" fill="#A86D42"/><rect x="98" y="46" width="28" height="14" rx="3" fill="#A86D42"/><path d="M142 92h60M172 92v46" stroke="url(#m)" stroke-width="20"/><rect x="136" y="79" width="12" height="26" rx="3" fill="#A86D42"/><rect x="196" y="79" width="12" height="26" rx="3" fill="#A86D42"/><rect x="159" y="132" width="26" height="12" rx="3" fill="#A86D42"/>`);
+  const dots=(c,n,sd,r0)=>{ const r=rnd(sd); return `<rect width="240" height="180" fill="${c}"/>${[...Array(n)].map(()=>`<ellipse cx="${(r()*240).toFixed(0)}" cy="${(r()*180).toFixed(0)}" rx="${(r0*(.6+r())).toFixed(1)}" ry="${(r0*(.4+r()*.6)).toFixed(1)}" fill="${shade(c,(r()-.5)*.22)}"/>`).join('')}`; };
+  const D={
+    fridge:c=>met(c,`${shadow(120,168,56)}<rect x="74" y="8" width="92" height="158" rx="3" ${M} stroke="${e(c)}"/><path d="M120 8v98M74 106h92M74 136h92" stroke="${e(c)}"/><rect x="112" y="40" width="4" height="54" rx="2" fill="${e(c)}"/><rect x="124" y="40" width="4" height="54" rx="2" fill="${e(c)}"/><rect x="86" y="111" width="68" height="4" rx="2" fill="${e(c)}"/><rect x="86" y="141" width="68" height="4" rx="2" fill="${e(c)}"/><rect x="84" y="46" width="16" height="26" rx="2" fill="#2f3133"/>`),
+    range:c=>met(c,`${shadow(120,168,66)}<rect x="58" y="30" width="124" height="136" rx="2" ${M} stroke="${e(c)}"/><rect x="54" y="24" width="132" height="10" rx="2" fill="#262728"/><path d="M66 22h28M106 22h28M146 22h28" stroke="#111" stroke-width="4"/>${[0,1,2,3,4].map(i=>`<circle cx="${76+i*22}" cy="46" r="6" fill="#3a3b3c" stroke="${shade(c,.3)}"/>`).join('')}<rect x="68" y="60" width="104" height="4" rx="2" fill="${e(c)}"/><rect x="74" y="74" width="92" height="44" rx="3" fill="#2b2d2f"/><path d="M80 112l30-34h16l-34 34z" fill="#fff" opacity=".08"/><path d="M58 134h124" stroke="${e(c)}"/><rect x="84" y="142" width="72" height="4" rx="2" fill="${e(c)}"/>`),
+    dishwasher:c=>met(c,`${shadow(120,168,60)}<rect x="66" y="20" width="108" height="146" rx="3" ${M} stroke="${e(c)}"/><rect x="66" y="20" width="108" height="16" rx="3" fill="#2f3133"/><path d="M76 28h16M150 28h14" stroke="#8fa6b5" stroke-width="2"/><rect x="78" y="48" width="84" height="6" rx="3" fill="${e(c)}"/><rect x="66" y="152" width="108" height="14" fill="#2f3133" opacity=".85"/>`),
+    microwave:c=>met(c,`${shadow(120,146,92)}<rect x="28" y="40" width="184" height="100" rx="3" ${M} stroke="${e(c)}"/><rect x="38" y="52" width="118" height="70" rx="3" fill="#2b2d2f"/><path d="M46 116l36-58h20l-38 58z" fill="#fff" opacity=".07"/><rect x="161" y="52" width="5" height="70" rx="2" fill="${e(c)}"/><rect x="174" y="52" width="30" height="14" fill="#1f3b33"/>${[0,1,2,3].map(r=>[0,1,2].map(k=>`<rect x="${174+k*11}" y="${73+r*12}" width="8" height="8" rx="1" fill="${shade(c,-.2)}"/>`).join('')).join('')}`),
+    hood:c=>met(c,`<rect x="96" y="0" width="48" height="76" ${M} stroke="${e(c)}"/><polygon points="96,76 144,76 206,124 34,124" ${M} stroke="${e(c)}"/><rect x="34" y="124" width="172" height="16" fill="${shade(c,-.12)}" stroke="${e(c)}"/><circle cx="108" cy="132" r="3" fill="#333"/><circle cx="120" cy="132" r="3" fill="#333"/><circle cx="132" cy="132" r="3" fill="#333"/><polygon points="70,140 170,140 200,180 40,180" fill="#FFF8DF" opacity=".7"/>`),
+    washer:c=>laundry(c), dryer:c=>laundry(c,1),
+    lvp:(c,i)=>planks(c,i+3), deck:(c,i)=>`<g transform="rotate(90 120 90) translate(-30 -30) scale(1.3)">${planks(c,i+9)}</g>`,
+    carpet:(c,i)=>dots(c,900,i+5,3), texture:(c,i)=>dots(c,130,i+2,11),
+    sod:(c,i)=>{ const r=rnd(i+4); return `<rect width="240" height="180" fill="${shade(c,-.25)}"/>${[...Array(520)].map(()=>{const x=r()*240,y=r()*190;return `<path d="M${x.toFixed(0)} ${y.toFixed(0)}q${(r()*6-3).toFixed(1)} -8 ${(r()*8-4).toFixed(1)} -15" stroke="${shade(c,(r()-.5)*.4)}" stroke-width="1.6" fill="none"/>`}).join('')}`; },
+    tile:(c,i)=>slabs(c,'Gray',i+2,80,80), subway:(c,i)=>bricks(c,i===3?'2×8 Zellige':'3×6 Glossy',i+2), shingle:(c,i)=>{ const r=rnd(i+7); let s=`<rect width="240" height="180" fill="${shade(c,-.45)}"/>`; for(let y=0,k=0;y<180;y+=26,k++) for(let x=-(k%2)*20;x<240;x+=40) s+=`<rect x="${x+1}" y="${y}" width="38" height="${22+r()*3}" fill="${shade(c,(r()-.5)*.3)}"/>`; return s; },
+    cove:c=>`<rect width="240" height="180" fill="#EFEBE3"/><rect y="138" width="240" height="42" fill="#CBBFAE"/><path d="M0 84h240v44q0 12 0 14H0z" fill="${c}" stroke="${e(c)}"/><path d="M0 90h240" stroke="${shade(c,.3)}" stroke-width="3"/><path d="M0 130h240v10H0z" fill="${shade(c,-.12)}"/>`,
+    cabinets:c=>P.cabinet({color:c},0), cabdoor:c=>`${BG}${shadow(120,170,50)}<rect x="74" y="10" width="92" height="156" fill="${c}" stroke="${e(c)}"/><rect x="90" y="26" width="60" height="124" fill="${shade(c,-.05)}" stroke="${shade(c,-.16)}"/><path d="M90 26h60v5H90z" fill="${shade(c,-.14)}"/>`,
+    pull:c=>met(c,`<rect width="240" height="180" fill="#F1EEE7"/>${shadow(122,112,78)}<rect x="44" y="82" width="152" height="12" rx="6" ${M}/><rect x="66" y="92" width="10" height="16" ${M}/><rect x="164" y="92" width="10" height="16" ${M}/>`),
+    counter:c=>P.counter({color:c,name:'Quartz',sku:'x'},0,21),
+    sink:c=>met(c,`<rect width="240" height="180" fill="#E6E2DA"/><rect x="38" y="34" width="164" height="118" rx="14" fill="${e(c)}"/><rect x="43" y="39" width="154" height="108" rx="11" ${M}/><rect x="54" y="52" width="132" height="86" rx="8" fill="${shade(c,-.1)}"/><circle cx="120" cy="96" r="11" fill="${e(c)}"/><circle cx="120" cy="96" r="6" fill="#333"/>`),
+    kfaucet:c=>met(c,`${shadow(106,166,46)}<rect x="78" y="156" width="56" height="8" rx="3" ${M}/><path d="M106 156V62c0-50 66-50 66 0v22" fill="none" stroke="url(#m)" stroke-width="12"/><rect x="163" y="80" width="18" height="30" rx="4" ${M}/><rect x="98" y="112" width="16" height="44" ${M}/><path d="M112 128l34-10" stroke="${shade(c,-.1)}" stroke-width="7" stroke-linecap="round"/>`),
+    bfaucet:c=>met(c,`${shadow(120,150,84)}<rect x="44" y="138" width="152" height="10" rx="5" ${M}/><path d="M110 138V96c0-26 46-22 50 4" fill="none" stroke="url(#m)" stroke-width="14"/>${[62,178].map(x=>`<rect x="${x-9}" y="112" width="18" height="28" rx="3" ${M}/><path d="M${x} 112l${x<120?-18:18} -12" stroke="${shade(c,-.1)}" stroke-width="8" stroke-linecap="round"/>`).join('')}`),
+    disposal:c=>met('#B9BBBC',`${shadow(120,166,44)}<rect x="88" y="12" width="64" height="14" rx="4" ${M}/><rect x="98" y="26" width="44" height="14" fill="#555"/><path d="M80 46q40-12 80 0v96q-40 24-80 0z" fill="${c}"/><path d="M92 52q10-4 14-4v100q-8-2-14-5z" fill="#fff" opacity=".14"/><rect x="156" y="74" width="28" height="16" rx="4" fill="#333"/><rect x="98" y="84" width="46" height="26" fill="#F4F2EC"/>`),
+    vanity:c=>P.vanity({color:c,size:36}), toilet:c=>P.toilet({color:c}),
+    tub:c=>`<rect width="240" height="180" fill="#E4E7E8"/><path d="M0 60h240" stroke="#d1d6d8"/><rect y="160" width="240" height="20" fill="#CFC6B7"/><path d="M14 74h212v86H14z" fill="${c}" stroke="#cfcabf"/><path d="M10 68h220v12H10z" fill="${shade(c,.4)}" stroke="#cfcabf"/><path d="M28 90h184v58H28z" fill="none" stroke="#dcd7cc"/><path d="M204 30v22h-16" fill="none" stroke="#A9AAA8" stroke-width="6"/>`,
+    surround:(c)=>`<rect width="240" height="180" fill="${c}"/><path d="M60 0v132M180 0v132" stroke="${shade(c,-.14)}" stroke-width="2"/><path d="M0 0L60 10v122L0 150zM240 0l-60 10v122l60 18z" fill="${shade(c,-.07)}"/><rect x="92" y="60" width="56" height="6" fill="${shade(c,-.16)}"/><rect x="92" y="92" width="56" height="6" fill="${shade(c,-.16)}"/><path d="M0 150l60-18h120l60 18v30H0z" fill="#FBFBF9" stroke="#cfcabf"/><path d="M120 14v12m-12 0h24l-4 8h-16z" stroke="#A9AAA8" fill="#A9AAA8" stroke-width="3"/>`,
+    mirror:c=>met(c,`<rect x="66" y="12" width="108" height="150" rx="8" ${M}/><rect x="73" y="19" width="94" height="136" rx="4" fill="#DFE8EC"/><path d="M80 120l62-96h20l-74 116z" fill="#fff" opacity=".55"/>`),
+    towelbar:c=>met(c,`<rect width="240" height="180" fill="#EFEDE8"/><rect x="34" y="50" width="22" height="22" rx="3" ${M}/><rect x="184" y="50" width="22" height="22" rx="3" ${M}/><rect x="40" y="58" width="160" height="7" rx="3" ${M}/><path d="M84 62h64v82H84z" fill="#F9F7F2" stroke="#d6cfc2"/><path d="M84 130h64" stroke="#d6cfc2" stroke-width="3"/>`),
+    flush:c=>P.lighting({color:c,name:'Drum'}), fan:c=>P.ceilingfan({color:c,name:lum(c)>.85?'White':''}),
+    pendant:c=>met(c,`<circle cx="120" cy="126" r="80" fill="url(#glow)"/><rect x="100" y="0" width="40" height="7" ${M}/><path d="M120 7v70" stroke="#333" stroke-width="2"/><path d="M112 76h16l36 48H76z" ${M} stroke="${e(c)}"/><ellipse cx="120" cy="124" rx="44" ry="7" fill="#FFF6DA"/>`),
+    vbar:c=>met(c,`<rect width="240" height="180" fill="#EFEDE8"/><circle cx="120" cy="100" r="100" fill="url(#glow)"/><rect x="36" y="54" width="168" height="18" rx="4" ${M}/>${[66,120,174].map(x=>`<rect x="${x-5}" y="72" width="10" height="12" ${M}/><path d="M${x-14} 84h28l7 44h-42z" fill="#FFFDF4" stroke="#d9d2c5"/>`).join('')}`),
+    outlet:c=>`${BG}${shadow(120,158,52)}<rect x="76" y="20" width="88" height="134" rx="6" fill="${c}" stroke="#d3cfc6"/>${[58,114].map(y=>`<rect x="98" y="${y-21}" width="44" height="42" rx="12" fill="${shade(c,-.04)}" stroke="#d3cfc6"/><path d="M111 ${y-9}v11M129 ${y-9}v9" stroke="#444" stroke-width="3.4"/><circle cx="120" cy="${y+10}" r="3.6" fill="#444"/>`).join('')}<circle cx="120" cy="86" r="2.6" fill="#bbb"/>`,
+    detector:()=>P.detector({}), paint:c=>P.paint({color:c}),
+    drywall:c=>`${BG}${shadow(124,160,96)}${[0,1,2,3].map(i=>`<polygon points="${30+i*8},${140-i*20} ${180+i*8},${140-i*20} ${216+i*6},${104-i*20} ${66+i*8},${104-i*20}" fill="${shade(c,-i*.02)}" stroke="#c9c1b2"/><polygon points="${30+i*8},${140-i*20} ${180+i*8},${140-i*20} ${180+i*8},${150-i*20} ${30+i*8},${150-i*20}" fill="#C9B79A"/>`).join('')}`,
+    idoor:c=>P.door({color:c,name:'6-Panel'}), hardware:c=>P.hardware({color:c}), blinds:c=>P.blinds({color:c,name:''}),
+    edoor:c=>`${BG}<rect x="70" y="6" width="100" height="166" fill="#F7F5F0" stroke="#d9d2c5"/><rect x="80" y="14" width="80" height="158" fill="${c}" stroke="${e(c)}"/><rect x="94" y="26" width="52" height="56" fill="#CFDDE4" stroke="${e(c)}" stroke-width="2"/><path d="M120 26v56M94 54h52" stroke="#F4F2EC" stroke-width="3"/><rect x="94" y="96" width="22" height="60" fill="${shade(c,-.1)}"/><rect x="124" y="96" width="22" height="60" fill="${shade(c,-.1)}"/><circle cx="152" cy="98" r="4.5" fill="#C9A86B"/>`,
+    window:c=>`${BG}<rect x="52" y="12" width="136" height="156" fill="${c}" stroke="#cbc4b7"/><rect x="64" y="24" width="112" height="60" fill="#D3E3EC"/><rect x="64" y="94" width="112" height="62" fill="#C9DCE7"/><path d="M72 78l44-54h18l-46 54zM72 150l46-56h16l-46 56z" fill="#fff" opacity=".5"/><rect x="52" y="84" width="136" height="10" fill="${shade(c,-.05)}" stroke="#cbc4b7"/><rect x="112" y="85" width="16" height="6" fill="#9b9c9a"/>`,
+    heatpump:c=>`${BG}${shadow(120,164,86)}<rect x="46" y="24" width="148" height="136" rx="5" fill="${c}" stroke="${e(c)}"/>${[...Array(15)].map((_,i)=>`<path d="M54 ${36+i*8}h132" stroke="${shade(c,-.15)}" stroke-width="2"/>`).join('')}<circle cx="120" cy="90" r="46" fill="#3b3e40"/>${[0,90,180,270].map(a=>`<path d="M120 90q8-30 30-32-2 24-30 32z" fill="#6d7174" transform="rotate(${a} 120 90)"/>`).join('')}${[14,28,42].map(r=>`<circle cx="120" cy="90" r="${r}" fill="none" stroke="${c}" stroke-width="2"/>`).join('')}`,
+    thermostat:c=>`<rect width="240" height="180" fill="#EAE6DE"/>${shadow(120,150,54)}<circle cx="120" cy="86" r="58" fill="${c}" stroke="#b9b4a9"/><circle cx="120" cy="86" r="47" fill="#1e2123"/><text x="120" y="98" text-anchor="middle" font-family="Helvetica,Arial" font-size="34" fill="#fff">70</text><path d="M86 70a38 38 0 0 1 68 0" fill="none" stroke="#E79A52" stroke-width="4"/>`,
+    filter:c=>`${BG}${shadow(120,160,80)}<rect x="46" y="20" width="148" height="136" fill="#D8C7A6" stroke="#b7a580"/><rect x="58" y="32" width="124" height="112" fill="${c}"/>${[...Array(20)].map((_,i)=>`<path d="M${61+i*6.2} 32v112" stroke="${i%2?'#fff':shade(c,-.16)}" stroke-width="2.4"/>`).join('')}`,
+    heater:c=>met(c,`${shadow(120,168,40)}<path d="M104 14v-14M136 14v-14" stroke="#C08457" stroke-width="6"/><path d="M84 22q36-16 72 0v136q-36 14-72 0z" ${M} stroke="${e(c)}"/><rect x="98" y="58" width="44" height="34" fill="#FBFAF7"/><path d="M104 68h30M104 76h22" stroke="#b9b2a5" stroke-width="3"/><rect x="104" y="122" width="32" height="20" rx="2" fill="#3a3b3c"/><circle cx="120" cy="132" r="6" fill="#B5483B"/>`),
+    panel:c=>`${BG}${shadow(120,168,52)}<rect x="72" y="10" width="96" height="156" rx="3" fill="${c}" stroke="${e(c)}"/><rect x="84" y="22" width="72" height="132" fill="${shade(c,-.14)}"/><rect x="104" y="28" width="32" height="14" fill="#222"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="90" y="${50+i*14}" width="28" height="11" fill="#2a2b2c"/><rect x="122" y="${50+i*14}" width="28" height="11" fill="#2a2b2c"/><rect x="108" y="${53+i*14}" width="7" height="5" fill="#ddd"/><rect x="125" y="${53+i*14}" width="7" height="5" fill="#ddd"/>`).join('')}`,
+    gutter:c=>`<rect width="240" height="180" fill="#DCE6EA"/><polygon points="0,0 240,0 240,44 0,44" fill="#6B655C"/><rect y="44" width="240" height="20" fill="#F4F1EA"/><path d="M0 52h210v30q-8 12-20 12H0z" fill="${c}" stroke="${e(c)}"/><path d="M0 58h210" stroke="${shade(c,.4)}" stroke-width="3"/><path d="M176 94v86h26V90z" fill="${shade(c,-.06)}" stroke="${e(c)}"/>`,
+    fence:c=>`<rect width="240" height="180" fill="#DCE7EF"/><rect y="150" width="240" height="30" fill="#93A07F"/>${[...Array(10)].map((_,i)=>`<path d="M${i*25+1} 34l6-8h11l6 8v130h-23z" fill="${shade(c,(i%3-1)*.07)}" stroke="${e(c)}"/>`).join('')}`,
+    spray:c=>`${BG}${shadow(120,166,40)}<path d="M92 76q0-16 18-20V44h24v12q16 4 16 20v86H92z" fill="${c}" opacity=".9"/><path d="M106 26h40l10 10h-14v10h-34z" fill="#F4F2EC" stroke="#cfc8bb"/><rect x="98" y="92" width="46" height="44" fill="#FBFAF7"/><path d="M104 104h32M104 114h24" stroke="#b9b2a5" stroke-width="3"/>`,
+    kit:()=>kit('#D9B98A'), parts:()=>kit('#9FB3BF'), screws:()=>screws, tube:()=>tube('#B5653B'), touch:()=>tube('#6E8B9C'), pipes:()=>pipes };
+  const memo=new Map();
+  return (k,c,i)=>{ const id=k+c+i; if(!memo.has(id)) memo.set(id,uri(wrap((D[k]||D.kit)(c||'#CCCCCC',i||0))).replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29')); return memo.get(id); };
+})();
+/* Made-up product details: picture, four sizes or styles, four finishes, what it is. */
+const FIN={ app:[['Stainless steel','#C3C6C8'],['White','#F0EFEB'],['Black stainless','#55585B'],['Slate','#8B8A86']], met:[['Brushed nickel','#B9B6AE'],['Chrome','#D3D7DA'],['Matte black','#3A3A3A'],['Champagne bronze','#C2A06C']],
+  wood:[['Natural oak','#C9AE8A'],['Greige','#B9AD9B'],['Warm walnut','#8E6B4D'],['Weathered gray','#A7A29A']], wht:[['White','#FAFAF7'],['White','#F8F8F5'],['Biscuit','#EFE7D6'],['White','#FBFBF9']], cab:[['White','#F2EFE8'],['Dove gray','#C3C3BE'],['Navy','#3E4C5E'],['Natural maple','#CDAE82']],
+  wall:[['Soft white','#F1EDE3'],['Warm greige','#D5CCBD'],['Light gray','#D6D7D4'],['Pale sage','#C8CFBF']], stone:[['White with gray veining','#EFEDE8'],['Warm white','#EDE6DA'],['Soft gray','#CFCFCB'],['Charcoal','#55565A']], roof:[['Charcoal','#5A5B5D'],['Weathered wood','#83766A'],['Driftwood','#9A8D7F'],['Slate blue','#66727E']], blk:[['Black','#3A3C3E'],['Gray','#7D8082'],['Black','#2F3133'],['Silver','#A9ACAE']], grn:[['Bermuda','#7E9A55'],['Tall fescue','#6A8A4C'],['Zoysia','#89A05E'],['St. Augustine','#5F8650']] };
+const INFO={
+ 'Refrigerator':['fridge','app',['25 cu ft','22 cu ft','27 cu ft','28 cu ft'],'French door refrigerator with two freezer drawers and a water dispenser'],
+ 'Range':['range','app',['30 in. gas','30 in. electric','30 in. gas','30 in. dual fuel'],'range with five burners and a self-cleaning oven'],
+ 'Dishwasher':['dishwasher','app',['24 in., 48 dBA','24 in., 52 dBA','24 in., 46 dBA','24 in., 42 dBA'],'front-control dishwasher with a third rack'],
+ 'Microwave':['microwave','app',['1.9 cu ft','1.6 cu ft','1.9 cu ft','2.1 cu ft'],'over-the-range microwave with a built-in vent'],
+ 'Range hood':['hood','app',['30 in., 400 CFM','30 in., 250 CFM','30 in., 400 CFM','36 in., 600 CFM'],'wall-mount range hood with LED lights'],
+ 'Washer':['washer','app',['4.5 cu ft','4.3 cu ft','4.5 cu ft','5.0 cu ft'],'front-load washer with a steam cycle'], 'Dryer':['dryer','app',['7.4 cu ft','7.0 cu ft','7.4 cu ft','7.5 cu ft'],'electric dryer with a moisture sensor'],
+ 'Flooring':['lvp','wood',['7 x 48 in., 20 mil','6 x 48 in., 12 mil','7 x 48 in., 20 mil','9 x 60 in., 22 mil'],'waterproof click-lock vinyl plank with an attached pad'], 'Carpet':['carpet','wall',['35 oz','25 oz','40 oz','50 oz'],'stain-resistant textured carpet, pad sold separately'],
+ 'Tile floor':['tile','stone',['12 x 12 in.','12 x 12 in.','12 x 24 in.','24 x 24 in.'],'matte ceramic floor tile rated for wet areas'], 'Base cove':['cove','wall',['4 in. x 120 ft','4 in. x 48 in.','4 in. x 120 ft','6 in. x 120 ft'],'flexible vinyl base cove'],
+ 'Backsplash':['subway','wht',['3 x 6 in.','3 x 6 in.','3 x 12 in.','2 x 8 in.'],'glossy ceramic subway tile'], 'Cabinets':['cabinets','cab',['34.5 in. base','34.5 in. base','34.5 in. base','34.5 in. base'],'shaker cabinets with soft-close doors and drawers'],
+ 'Cabinet hardware':['pull','met',['5 in.','3 in.','5 in.','6-5/16 in.'],'bar pull, screws included'], 'Cabinet doors':['cabdoor','cab',['15 x 30 in.','15 x 30 in.','18 x 30 in.','18 x 30 in.'],'shaker cabinet door, pre-drilled for hinges'],
+ 'Countertop':['counter','stone',['3 cm','2 cm','3 cm','3 cm'],'polished quartz countertop with an eased edge'], 'Kitchen sink':['sink','app',['32 in., 16 gauge','30 in., 18 gauge','32 in., 16 gauge','33 in., 16 gauge'],'undermount single-bowl sink with sound pads'],
+ 'Kitchen faucet':['kfaucet','met',['1.8 GPM','1.8 GPM','1.5 GPM','1.8 GPM, touch'],'single-handle pull-down kitchen faucet with a spray head'], 'Garbage disposal':['disposal','blk',['3/4 HP','1/2 HP','3/4 HP','1 HP'],'continuous-feed disposal with a quiet motor'],
+ 'Vanity':['vanity','cab',['36 in.','36 in.','36 in.','36 in.'],'shaker vanity with a white top and one sink'], 'Toilet':['toilet','wht',['1.28 GPF','1.28 GPF','1.28 GPF','1.1 GPF'],'two-piece elongated toilet, chair height'],
+ 'Tub':['tub','wht',['60 x 30 in.','60 x 30 in.','60 x 32 in.','60 x 32 in.'],'alcove soaking tub with a slip-resistant floor'], 'Shower surround':['surround','stone',['60 x 32 in.','60 x 30 in.','60 x 32 in.','60 x 36 in.'],'three-piece acrylic surround with two shelves'],
+ 'Bath faucet':['bfaucet','met',['8 in. widespread','4 in. centerset','8 in. widespread','8 in. widespread'],'two-handle bath faucet with a drain'], 'Mirror':['mirror','met',['24 x 36 in.','24 x 30 in.','24 x 36 in.','30 x 40 in.'],'framed wall mirror, hangs either way'],
+ 'Bath accessories':['towelbar','met',['4-piece','3-piece','4-piece','5-piece'],'towel bar set with a ring, hook and paper holder'], 'Ceiling light':['flush','met',['13 in., 3000K','11 in., 3000K','13 in., 3000K','15 in., 2700K'],'LED flush mount light, dimmable'],
+ 'Pendant':['pendant','met',['12 in. shade','10 in. shade','12 in. shade','14 in. shade'],'one-light pendant with an adjustable cord'], 'Vanity light':['vbar','met',['24 in., 3-light','18 in., 2-light','24 in., 3-light','30 in., 4-light'],'vanity bar with frosted glass shades'],
+ 'Ceiling fan':['fan','met',['52 in.','44 in.','52 in.','52 in. flush'],'five-blade ceiling fan with an LED light and remote'], 'Outlets & switches':['outlet','wht',['15 amp','15 amp','20 amp','15 amp with USB'],'tamper-resistant outlet with a wall plate'],
+ 'Smoke detector':['detector','wht',['Hardwired','Battery','Hardwired','10-year sealed'],'combination smoke and carbon monoxide alarm'], 'Interior paint':['paint','wall',['5 gal','5 gal','5 gal','5 gal'],'eggshell interior paint and primer, low VOC'], 'Trim paint':['paint','wht',['1 gal','1 gal','1 gal','1 gal'],'semi-gloss trim paint that resists scuffs'],
+ 'Drywall':['drywall','wall',['4 x 8 ft','4 x 8 ft','4 x 12 ft','4 x 8 ft, moisture resistant'],'half-inch drywall panel'], 'Ceiling texture':['texture','wall',['50 lb','40 lb','50 lb','50 lb'],'knockdown ceiling texture mix'], 'Interior door':['idoor','wht',['30 x 80 in.','30 x 80 in.','32 x 80 in.','32 x 80 in.'],'six-panel slab door, primed'],
+ 'Exterior door':['edoor','cab',['36 x 80 in.','36 x 80 in.','36 x 80 in.','36 x 80 in.'],'prehung steel entry door with half glass'], 'Window':['window','wht',['36 x 60 in.','36 x 48 in.','36 x 60 in.','36 x 60 in.'],'double-hung vinyl window with low-E glass'], 'Blinds':['blinds','wht',['35 x 64 in.','35 x 64 in.','35 x 72 in.','35 x 72 in.'],'two-inch cordless faux wood blinds'],
+ 'Door hardware':['hardware','met',['Passage','Passage','Privacy','Keyed'],'round door knob set that fits standard doors'], 'HVAC system':['heatpump','wht',['3 ton, 15 SEER2','2.5 ton, 14 SEER2','3 ton, 16 SEER2','4 ton, 18 SEER2'],'split heat pump system with an air handler'], 'Thermostat':['thermostat','blk',['Wi-Fi','Wi-Fi','Wi-Fi','Wi-Fi, room sensor'],'smart thermostat with app control'],
+ 'Air filter':['filter','wall',['16 x 25 x 1 in., MERV 11','16 x 25 x 1 in., MERV 8','20 x 25 x 1 in., MERV 11','20 x 25 x 1 in., MERV 13'],'pleated air filter'], 'Water heater':['heater','wht',['50 gal electric','40 gal electric','50 gal gas','50 gal hybrid'],'tank water heater, tall'], 'Electrical panel':['panel','blk',['30-space','20-space','40-space','42-space'],'200 amp main breaker panel'],
+ 'Roof':['shingle','roof',['33 sq ft bundle','33 sq ft bundle','33 sq ft bundle','33 sq ft bundle'],'architectural shingles rated for 130 mph wind'], 'Gutters':['gutter','wht',['5 in. K-style','5 in. K-style','6 in. K-style','6 in. K-style'],'seamless aluminum gutter'], 'Exterior paint':['paint','cab',['5 gal','5 gal','5 gal','5 gal'],'satin exterior paint that resists fading and mildew'],
+ 'Landscaping':['sod','grn',['450 sq ft pallet','450 sq ft pallet','500 sq ft pallet','500 sq ft pallet'],'fresh-cut sod'], 'Fence':['fence','wood',['6 x 8 ft panel','6 x 8 ft panel','6 x 8 ft panel','6 x 8 ft panel'],'dog-ear privacy fence panel'], 'Deck':['deck','wood',['5/4 x 6 in. x 12 ft','5/4 x 6 in. x 8 ft','5/4 x 6 in. x 16 ft','5/4 x 6 in. x 16 ft'],'ground-contact deck boards'] };
+const infoOf=n=>INFO[n.noun]||['spray','blk',['1 gal','1 gal','1 gal','1 gal'],`supplies for ${n.noun.toLowerCase()}`];
+/* Size, finish, picture and a short description for a catalog product. */
+function prodInfo(n,i){ const [pic,fk,sz,txt]=infoOf(n), j=i%4, [fin,c]=FIN[fk][j];
+  return {size:sz[j], fin:INFO[n.noun]?fin:'', img:()=>PIC(pic,c,j), desc:`${txt[0].toUpperCase()+txt.slice(1)}. ${i===3?'A step up in build and finish.':i<4?'A solid mid-range choice.':i<6?'Builder grade, for quick turns.':'Longer warranty than the standard model.'}`}; }
+const SUP_INFO={ sup:[['kit','Everything to install one','Brackets, connectors and hardware in one box.'],['screws','Assorted','Screws and anchors for drywall, wood and tile.'],['tube','10 oz','Waterproof sealant and adhesive in one tube.'],['pipes','Assorted','Common fittings and connectors in standard sizes.']],
+  part:[['kit','Fits most models','The parts that wear out most often, with instructions.'],['parts','Assorted','Replacement parts for common repairs.'],['screws','Assorted','Replacement screws, clips and brackets.'],['touch','8 oz','Covers scratches and small chips.']] };
+
+/* One catalog for Shop and for a line item's SKU, so both always name the same product. */
+function prodPrice(n,i){ const v=(n.mat||0)*.92*[1,.78,.9,1.12,.7,.85,1.25,1.4][i]; return v>=20?Math.round(v):Math.round(v*100)/100; }
+const skuNo = k => String(100000000+hash(k)%899999999).replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3');
 function options(b,n){
-  const br=BRANDS[n.dept]||['Builder','Standard','Select','Premium'], base=n.mat||100, f=[1,.78,.9,1.12];
-  const sizeTag = n.noun==='Ceiling fan' ? [' 52 in.',' 44 in.',' 52 in.',' 52 in. Flush'] : ['','','',''];
-  return br.map((brand,i)=>({ i, name:`${brand}${sizeTag[i]} ${i===0?n.ptype:i===3?n.ptype+' · Premium':n.ptype}`.replace(/\s+/g,' '), short:`${brand}${sizeTag[i]}`, price:Math.round(base*f[i]), store:STORES[(n.i+i)%STORES.length], kai:i===1, stock:i!==3 }));
+  const br=BRANDS[n.dept]||['Builder','Standard','Select','Premium'], sz = n.noun==='Ceiling fan' ? [' 52 in.',' 44 in.',' 52 in.',' 52 in. Flush'] : ['','','',''];
+  const pt=n.ptype==='Device'?'Outlet':n.ptype;
+  return [0,1,2,3,4,5,6,7].map(i=>{ const j=i%4, brand=br[j]+(i<4?'':i<6?' Basic':' Plus')+sz[j], prem=i===3;
+    return { i, name:`${brand} ${pt}${prem?' · Premium':''}`, short:brand, ptype:pt, price:prodPrice(n,i), store:STORES[(n.i+i)%STORES.length], kai:i===1, stock:i!==3, sku:skuNo('p'+n.i+'-'+i), n, ...prodInfo(n,i) }; });
 }
+/* Small materials that go with an item: supplies to install it, parts to repair it. */
+const SUP_BRANDS=['Everbilt','Grip-Rite','Loctite','Utilitech'];
+function sundries(n,kind){ const base=(n.mat||0)*(kind==='part'?.25:.08), nm=n.noun, names=kind==='part'?[`${nm} repair kit`,`${nm} replacement parts`,`${nm} hardware set`,`${nm} touch-up kit`]:[`${nm} install kit`,'Fasteners and anchors','Adhesive and sealant','Fittings and connectors'];
+  return names.map((x,i)=>{ const v=base*[1,.8,1.2,.65][i]; return { i, name:`${SUP_BRANDS[i]} ${x.toLowerCase()}`, short:SUP_BRANDS[i], ptype:x, price:Math.max(.01,v>=20?Math.round(v):round2(v)), store:STORES[(n.i+i)%2], kai:i===0, stock:true, sku:skuNo(kind+n.i+'-'+i), n, size:SUP_INFO[kind][i][1], fin:'', desc:SUP_INFO[kind][i][2], img:()=>PIC(SUP_INFO[kind][i][0],'',i) }; }); }
+function supPrice(n){ const v=(n.mat||0)*.08; return Math.max(.01,v>=20?Math.round(v):Math.round(v*100)/100); }
+function partPrice(n){ const v=(n.mat||0)*.25; return Math.max(.01,v>=20?Math.round(v):Math.round(v*100)/100); }
+/* What a task's product can be: the item itself, or the parts to repair it. */
+const prodOpts = (b,t) => t.verb==='Repair' ? sundries(t.n,'part') : options(b,t.n);
+/* A pick is a catalog index, or a SKU typed in by hand. */
+const ownSku = v => ({ i:v, name:'SKU '+v.slice(4), short:'SKU '+v.slice(4), ptype:'Added by hand', price:null, sku:v.slice(4), own:true });
+const optOf = (b,t,p) => p==null ? null : typeof p==='string' ? ownSku(p) : prodOpts(b,t)[p];
+const optImg = o => o.img ? `background:url('${o.img()}') center/cover` : 'background:linear-gradient(135deg,#ece6da,#d9d1c2)';
 /* A slot that won't take the chosen product, and why (from Measurements). */
 function fitNote(n,room,opt){
   if(n.noun==='Ceiling fan' && room==='Hallway' && opt!==3) return 'Hallway: a 52 in. fan is too wide for the 7 ft 2 in. ceiling clearance. Pick a flush mount.';
@@ -60848,10 +61158,15 @@ const nounTasks = n => TASKS.filter(t=>t.n.i===n.i);
 function shopState(b){
   if(SHOPS[b.id]) return SHOPS[b.id];
   const d=bookData(b), S={focus:null, sel:null, view:'depts', right:'mood', unit:'A2', tp:{}};
-  shopNouns().forEach(n=>nounTasks(n).filter(prodTask).forEach(t=>{ const a=d.tasks[t.key]; if(a && a.answered && a.product && t.verb!=='Repair') S.tp[t.key]=0; }));
+  shopNouns().forEach(n=>nounTasks(n).filter(prodTask).forEach(t=>{ const a=d.tasks[t.key]; if(a && a.answered && a.product && t.verb!=='Repair') S.tp[t.key]=a.pickI!=null?a.pickI:0; }));
+  /* A new book made from an org's files starts with the products those files name (made up here). Some lines stay empty, and so do the ones Kai asks about. */
+  if(/^nb-/.test(b.id)){ const ask=new Set(((b.dec&&b.dec.prods)||[]).map(x=>x.noun));
+    shopNouns().filter(n=>!ask.has(n.noun)&&INFO[n.noun]).forEach(n=>{ const h=hash('seed'+n.noun); if(n.i>2&&h%10>6) return; const pick=[0,1,2,0,6][h%5];
+      nounTasks(n).filter(prodTask).forEach(t=>{ const a=d.tasks[t.key]; if(!a.answered||a.product||a.lines||S.tp[t.key]!=null) return; const rp=t.verb==='Repair'; if(rp&&h%2) return;
+        S.tp[t.key]=rp?0:pick; a.product=true; a.mat=rp?partPrice(n):round2(prodPrice(n,pick)+supPrice(n)); }); }); }
   const open=shopNouns().find(n=>nounTasks(n).some(t=>prodTask(t)&&S.tp[t.key]==null)) || shopNouns()[0];
   S.focus=open.i; S.sel=(nounTasks(open).find(t=>prodTask(t)&&S.tp[t.key]==null)||nounTasks(open).find(prodTask)).key;
-  return (SHOPS[b.id]=S);
+  SHOPS[b.id]=S; syncChk(b); return S;
 }
 const nounById = i => NOUNS.find(n=>n.i===i);
 function slotState(b,S,n,room){
@@ -60868,14 +61183,14 @@ function shopCounts(b,S){ const ts=shopNouns().flatMap(n=>nounTasks(n).filter(pr
 
 function renderShop(b,V){
   const S=shopState(b), n=nounById(S.focus), c=shopCounts(b,S), d=bookData(b), mf=isMF(b);
-  const opts=options(b,n), ts=nounTasks(n), pts=ts.filter(prodTask);
+  const ts=nounTasks(n), pts=ts.filter(prodTask);
   if(!pts.some(t=>t.key===S.sel)) S.sel=pts[0]&&pts[0].key;
-  const selT=TASKS.find(t=>t.key===S.sel), selP=selT?S.tp[selT.key]:null;
+  const selT=TASKS.find(t=>t.key===S.sel), selP=selT?S.tp[selT.key]:null, opts=selT?prodOpts(b,selT):options(b,n), like=selT?pts.filter(t=>(t.verb==='Repair')===(selT.verb==='Repair')):pts;
   /* ── left: one row per task that needs a product ── */
-  const tRow=t=>{ const p=S.tp[t.key], has=p!=null, o=has?options(b,t.n)[p]:null;
+  const tRow=t=>{ const p=S.tp[t.key], has=p!=null, o=has?optOf(b,t,p):null;
     return `<button type="button" class="sh-row${t.key===S.sel?' is-focus':''}" onclick="shopTask('${b.id}','${t.key}')">
-      <span class="sh-th${has?'':' is-empty'}" style="${has?shopImg(t.n,p):''}"></span>
-      <span class="sh-row-m"><b>${esc(taskName(t))}</b><i>${has?esc(o.short)+' · '+esc(t.n.ptype):'No product yet'}</i></span>${SLOT[has?'set':'need']}</button>`; };
+      <span class="sh-th${has?'':' is-empty'}" style="${has?optImg(o):''}"></span>
+      <span class="sh-row-m"><b>${esc(taskName(t))}</b><i>${has?esc(o.short)+' · '+esc(o.ptype):'No product yet'}</i></span>${SLOT[has?'set':'need']}</button>`; };
   const keyOf = S.view==='depts' ? x=>x.dept : x=>{ const tr=d.trades[x.trade]; return tr.perf==='Org'?'Your crew':(tr.cos[0]||'No contractor'); };
   const keys=[...new Set(shopNouns().map(keyOf))];
   const list = keys.map(k=>{ const rows=shopNouns().filter(x=>keyOf(x)===k).flatMap(x=>nounTasks(x).filter(prodTask));
@@ -60887,11 +61202,11 @@ function renderShop(b,V){
     <div class="sh-list">${list}</div></aside>`;
   /* ── center: the item, its product options, and one row per task ── */
   const t0=selT||ts[0], e=eff(b,t0), allow=isAllow(e.setup)?e.allowance:null, tr=d.trades[n.trade], perfBy=e.perf==='Org'?'Org':(tr.cos[0]||'Contractor');
-  const usedBy=o=>pts.filter(t=>S.tp[t.key]===o.i).map(t=>t.verb);
+  const usedBy=o=>like.filter(t=>S.tp[t.key]===o.i).map(t=>t.verb);
   const taskRows = ts.map(t=>{ const et=eff(b,t), p=S.tp[t.key], on=t.key===S.sel;
     const price = et.setup==='None'?'—':et.setup==='Bid'?`target ${fmt(et.target)}`:isAllow(et.setup)?`allow. ${fmt(et.allowance)}`:fmt(et.rate);
     const prod = !prodTask(t) ? `<span class="muted">No product needed</span>`
-      : `<select class="pr-sel sh-tp-sel" onclick="event.stopPropagation()" onchange="shopTaskPick('${b.id}','${t.key}',this.value)"><option value=""${p==null?' selected':''}>No product yet</option>${opts.map(o=>`<option value="${o.i}"${p===o.i?' selected':''}>${esc(o.short)} · ${fmt(o.price)}</option>`).join('')}</select>`;
+      : `<select class="pr-sel sh-tp-sel" onclick="event.stopPropagation()" onchange="shopTaskPick('${b.id}','${t.key}',this.value)"><option value=""${p==null?' selected':''}>No product yet</option>${typeof p==='string'?`<option value="${esc(p)}" selected>${esc(optOf(b,t,p).name)}</option>`:''}${prodOpts(b,t).map(o=>`<option value="${o.i}"${p===o.i?' selected':''}>${esc(o.short)} · ${fmt(o.price)}</option>`).join('')}</select>`;
     return `<div class="sh-tp-r${on?' is-on':''}${prodTask(t)?'':' is-none'}"${prodTask(t)?` onclick="shopTask('${b.id}','${t.key}')"`:''}>
       <span class="sh-tp-n">${esc(taskName(t))}</span><span>${prod}</span><span>${t.verb==='Document'?'<span class="muted">No price</span>':setupTag(et)}</span><span class="num">${price}${et.setup!=='None'?` <i>/${esc(n.unit)}</i>`:''}</span></div>`; }).join('');
   const card = `<section class="sh-card">
@@ -60899,21 +61214,21 @@ function renderShop(b,V){
       <h3>${esc(n.noun)} <i>${pts.length} ${pts.length===1?'task needs':'tasks need'} a product</i></h3>
       <span class="sh-roles">Selected by <b>${esc(e.sel)}</b> · Purchased by <b>${esc(e.pur)}</b> · Performed by <b>${esc(perfBy)}</b></span></div></div>
     <div class="sh-note">Pick a default product for each task. Picks become the <b>default</b> for every future scope that uses ${bookName(b)}.${selT?` Choosing a product below sets it for <b>${esc(taskName(selT))}</b>.`:''}</div>
-    <div class="sh-opts">${[...opts].sort((x,y)=>(y.kai?1:0)-(x.kai?1:0)).map(o=>{ const on=selP===o.i, delta=allow!=null?o.price-allow:null, ub=usedBy(o);
+    <div class="sh-opts">${[...opts.filter(o=>o.i<4||o.i===selP),...(typeof selP==='string'?[ownSku(selP)]:[])].sort((x,y)=>(y.kai?1:0)-(x.kai?1:0)).map(o=>{ const on=selP===o.i, delta=allow!=null&&o.price!=null?o.price-allow:null, ub=usedBy(o);
       return `<div class="sh-opt${on?' is-on':''}">
-        <div class="sh-img" style="${shopImg(n,o.i)}"></div>
-        <div class="sh-opt-b">${o.kai?'<span class="sh-kai">Kai pick</span>':''}<b>${esc(o.short)}</b><span class="sh-pn">${esc(n.ptype)}</span>
-          <span class="sh-pr">${fmt(o.price)} · ${delta!=null?`<i class="${delta>0?'is-over':''}">${fmt(Math.abs(round2(delta)))} ${delta>0?'over':'under'}</i>`:esc(o.store)}</span>
-          <span class="sh-st">${o.stock?'In stock':'Ships in 1–2 weeks'}</span>
+        <div class="sh-img" style="${optImg(o)}"></div>
+        <div class="sh-opt-b">${o.kai?'<span class="sh-kai">Kai pick</span>':''}<b>${esc(o.short)}</b><span class="sh-pn">${esc(o.ptype)}</span>
+          <span class="sh-pr">${o.own?'No price from a store':fmt(o.price)+' · '}${delta!=null?`<i class="${delta>0?'is-over':''}">${fmt(Math.abs(round2(delta)))} ${delta>0?'over':'under'}</i>`:esc(o.store||'')}</span>
+          <span class="sh-st">${o.own?'&nbsp;':o.stock?'In stock':'Ships in 1–2 weeks'}</span>
           <span class="sh-used">${ub.length?'Default for '+esc(ub.join(', ')):'&nbsp;'}</span></div>
         ${!selT?'':on?`<span class="sh-def">${CHECK_SM} ${esc(selT.verb)}</span>`:`<button class="sh-setdef" type="button" onclick="shopTaskPick('${b.id}','${selT.key}',${o.i})">Use for ${esc(selT.verb)}</button>`}</div>`; }).join('')}</div>
     <div class="sh-tp"><div class="sh-tp-h"><span>Task</span><span>Default product</span><span>Price source</span><span class="num">Rate</span></div>${taskRows}</div>
-    ${selP!=null&&pts.length>1&&pts.some(t=>S.tp[t.key]!==selP)?`<div class="sh-tp-all"><button class="btn-s" type="button" onclick="shopAll('${b.id}',${n.i},${selP})">Use ${esc(opts[selP].short)} for all ${pts.length} tasks</button></div>`:''}
+    ${typeof selP==='number'&&like.length>1&&like.some(t=>S.tp[t.key]!==selP)?`<div class="sh-tp-all"><button class="btn-s" type="button" onclick="shopAll('${b.id}',${n.i},${selP})">Use ${esc(opts[selP].short)} for ${like.length===2?'both':'all '+like.length} ${esc(like.map(t=>t.verb).join(' and '))} tasks</button></div>`:''}
   </section>`;
   const sib = shopNouns().filter(x=>x.dept===n.dept && x.i!==n.i);
-  const sibs = sib.map(x=>{ const xs=nounTasks(x).filter(prodTask), set=xs.filter(t=>S.tp[t.key]!=null).length, first=xs.find(t=>S.tp[t.key]!=null), ox=first?options(b,x)[S.tp[first.key]]:null;
+  const sibs = sib.map(x=>{ const xs=nounTasks(x).filter(prodTask), set=xs.filter(t=>S.tp[t.key]!=null).length, first=xs.find(t=>S.tp[t.key]!=null), ox=first?optOf(b,first,S.tp[first.key]):null;
     return `<button type="button" class="sh-mini${ox?' is-picked':''}" onclick="shopFocus('${b.id}',${x.i})">
-      <span class="sh-th${ox?'':' is-empty'}" style="${ox?shopImg(x,S.tp[first.key]):''}"></span>
+      <span class="sh-th${ox?'':' is-empty'}" style="${ox?optImg(ox):''}"></span>
       <span class="sh-mini-m"><span class="sh-eb">${esc(x.dept)} · ${esc(x.trade)}</span><b>${esc(x.noun)}</b> <i>${xs.length} ${xs.length===1?'task':'tasks'}</i></span>
       <span class="sh-mini-r">${set?`<span class="sh-picked">${CHECK_SM}${set} of ${xs.length} set</span>`:`<span class="sh-cnt">No product yet</span>`}</span></button>`; }).join('');
   const center = `<main class="sh-c">${card}${sibs?`<div class="sh-sibs">${sibs}</div>`:''}</main>`;
@@ -60978,7 +61293,7 @@ function planHtml(b,S,n){
     <div class="pl-key"><span>${SLOT.need}Needs a product</span><span>${SLOT.set}Set</span><span>${SLOT.x}Won’t fit</span></div></div>`;
 }
 function moodHtml(b,S,n){
-  const selT=TASKS.find(t=>t.key===S.sel), p=selT?S.tp[selT.key]:null, opt=p!=null?options(b,n)[p]:null;
+  const selT=TASKS.find(t=>t.key===S.sel), p=selT?S.tp[selT.key]:null, opt=typeof p==='number'&&selT.verb!=='Repair'?optOf(b,selT,p):null;
   return `<div class="md"><div class="md-h"><b>Mood board · ${esc(b.market)} standard</b> <span>The org’s finish standard</span></div>
     <div class="md-grid">${MOOD.map(m=>{ const on=m.nouns.includes(n.noun), ns=shopNouns().filter(x=>m.nouns.includes(x.noun)), tasks=ns.reduce((k,x)=>k+nounTasks(x).filter(prodTask).length,0);
       return `<button type="button" class="md-t${on?' is-on':''}" onclick="${ns.length?`shopFocus('${b.id}',${ns[0].i})`:''}">
@@ -60990,16 +61305,18 @@ function shopFocus(id,i){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), n=no
 function shopTask(id,key){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), t=TASKS.find(x=>x.key===key); S.focus=t.n.i; S.sel=key; renderBook(); }
 function shopSet(id,k,v){ const b=BOOKS.find(x=>x.id===id); shopState(b)[k]=v; renderBook(); }
 function shopSync(b,n){ const S=shopState(b), d=bookData(b); nounTasks(n).filter(prodTask).forEach(t=>{ d.tasks[t.key].product=S.tp[t.key]!=null; }); markEdited(b); syncChk(b); }
-function shopTaskPick(id,key,v){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), t=TASKS.find(x=>x.key===key);
-  if(v===''||v==null) delete S.tp[key]; else S.tp[key]=+v; S.focus=t.n.i; S.sel=key; shopSync(b,t.n);
-  if(S.tp[key]!=null){ const o=options(b,t.n)[S.tp[key]]; logChange(b,`Set ${o.short} as the default for ${taskName(t)}`, '1 task', []); toast(`${o.short} is the default for ${taskName(t)}.`); }
+function shopTaskPick(id,key,v){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), t=TASKS.find(x=>x.key===key), none=v===''||v==null, o=none?null:optOf(b,t,/^sku:/.test(v)?v:+v);
+  setProd(b,t,mainLine(b,t,!none),o); S.focus=t.n.i; S.sel=key; shopSync(b,t.n);
+  if(o){ logChange(b,`Set ${o.short} as the default for ${taskName(t)}`, '1 task', []); toast(`${o.short} is the default for ${taskName(t)}.`); }
   renderBook(); }
-function shopAll(id,i,o){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), n=nounById(i), pts=nounTasks(n).filter(prodTask), opt=options(b,n)[o];
-  pts.forEach(t=>{ S.tp[t.key]=o; }); shopSync(b,n); logChange(b,`Set ${opt.short} as the default ${n.noun.toLowerCase()}`, `${pts.length} tasks`, []);
-  renderBook(); toast(`${opt.short} is the default for all ${pts.length} ${n.noun.toLowerCase()} tasks.`); }
+/* Repair takes parts, so it never shares a product with Install new and Replace. */
+function shopAll(id,i,o){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), n=nounById(i), rep=(TASKS.find(t=>t.key===S.sel)||{}).verb==='Repair', ts=nounTasks(n).filter(t=>prodTask(t)&&(t.verb==='Repair')===rep), opt=prodOpts(b,ts[0])[o];
+  ts.forEach(t=>setProd(b,t,mainLine(b,t,true),opt)); shopSync(b,n); logChange(b,`Set ${opt.short} as the default ${n.noun.toLowerCase()}`, `${ts.length} tasks`, []);
+  renderBook(); toast(`${opt.short} is the default for ${ts.map(taskName).join(' and ')}.`); }
 
 function renderBook(){
   const b=BOOKS.find(x=>x.id===L.book), V=$('vBook');
+  if(!isMatching(b)) shopState(b);
   if(L.bookTab==='review') return renderReview(b,V);
   if(L.bookTab==='decide'){ L.bookTab='pricing'; L.pr.show='all'; }
   if(isMatching(b) && L.bookTab!=='overview'){ V.innerHTML=`<div class="ov"><div class="ph"><b>Still matching</b><span>${bookName(b)} is matching its sources to Kai’s tasks. ${b.match.review+b.match.none} lines need review before its trades and pricing can be set.</span><button class="btn-s is-ink" type="button" onclick="toast('Continue building — 5.1 comes next')">Continue building</button></div></div>`; return; }
@@ -61179,7 +61496,7 @@ function renderBookOverview(b,V){
   const items=[
     {k:'Trades', v:S.used.length-S.gaps.length, of:S.used.length, unit:'trades in this book have a contractor', note:S.gaps.length>3?`${S.gaps.length} trades still need one`:S.gaps.length?`${esc(S.gaps.join(', '))} ${S.gaps.length===1?'has':'have'} no contractor`:'', go:"bookTab('trades')", cta:'Assign'},
     {k:'Pricing', v:S.inB.length-S.unp, of:S.inB.length, unit:'tasks have your rate', note:S.unp?`${S.unp} still need a price`:'', go:"L.pr.show='open';bookTab('pricing')", cta:'Price'},
-    {k:'Shop', opt:b.id==='kai-base', v:b.id==='kai-base'?0:S.inB.length, of:S.inB.length, unit:'tasks have a product', note:b.id==='kai-base'?'Optional. Kai picks products for each scope; set defaults here only for products you always use.':`${S.prods} picked by you · the rest are Kai picks`, go:"bookTab('shop')", cta:'Open Shop'},
+    {k:'Shop', opt:b.id==='kai-base', v:b.id==='kai-base'?0:shopCounts(b,shopState(b)).set, of:shopCounts(b,shopState(b)).tasks, unit:'tasks have a default product', note:b.id==='kai-base'?'Optional. Kai picks products for each scope; set defaults here only for products you always use.':'Kai picks a product on each scope for the rest.', go:"bookTab('shop')", cta:'Open Shop'},
     {k:'Non-standard', opt:!ns&&b.id==='kai-base', v:(ns||b.id==='kai-base')?0:1, of:1, unit:'', note:ns?`${ns} ${ns===1?'task isn’t':'tasks aren’t'} a Kai task yet`:b.id==='kai-base'?'Optional. Upload your price sheets to find tasks Kai doesn’t have.':(S.d.nonstd.length?`${S.d.nonstd.length} of your own tasks, kept in review`:'Every task is a Kai task'), go:b.id==='kai-base'?'openKaiEdit()':"L.pr.show='ns';bookTab('pricing')", cta:b.id==='kai-base'?'Upload files':'Resolve', warn:!!ns, count:ns},
   ];
   const req=items.filter(x=>!x.opt), ready=req.filter(x=>x.v>=x.of).length, next=req.find(x=>x.v<x.of);
@@ -61395,12 +61712,25 @@ function liDefault(t){ const n=t.n, nl=n.noun.toLowerCase();
   } }
 /* Keep the lines in step with the task's labor and material: scale each kind to its total. */
 function liFor(b,t){ const a=bookData(b).tasks[t.key];
-  if(!a.lines) a.lines=liDefault(t).map(l=>({...l, sku:l.kind==='Material'&&l.share>.5?String(100000000+hash(t.key)%899999999).replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3'):''}));
+  if(!a.lines){ a.lines=liDefault(t).map(l=>({...l, sku:''}));
+    /* The line that is the task's product. Its SKU is the product chosen in Shop, so there is one answer, not two. */
+    const m=a.lines.find(l=>l.kind==='Material'); if(m && prodTask(t) && shopNouns().some(n=>n.i===t.n.i)){ m.main=true;
+      const o=optOf(b,t,shopState(b).tp[t.key]), tot=a.mat||0, rest=a.lines.filter(l=>l.kind==='Material'&&l!==m);
+      if(o&&o.price!=null&&rest.length&&o.price<tot){ m.share=o.price; rest.forEach(l=>{ l.share=(tot-o.price)/rest.length; });
+        if(hash(t.key+t.verb)%3&&rest.length===1&&Math.abs(tot-o.price-supPrice(t.n))<.006) rest[0].prod=sundries(t.n,'sup')[0]; } } }
   ['Material','Labor'].forEach(k=>{ const tot=k==='Material'?(a.mat||0):(a.labor||0), ls=a.lines.filter(l=>l.kind===k); if(!ls.length) return;
     const sum=ls.reduce((x,l)=>x+(l.cost!=null?l.cost:0),0);
     if(ls.some(l=>l.cost==null) || Math.abs(sum-tot)>.005){ const sh=ls.reduce((x,l)=>x+(l.share||0),0)||ls.length;
       let acc=0; ls.forEach((l,i)=>{ l.cost = i===ls.length-1 ? round2(tot-acc) : round2(tot*((l.share||1)/sh)); acc+=l.cost; }); } });
   return a.lines; }
+const mainLine=(b,t,make)=>{ const ls=liFor(b,t); let m=ls.find(l=>l.main&&l.kind==='Material'); if(!m&&make){ m={kind:'Material', name:t.n.ptype, qty:1, cost:0, share:0, sku:'', main:true}; ls.unshift(m); } return m; };
+const lineProd=(b,t,l)=>l.main?optOf(b,t,shopState(b).tp[t.key]):l.prod||null;
+/* Put a product on a line (null clears it): its price becomes the line's cost. The allowance and bid target are the org's own numbers, so they hold. */
+function setProd(b,t,l,o){ if(!l) return; const a=bookData(b).tasks[t.key], e=eff(b,t);
+  if(l.main){ const S=shopState(b); if(o) S.tp[t.key]=o.i; else delete S.tp[t.key]; a.product=!!o; } else { if(o) l.prod=o; else delete l.prod; }
+  if(!o||o.price==null) return;
+  if(a.answered){ if(isAllow(e.setup)&&a.allowance==null) a.allowance=e.allowance; if(e.setup==='Bid'){ if(a.target==null) a.target=e.target; if(a.ceiling==null) a.ceiling=e.ceiling; } }
+  l.cost=round2(o.price*(l.qty||1)); liSum(b,t.key); }
 function liSum(b,key){ const a=bookData(b).tasks[key]; a.mat=round2(a.lines.filter(l=>l.kind==='Material').reduce((x,l)=>x+l.cost,0)); a.labor=round2(a.lines.filter(l=>l.kind==='Labor').reduce((x,l)=>x+l.cost,0));
   a.lines.forEach(l=>{ l.share=l.cost; }); }
 function liRefresh(b){ markEdited(b); syncChk(b); const w=document.querySelector('.work-body'), sc=w?w.scrollTop:0; renderPricing(b,$('vBook')); if(w) w.scrollTop=sc; }
@@ -61409,35 +61739,92 @@ function prExpAll(on){ const b=BOOKS.find(x=>x.id===L.book); L.pr.exp = on ? new
 function prLi(key,i,f,v){ const b=BOOKS.find(x=>x.id===L.book), t=TASKS.find(x=>x.key===key), ls=liFor(b,t), l=ls[i];
   if(f==='dur'){ if(v) l.dur=v; else delete l.dur; logChange(b,`Set a line item duration on ${taskName(t)}`,'1 line item',[]); return liRefresh(b); }
   if(f==='allow'){ const n=parseFloat(String(v).replace(/[^0-9.\-]/g,'')); if(String(v).trim()===''||isNaN(n)) delete l.allow; else l.allow=round2(n); logChange(b,`Set a line item allowance on ${taskName(t)}`,'1 line item',[]); return liRefresh(b); }
-  if(f==='name'||f==='sku'){ l[f]=String(v).trim(); } else { const n=parseFloat(String(v).replace(/[^0-9.\-]/g,'')); if(isNaN(n)) return; l[f]=f==='qty'?n:round2(n); }
+  if(f==='sku') return skuType(key,i,v);
+  if(f==='kind'&&v!=='Material'){ if(l.main){ setProd(b,t,l,null); l.main=false; } delete l.prod; }
+  if(f==='name'||f==='kind'){ l[f]=String(v).trim(); } else { const n=parseFloat(String(v).replace(/[^0-9.\-]/g,'')); if(isNaN(n)) return; l[f]=f==='qty'?n:round2(n); }
   if(f==='cost'||f==='kind') liSum(b,key);
   const a=bookData(b).tasks[key]; if(!a.answered&&(a.labor||a.mat)){ a.answered=true; }
   logChange(b,`Edited line items on ${t.verb.toLowerCase()} ${t.n.noun.toLowerCase()}`,'1 task',[]); liRefresh(b); }
 function prLiAdd(key){ const b=BOOKS.find(x=>x.id===L.book), t=TASKS.find(x=>x.key===key); liFor(b,t).push({kind:'Material', name:'New line item', qty:1, cost:0, share:0, sku:''}); liSum(b,key); liRefresh(b); }
-function prLiDel(key,i){ const b=BOOKS.find(x=>x.id===L.book), t=TASKS.find(x=>x.key===key), ls=liFor(b,t); ls.splice(i,1); liSum(b,key); liRefresh(b); }
+function prLiDel(key,i){ const b=BOOKS.find(x=>x.id===L.book), t=TASKS.find(x=>x.key===key), ls=liFor(b,t); if(ls[i].main) setProd(b,t,ls[i],null); if(L.pr.sku&&L.pr.sku.key===key) closeSide(); ls.splice(i,1); liSum(b,key); liRefresh(b); }
 function liBlock(b,t,e){ if(e.setup==='None') return ''; const ls=liFor(b,t), u=t.n.unit, k=t.key, stop='onclick="event.stopPropagation()"';
   const priced=e.setup!=='None'&&e.setup!=='Bid';
   const note=e.setup==='None'?'Document captures photos and notes. It has no line items.':e.setup==='Bid'?'Bid: the contractor prices this task on each job. Line items list what the bid covers.':!e.answered?'No price yet. Enter costs on the line items to price this task.':isAllow(e.setup)?`Material lines share the task’s ${fmt(e.allowance)} allowance unless you give one its own.`:'';
   const inp=(i,f,v,cls,ph)=>`<input class="li-in${cls?' '+cls:''}" value="${v==null?'':esc(String(v))}" placeholder="${ph||''}" ${stop} onchange="prLi('${k}',${i},'${f}',this.value)">`;
   return `<div class="pli">${note?`<div class="pli-note">${note}</div>`:''}
     ${ls.length?`<div class="pli-hd"><span>Line item</span><span>Type</span><span>Unit</span><span>SKU</span><span>Default qty</span><span></span><span class="m">Cost</span></div>
-    ${ls.map((l,i)=>`<div class="pli-r"><span>${inp(i,'name',l.name)}</span>
+    ${ls.map((l,i)=>`<div class="pli-r${L.pr.sku&&L.pr.sku.key===k&&L.pr.sku.i===i?' is-shop':''}" data-li="${k}|${i}"><span>${inp(i,'name',l.name)}</span>
       <span><select class="pr-sel pli-k" ${stop} onchange="prLi('${k}',${i},'kind',this.value)">${['Material','Labor'].map(o=>`<option${l.kind===o?' selected':''}>${o}</option>`).join('')}</select></span>
-      <span></span><span>${inp(i,'qty',l.qty,'is-num pli-qty')}</span><span>${inp(i,'sku',l.sku,'is-mono',l.kind==='Material'?'Add SKU':'')}</span>
+      <span></span><span>${inp(i,'qty',l.qty,'is-num pli-qty')}</span><span>${l.kind==='Material'?skuCell(b,t,e,l,i):''}</span>
       <span></span><span></span><span></span><span>${durCtl(l.dur,`(v=>prLi('${k}',${i},'dur',v))`,'is-li',e.dur)}</span>
-      <span class="m pli-c">${isAllow(e.setup)&&l.kind==='Material'?`<span class="pli-al${l.allow!=null?' is-own':''}"><i>allow.</i>${inp(i,'allow',l.allow!=null?l.allow.toFixed(2):'','is-num','Task')}</span>`:priced?inp(i,'cost',l.cost.toFixed(2),'is-num'):'<span class="muted">—</span>'}<button type="button" class="pli-x" aria-label="Remove ${esc(l.name)}" ${stop} onclick="prLiDel('${k}',${i})">${XS}</button></span></div>`).join('')}`:''}
-    ${e.setup!=='None'?`<div class="pli-ft"><button type="button" class="link" ${stop} onclick="prLiAdd('${k}')">+ Add line item</button>${priced&&e.answered?`<span>Per ${esc(u)}: material ${fmt(e.mat||0)} · labor ${fmt(e.labor||0)}</span>`:''}</div>`:''}</div>`; }
+      <span class="m pli-c">${isAllow(e.setup)&&l.kind==='Material'?`<span class="pli-al${l.allow!=null?' is-own':''}"><i>allow.</i>${inp(i,'allow',l.allow!=null?l.allow.toFixed(2):'','is-num','Task')}</span>`:priced?inp(i,'cost',l.cost.toFixed(2),'is-num'):'<span class="muted">—</span>'}<button type="button" class="pli-x" aria-label="Remove ${esc(l.name)}" onclick="event.stopPropagation();prLiDel('${k}',${i})">${XS}</button></span></div>`).join('')}`:''}
+    ${e.setup!=='None'?`<div class="pli-ft"><button type="button" class="link" onclick="event.stopPropagation();prLiAdd('${k}')">+ Add line item</button>${priced&&e.answered?`<span>Per ${esc(u)}: material ${fmt(e.mat||0)} · labor ${fmt(e.labor||0)}</span>`:''}</div>`:''}</div>`; }
+/* ── Shop side panel: find the product for one line item ──────────────
+   Opens from the line's SKU cell. Picking fills in the SKU and the cost;
+   the panel stays open for the next line. A known SKU can still be typed
+   or pasted, in the cell or in the panel's search. */
+function skuCell(b,t,e,l,i){ const o=lineProd(b,t,l), k=t.key, ph=l.main&&e.sel==='Contractor'?'Optional':'Add SKU';
+  return o?`<button type="button" class="pli-sku" title="${esc(o.own?o.name:o.name+' · '+o.sku)}" aria-label="${esc(l.name)}: ${esc(o.name)}. Change product" onclick="event.stopPropagation();skuOpen('${k}',${i})">${o.own?'':`<b>${esc(o.short)}</b>`}<i>${esc(o.sku)}</i></button>`
+    :`<input class="li-in is-mono pli-add" value="" placeholder="${ph}" aria-label="SKU for ${esc(l.name)}. Press Enter to shop" onclick="event.stopPropagation();skuOpen('${k}',${i})" onkeydown="if(event.key==='Enter'&&!this.value.trim())skuOpen('${k}',${i},true)" onchange="prLi('${k}',${i},'sku',this.value)">`; }
+const digits = v => String(v).replace(/[^0-9a-z]/gi,'').toLowerCase();
+/* What can go on this line: the task's own products on its product line, anything in the catalog on a line the org added. */
+function skuPool(b,t,l){ if(l.main) return {near:prodOpts(b,t), all:prodOpts(b,t)};
+  const near=t.verb==='Repair'?sundries(t.n,'part'):sundries(t.n,'sup');
+  return {near, all:[...near,...options(b,t.n),...shopNouns().filter(n=>n.i!==t.n.i).flatMap(n=>[...options(b,n),...sundries(n,'sup')])]}; }
+function skuAt(){ const K=L.pr.sku; if(!K) return null; const b=BOOKS.find(x=>x.id===L.book), t=TASKS.find(x=>x.key===K.key), l=b&&t&&liFor(b,t)[K.i]; return l?{K,b,t,l,e:eff(b,t)}:null; }
+function skuMark(){ const K=L.pr.sku; document.querySelectorAll('.pli-r.is-shop').forEach(x=>x.classList.remove('is-shop')); const r=K&&document.querySelector(`.pli-r[data-li="${K.key}|${K.i}"]`); if(r) r.classList.add('is-shop'); return r; }
+function skuShow(){ const r=skuMark(); if(r) r.scrollIntoView({block:'nearest'}); setTimeout(()=>{ const b=document.querySelector('.pr-box'), x=b&&document.querySelector('.pli-r.is-shop'); if(x){ b.style.setProperty('--pr-tb',b.querySelector('.pr-tools').offsetHeight+'px'); x.scrollIntoView({block:'nearest'}); } },80); }
+function skuOpen(key,i,focus){ L.pr.key=null; document.querySelectorAll('.pr-r.is-sel').forEach(x=>x.classList.remove('is-sel')); L.pr.sku={key,i,q:''}; renderSku(); openPane(); skuShow(); if(focus) $('skQ').focus(); }
+function renderSku(){ const c=skuAt(); if(!c) return; const {b,t,l,e}=c, m=l.main&&t.verb!=='Repair'?MOOD.find(x=>x.nouns.includes(t.n.noun)):null;
+  const nt=l.main&&e.sel==='Contractor'?'Selected by is set to Contractor, so a product here is optional.':e.setup==='Bid'?'This task goes to bid, so the product tells contractors what to price.':isAllow(e.setup)&&e.answered?`The task’s allowance is ${fmt(l.allow!=null?l.allow:e.allowance)}. Picking a product doesn’t change it.`:'';
+  $('side').innerHTML=`<div class="side-hd"><div><div class="side-eb">Shop for a line item</div><div class="side-t">${esc(l.name)}</div><div class="side-s">${esc(taskName(t))}</div></div><button class="side-x" type="button" aria-label="Close" onclick="closeSide()">${XSV}</button></div>
+    <div class="side-b" id="skB"><div id="skHero"></div>
+      <div class="sk-top"><label class="pb-search sk-q"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>
+        <input type="text" id="skQ" aria-label="Search products or paste a SKU" placeholder="Search, or paste a SKU" value="${esc(c.K.q)}" oninput="L.pr.sku.q=this.value;skuList()"></label></div>
+      ${m||nt?`<div class="sk-ctx">${m?`<div class="sk-md"><span style="background:${m.sw}"></span>Mood board: ${esc(m.t)}</div>`:''}${nt?`<div class="sk-nt">${nt}</div>`:''}</div>`:''}
+      <div id="skList"></div></div><div class="side-ft" id="skFt"></div>`;
+  skuHero(); skuList(); }
+/* The product on this line now: its picture and what it is, above the search for a different one. */
+function skuHero(){ const c=skuAt(), H=$('skHero'); if(!c||!H) return; const o=lineProd(c.b,c.t,c.l), u=(o&&o.n||c.t.n).unit;
+  H.innerHTML=!o?'':`<div class="sk-h">${o.img?`<div class="sk-hi" role="img" aria-label="${esc(o.name)}" style="${optImg(o)}${/%3Crect%20width%3D%22240%22%20height%3D%22180%22%20fill%3D%22%23/.test(o.img())||!o.img().includes('%23bg%29')?'':';background-size:auto 100%,100% 100%;background-image:url(\''+o.img()+'\'),linear-gradient(#F9F6F0,#ECE6DA);background-repeat:no-repeat'}"></div>`:''}
+    <div class="sk-hb"><div class="sk-ht"><b>${esc(o.name)}</b>${o.price!=null?`<span>${fmt(o.price)}<i> /${esc(u)}</i></span>`:''}</div>
+      <p>${o.own?'Added by hand. Kai doesn’t know this SKU, so there’s no photo or description.':esc(o.desc)}</p>
+      ${o.own?'':`<dl>${[['Size',o.size],['Finish',o.fin],['SKU',o.sku],['Store',`${o.store} · ${o.stock?'in stock':'ships in 1–2 weeks'}`]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`}
+      <button type="button" class="link" onclick="skuPick(null)">Remove from this line</button></div></div><div class="sk-ch">Change product</div>`; }
+function skuList(){ const c=skuAt(), box=$('skList'); if(!c||!box) return; const {K,b,t,l}=c, cur=lineProd(b,t,l), P=skuPool(b,t,l), q=K.q.trim().toLowerCase(), dq=digits(q), u=t.n.unit;
+  const num=/\d{4,}/.test(dq), hit=o=>q.split(/\s+/).every(w=>(o.name+' '+o.ptype+' '+o.store).toLowerCase().includes(w))||(/\d/.test(dq)&&digits(o.sku).includes(dq));
+  const on=o=>!!cur&&cur.sku===o.sku, list=q?P.all.filter(hit):P.near.filter(o=>!on(o)).sort((x,y)=>(y.kai?1:0)-(x.kai?1:0)), shown=list.slice(0,12);
+  const card=o=>`<div class="sk-o${on(o)?' is-on':''}"><span class="sk-im" style="${optImg(o)}"></span><div class="sk-b">${o.kai?'<span class="sh-kai">Kai pick</span>':''}<b>${esc(o.name)}</b>
+      <span class="sk-pr">${o.price==null?'Cost stays as you entered it':`${fmt(o.price)}<i> /${esc((o.n||t.n).unit||u)} · ${esc(o.store)}</i>`}</span><span class="sk-s">${o.own?'Added by hand':`${o.stock?'In stock':'Ships in 1–2 weeks'} · ${esc(o.sku)}`}</span></div>
+      ${on(o)?`<span class="sk-on"><span>${CHECK_SM} In use</span><button type="button" class="link" onclick="skuPick(null)">Remove</button></span>`:`<button type="button" class="btn-s" aria-label="Use ${esc(o.name)}" onclick="skuPick('${o.sku}')">Use this</button>`}</div>`;
+  box.innerHTML=`${shown.map(card).join('')}${list.length>shown.length?`<div class="sk-more">Showing 12 of ${list.length}. Keep typing to narrow it down.</div>`:''}
+    ${q&&!list.length?`<div class="sk-none"><b>No match for “${esc(K.q.trim())}”</b>${num?`<span>Kai doesn’t know this SKU. You can still use it and enter the cost yourself.</span><button type="button" class="btn-s is-ink" onclick="skuType('${K.key}',${K.i},$('skQ').value)">Use this SKU</button>`:'<span>Try a brand or a store, or paste the SKU.</span>'}</div>`:''}`;
+  const nx=skuNext(c), note=l.main?'Also sets this task’s default in Shop.':'';
+  $('skFt').innerHTML=`<span class="sk-fn">${note}</span><span class="sp"></span>${nx?`<button type="button" class="btn-s${cur?' is-ink':''}" title="${esc(nx.l.name)}, ${esc(taskName(nx.t))}" onclick="skuOpen('${nx.t.key}',${nx.i})">Next: ${esc(nx.l.name)}</button>`:''}`; }
+/* The next material line with no product, in the order the table shows them. */
+function skuNext({K,b}){ const rows=[...document.querySelectorAll('.pli-r[data-li]')].map(r=>r.dataset.li), at=rows.indexOf(K.key+'|'+K.i);
+  for(const r of [...rows.slice(at+1),...rows.slice(0,Math.max(0,at))]){ const j=r.lastIndexOf('|'), t=TASKS.find(x=>x.key===r.slice(0,j)), i=+r.slice(j+1), l=liFor(b,t)[i];
+    if(l&&l.kind==='Material'&&!lineProd(b,t,l)&&!(l.main&&eff(b,t).sel==='Contractor')) return {t,i,l}; } return null; }
+function skuPut(b,t,l,o){ const a=bookData(b).tasks[t.key]; setProd(b,t,l,o); if(o&&!o.own&&l.name==='New line item') l.name=o.ptype;
+  logChange(b, o?`Set ${o.name} on ${taskName(t)}`:`Removed the product from ${l.name} on ${taskName(t)}`, '1 line item', []); liRefresh(b);
+  if(L.pr.sku){ L.pr.sku.q=''; renderSku(); skuShow(); }
+  const e=eff(b,t); toast(!o?`Product removed from ${l.name}. Its cost stays.`:o.own?`SKU ${o.sku} added to ${l.name}. Check its cost.`:a.answered&&!isAllow(e.setup)&&e.setup!=='Bid'?`${o.short} added. ${taskName(t)} is now ${fmt(e.rate)}.`:`${o.short} added to ${l.name}.`); }
+function skuPick(sku){ const c=skuAt(); if(!c) return; skuPut(c.b,c.t,c.l,sku==null?null:skuPool(c.b,c.t,c.l).all.find(o=>o.sku===sku)); }
+/* A typed SKU: use the product if Kai knows it, else keep the number as entered. */
+function skuType(key,i,v){ const b=BOOKS.find(x=>x.id===L.book), t=TASKS.find(x=>x.key===key), l=liFor(b,t)[i]; v=String(v).trim().replace(/[<>"'`]/g,''); if(!v) return;
+  skuPut(b,t,l,skuPool(b,t,l).all.find(o=>digits(o.sku)===digits(v))||ownSku('sku:'+v)); }
 /* Decisions Kai needs from the admin, as rows of the Pricing table itself: same columns, highlighted, on top. */
 function needRows(b){
   const D=b.dec; if(!D||D.done) return {html:'', n:0};
   const TK=k=>TASKS.find(t=>t.key===k), RV=(typeof REV!=='undefined'&&REV[b.id])?REV[b.id]:null;
   const opt=(v,l)=>`<option value="${esc(String(v))}">${esc(l)}</option>`;
   const pick=(id,choices,ph)=>`<select class="pr-sel rt-sel" aria-label="${esc(ph)}" onchange="if(this.value!=='')decSet('${id}',/^\d+$/.test(this.value)?+this.value:this.value)"><option value="" selected>${esc(ph)}</option>${choices.map(([v,l])=>opt(v,l)).join('')}</select>`;
+  let three, guess;
   const KIND={co:'Contractor',prods:'Product',bd:'Price source',bg:'Budget',cf:'Rate',rates:'Rate',nt:'New task',ns:'Non-standard'};
   const lbl=x=>x.t||x.noun||(x.key&&taskName(TK(x.key)))||(x.said&&'“'+x.said+'”')||'';
   const sub=(x,k)=>{ const t=x.key&&TK(x.key); return k==='co'?`${TASKS.filter(t=>t.n.trade===x.t&&bookData(b).tasks[t.key].inBook).length} tasks`:k==='prods'?(x.ptype===x.noun?'':esc(x.ptype)):t?esc(t.n.trade):''; };
   const why=(x,k)=>({co:`${x.opts&&x.opts.length} contractors do this trade in ${esc(b.market)}. Who’s the default?`, prods:esc(x.why||''), bd:`Your files say “${esc(x.said||'')}”.`,
-    bg:x.labor?'Labor only on your files. Set the allowance.':'No rate on your files. Set the allowance.', cf:'Your sources disagree on this rate.', rates:'Differs from Kai’s rate.', nt:`Used on ${esc(D.src)}. Not in the book yet.`, ns:`Not a Kai task. Closest: ${esc(x.near||'')}.`})[k]||'';
+    bg:x.labor?'Labor only on your files. Set the allowance.':'No rate on your files. Set the allowance.', cf:'Your sources disagree on this rate.', rates:'Differs from Kai’s rate.', nt:`Used on ${esc(D.src)}. Not in the book yet.`, ns:x.near&&guess?guess(x.near,`nsMerge('${x.id}')`):'Not on Kai’s standard list.'})[k]||'';
   const ctl=(x,k)=>{ const t=x.key&&TK(x.key), u=t?t.n.unit:(x.unit||'');
     if(k==='co') return pick(x.id, x.opts.map(o=>[o,o]), 'Choose contractor');
     if(k==='prods') return pick(x.id, x.opts.map((o,j)=>[j,`${o.name} · ${fmt(o.price)} /${x.unit}`]), 'Choose product');
@@ -61445,22 +61832,25 @@ function needRows(b){
     if(k==='rates') return pick(x.id, [['yours',`Keep ${fmt(x.yours)}`],['kai',`Kai’s ${fmt(x.kai)}`]], 'Choose rate');
     if(k==='bd') return pick(x.id, [['bid',`Bid · ${x.gc}`],['fixed','Fixed price']], 'Choose price source');
     if(k==='nt') return pick(x.id, [['add',`Add at ${fmt(x.price)} /${u}`],['skip','Leave out']], 'Choose');
-    if(k==='ns') return pick(x.id, [['near',`Use ${x.near}`],['ns','Keep as your task'],['skip','Leave out']], 'Choose');
+    if(k==='ns') return three(x.near?`decSet('${x.id}','near')`:'', `nsMerge('${x.id}')`, `decSet('${x.id}','ns')`, `decSet('${x.id}','skip')`);
     if(k==='bg') return `<span class="rt-bg"><span class="dc-amt">$<input id="bg-${x.id}" inputmode="decimal" placeholder="Allowance" value="${x.val!=null?x.val:''}" oninput="bgVal('${x.id}',this.value)" onkeydown="if(event.key==='Enter')bgSet('${x.id}')" onblur="if(this.value)bgSet('${x.id}')"> /${esc(u)}</span><button class="link" type="button" onclick="decSet('${x.id}','job')">Price on each job</button></span>`;
     return ''; };
   const row=(x,k)=>`<div class="pr-r is-need" data-need="${x.id}"><span class="pr-n"><span class="pr-nn"><b>${esc(lbl(x))}</b>${sub(x,k)?`<i>${sub(x,k)}</i>`:''}</span></span><span class="pr-kind">${KIND[k]||''}</span>
     <span class="pr-why">${why(x,k)}</span><span class="pr-ctl">${ctl(x,k)}</span></div>`;
   /* Lines from the partner's files: the task, why Kai asks, and what to do with it. */
-  const LK={look:'Not sure of the task.', conflict:'Your files disagree on the price.', unit:'Different unit.', none:'Not a Kai task.'};
-  const taskOpts=l=>{ const cur=l.pick||(l.sug&&(tk(...l.sug)||{}).key)||''; return `${cur?'':'<option value="" selected>Pick a task</option>'}${TASKS.map(t=>`<option value="${t.key}"${t.key===cur?' selected':''}>${esc(taskName(t))}</option>`).join('')}`; };
-  const line=l=>{ const id=b.id, F=RV.files[l.f!=null?l.f:(l.srcs?l.srcs[0].f:0)]||{name:''};
+  /* A line Kai can't place has three ways out, side by side: merge it with a task on Kai's list, keep it as the org's own, or skip it. */
+  const MAG='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>';
+  three=(merge,search,keep,skip)=>`<span class="rq-3">${merge?`<button type="button" class="lk-b" title="Use this line as that task" onclick="${merge}">Merge</button>`:`<button type="button" class="lk-b" title="Find it on Kai’s standard list" onclick="${search}">${MAG}Merge with a task</button>`}<button type="button" class="lk-b" title="Add it to this book as your own task" onclick="${keep}">Keep as is</button><button type="button" class="lk-b" title="Leave it out of this book" onclick="${skip}">Skip</button></span>`;
+  guess=(name,search)=>`<span class="rq-g">Looks like <b>${esc(name)}</b>. <button type="button" class="link" onclick="${search}">Find another task</button></span>`;
+  const line=l=>{ const id=b.id, F=RV.files[l.f!=null?l.f:(l.srcs?l.srcs[0].f:0)]||{name:''}, A=`'${id}','${l.id}'`, known=l.sug&&tk(...l.sug)?taskName(tk(...l.sug)):'';
     const price = l.type==='conflict' ? l.srcs.map(x=>fmt(x.price)).join(' or ') : l.type==='unit' ? `${fmt(l.price)} /${l.unit} → ${fmt(l.conv)} /${l.to}` : `${fmt(l.price)} /${l.unit}`;
-    const act = l.type==='conflict' ? l.srcs.map((x,j)=>`<button type="button" class="lk-b" onclick="revPickI('${id}','${l.id}',${j})">Use ${fmt(x.price)}</button>`).join('')
-      : l.type==='none' ? `<button type="button" class="lk-b" onclick="revLookMatch('${id}','${l.id}')">Match</button><button type="button" class="lk-b" onclick="revNS('${id}','${l.id}')">Keep as yours</button>`
-      : `<button type="button" class="lk-b is-ink" onclick="${l.type==='unit'?`revUnit('${id}','${l.id}')`:`revLookMatch('${id}','${l.id}')`}">Use</button>`;
-    const task = l.type==='conflict'||l.type==='unit' ? `<span class="lk-task">${esc(taskName(tk(...l.sug)))}</span>` : `<select class="pr-sel pr-ltask" aria-label="Kai task" onchange="revLine('${id}','${l.id}').pick=this.value">${taskOpts(l)}</select>`;
+    const why = l.type==='conflict' ? `Your files disagree on the price of <b>${esc(known)}</b>.` : l.type==='unit' ? `<b>${esc(known)}</b> is priced per ${esc(l.to)}, not ${esc(l.unit)}.` : known ? guess(known,`revMerge(${A})`) : 'Not on Kai’s standard list.';
+    const skip=`<button type="button" class="lk-b" title="Leave it out of this book" onclick="revSkip(${A})">Skip</button>`;
+    const act = l.type==='conflict' ? `<span class="rq-3">${l.srcs.map((x,j)=>`<button type="button" class="lk-b" onclick="revPickI(${A},${j})">Use ${fmt(x.price)}</button>`).join('')}${skip}</span>`
+      : l.type==='unit' ? `<span class="rq-3"><button type="button" class="lk-b" onclick="revUnit(${A})">Use ${fmt(l.conv)} /${esc(l.to)}</button>${skip}</span>`
+      : three(known?`revLookMatch(${A})`:'', `revMerge(${A})`, `revNS(${A})`, `revSkip(${A})`);
     return `<div class="pr-r is-need" data-l="${l.id}"><span class="pr-n"><span class="pr-nn"><b title="From ${esc(F.name)}">“${esc(l.type==='conflict'?l.srcs[0].raw:l.raw)}”</b><i>${price} · from your file</i></span></span><span class="pr-kind">Line</span>
-      <span class="pr-why">${LK[l.type]}</span><span class="pr-ctl">${task}<span class="pr-acts">${act}<button type="button" class="lk-b is-quiet" onclick="revSkip('${id}','${l.id}')">Skip</button></span></span></div>`; };
+      <span class="pr-why">${why}</span><span class="pr-ctl">${act}</span></div>`; };
   const order=['co','prods','bd','bg','cf','rates','nt','ns'];
   const items=order.flatMap(k=>(Array.isArray(D[k])?D[k]:[]).filter(x=>x.res==null).map(x=>row(x,k)));
   const lines=RV?RV.lines.filter(l=>!l.res).map(line):[];
@@ -61490,13 +61880,15 @@ function renderPricing(b,V){
   const srcSel=(t,e)=>`<select class="pr-sel" ${stop} aria-label="Price source" onchange="prRow('${t.key}','setup',this.value)">${e.answered?'':'<option value="" selected>No price</option>'}${['Fixed','Allowance','Bid'].map(o=>`<option value="${o}"${e.answered&&(e.setup===o||(o==='Allowance'&&e.setup==='Budget'))?' selected':''}>${SRC_SHORT[o]}</option>`).join('')}</select>`;
   const roleSel=(t,e,k,lbl)=>`<select class="pr-sel pr-role" ${stop} aria-label="${lbl}" title="${lbl}" onchange="prRow('${t.key}','${k}',this.value)">${[['Org','Org'],['Contractor','Contractor']].map(([o,l])=>`<option value="${o}"${e[k]===o?' selected':''}>${l}</option>`).join('')}</select>`;
   const durSel=(t,e)=>durCtl(e.dur,`(v=>prRow('${t.key}','dur',v))`);
-  const row=({t,e})=>{ const n=t.n, open=!e.answered;
+  /* A field set differently from its default carries an asterisk and a dark outline; hover names the default. */
+  const ex=(why,html,cls)=>why?`<span class="pr-ex${cls?' '+cls:''}" title="${esc(why)}">${html.replace(/ title="[^"]*"/g,'')}</span>`:html;
+  const row=({t,e})=>{ const n=t.n, open=!e.answered, X=e.diff;
     const price=open?'—':priceCell(e,t.key);
     return `<div class="pr-r${open?' is-open':''}${P.key===t.key?' is-sel':''}" data-k="${t.key}" onclick="prOpen('${t.key}')">
-      <span class="pr-n">${e.answered&&e.changed?'<i class="chg" title="Overrides its trade or Department default"></i>':''}<span>${esc(n.noun)} – ${esc(t.verb)}</span></span>
-      <span></span><span class="muted">${n.unit}</span><span></span><span>${t.verb==='Document'?'<span class="muted">No price</span>':srcSel(t,e)}</span>
-      <span>${roleSel(t,e,'sel','Selected by')}</span><span>${roleSel(t,e,'pur','Purchased by')}</span><span>${roleSel(t,e,'perf','Performed by')}</span><span class="num">${durSel(t,e)}</span>
-      <span class="num m" ${stop}>${price}</span></div>${P.rows==='tasks'?'':liBlock(b,t,e)}`; };
+      <span class="pr-n"><span>${esc(n.noun)} – ${esc(t.verb)}</span></span>
+      <span></span><span class="muted">${n.unit}</span><span></span><span>${t.verb==='Document'?'<span class="muted">No price</span>':ex(!open&&(X.setup||X.bidReq),srcSel(t,e))}</span>
+      <span>${ex(X.sel,roleSel(t,e,'sel','Selected by'),'is-w')}</span><span>${ex(X.pur,roleSel(t,e,'pur','Purchased by'),'is-w')}</span><span>${ex(X.perf,roleSel(t,e,'perf','Performed by'),'is-w')}</span><span class="num">${ex(X.dur,durSel(t,e))}</span>
+      <span class="num m" ${stop}>${ex(!open&&X.cost,price,'is-l')}</span></div>${P.rows==='tasks'?'':liBlock(b,t,e)}`; };
   const nsShown = (P.show==='all'||P.show==='ns') ? ns.filter(x=>!q||(x.verb+' '+x.noun).toLowerCase().includes(q)) : [];
   const nsRows = nsShown.length ? `${nsShown.map(x=>`
     <div class="pr-r${x.kept?'':' is-ns'}${P.key===x.key?' is-sel':''}" data-k="${x.key}" onclick="prOpen('${x.key}')"><span class="pr-n"><span>${esc(x.noun)} – ${esc(x.verb)}</span></span><span></span><span class="muted">${x.unit}</span><span></span>
@@ -61517,29 +61909,30 @@ function renderPricing(b,V){
   const NEED=needRows(b);
   V.innerHTML=`<div class="ov">
     <header class="art-sec-hdr"><div class="art-sec-hdr-l"><h2 class="art-sec-title">Pricing</h2>
-      <p class="art-sec-desc">${P.show==='need'?'What Kai needs you to decide. Decide each in its row; you can change any of them later.':P.show==='look'?'Lines from your files Kai wasn’t sure about. Use its guess, pick another task, keep the line as your own task, or skip it.':'Every Kai task, and how this book prices it. Tasks your files didn’t price have no price yet; a scope enters one on the task until you set it here.'}</p></div></header>
-    <div class="sec-tools">
+      <p class="art-sec-desc">${P.show==='need'?'What Kai needs you to decide. When Kai isn’t sure about a line from your files, merge it with a task on Kai’s standard list, keep it as your own task, or skip it.':P.show==='look'?'Lines from your files Kai wasn’t sure about. Use its guess, pick another task, keep the line as your own task, or skip it.':'Every Kai task, and how this book prices it. Tasks your files didn’t price have no price yet; a scope enters one on the task until you set it here.'}</p></div></header>
+    ${NEED.n?(P.show==='need'
+      ?`<div class="pr-strip is-in"><span><b>Showing the ${NEED.n} ${NEED.n===1?'thing':'things'} that need you</b></span><button type="button" class="link" onclick="prSet('show','all')">Back to the full book</button></div>`
+      :`<div class="pr-strip"><span><b>${NEED.n} ${NEED.n===1?'thing needs':'things need'} you</b> · ${NEED.parts.join(' · ')}</span><button type="button" class="btn-s is-ink" onclick="prSet('show','need')">Review them</button></div>`):''}
+    <div class="pr-box">
+    <div class="sec-tools pr-tools">
+      ${P.show==='look'||P.show==='need'?'':`<div class="pr-rows" role="group" aria-label="Rows">${[['tasks','Tasks only'],['all','Tasks and line items']].map(([k,l])=>`<button type="button" class="${(P.rows||'tasks')===k?'on':''}" onclick="prSet('rows','${k}')">${l}</button>`).join('')}</div>`}
       <select class="pb-sel" aria-label="Show" onchange="prSet('show',this.value)">
-        ${[...(NEED.n?[['need','Needs you',NEED.n]]:[]),['all','All tasks',counts.all],['open','No price',counts.open],['changed','Overrides',counts.changed],['ns','Your tasks (not Kai’s)',counts.ns]].filter(([k,,n])=>k==='all'||n).map(([k,l,n])=>`<option value="${k}"${P.show===k?' selected':''}>${l} · ${n}</option>`).join('')}</select>
+        ${[...(NEED.n?[['need','Needs you',NEED.n]]:[]),['all','All tasks',counts.all],['open','No price',counts.open],['changed','Different from default',counts.changed],['ns','Your tasks (not Kai’s)',counts.ns]].filter(([k,,n])=>k==='all'||n).map(([k,l,n])=>`<option value="${k}"${P.show===k?' selected':''}>${l} · ${n}</option>`).join('')}</select>
       ${P.show==='look'||P.show==='need'?'':`
       <select class="pb-sel" aria-label="Group by" onchange="prSet('group',this.value)">
         <option value="dept"${P.group==='dept'?' selected':''}>By Department</option><option value="trade"${P.group==='trade'?' selected':''}>By trade</option><option value="room"${P.group==='room'?' selected':''}>By group</option></select>`}
       <label class="pb-search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>
         <input type="text" id="prQ" placeholder="Search a task" value="${esc(P.q)}" oninput="L.pr.q=this.value;prKeep()"></label>
-      ${P.show==='look'||P.show==='need'?'':`<div class="pr-rows" role="group" aria-label="Rows">${[['all','Tasks and line items'],['tasks','Tasks only']].map(([k,l])=>`<button type="button" class="${(P.rows||'all')===k?'on':''}" onclick="prSet('rows','${k}')">${l}</button>`).join('')}</div>`}
-      <span class="pb-tools-sp"></span>${P.show==='look'?'':'<span class="pr-legend"><i></i>Overrides its trade or Department default</span>'}
+      <span class="pb-tools-sp"></span>
     </div>
-    ${NEED.n?(P.show==='need'
-      ?`<div class="pr-strip is-in"><span><b>Showing the ${NEED.n} ${NEED.n===1?'thing':'things'} that need you</b></span><button type="button" class="link" onclick="prSet('show','all')">Back to the full book</button></div>`
-      :`<div class="pr-strip"><span><b>${NEED.n} ${NEED.n===1?'thing needs':'things need'} you</b> · ${NEED.parts.join(' · ')}</span><button type="button" class="btn-s is-ink" onclick="prSet('show','need')">Review them</button></div>`):''}
-    ${P.show==='look'?lookTbl:`<div class="pr" id="prT">${P.show!=='need'&&groups.length>1?`<nav class="pr-jb" aria-label="Jump to a group">${groups.map(([g,xs],gi)=>`<button type="button" data-g="${gi}" onclick="prJump(${gi})">${esc(g)}<i>${xs.length}</i></button>`).join('')}</nav>`:''}<div class="pr-hd is-2">${PR_COLS.map((c,j)=>{ const i=j+1, lab=j===0?'Task<i>Line item</i>':j===PR_COLS.length-1?'Price<i>Cost</i>':`${c.h}${c.s?`<i>${c.s}</i>`:''}`;
+    ${P.show==='look'?lookTbl:`<div class="pr" id="prT">${P.show!=='need'&&groups.length>1?`<nav class="pr-jb" aria-label="Jump to a group">${groups.map(([g,xs],gi)=>`<button type="button" data-g="${gi}" onclick="prJump(${gi})">${esc(g)}<i>${xs.length}</i></button>`).join('')}</nav>`:''}<div class="pr-hd${prTasksOnly()?'':' is-2'}">${PR_COLS.map((c,j)=>{ const i=j+1, one=prTasksOnly(), lab=j===0?(one?'Task':'Task<i>Line item</i>'):j===PR_COLS.length-1?(one?'Price':'Price<i>Cost</i>'):`${c.h}${c.s&&!one?`<i>${c.s}</i>`:''}`;
         let k=i-1, gap=[]; while(k>=1&&P.hide.has(k)){ gap.unshift(k); k--; }
         return `<span class="pr-hc${j===PR_COLS.length-1?' m':''}">${gap.length?`<button type="button" class="pr-hgap" title="Show ${gap.map(g=>PR_COLS[g-1].n).join(', ')}" aria-label="Show hidden columns" onclick="prShowCols([${gap}])">‹›</button>`:''}${lab}<button type="button" class="pr-hx" aria-label="${esc(c.n)} column options" onclick="prHm(event,${i})"><svg viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3"/></svg></button></span>`; }).join('')}</div>
       ${P.show==='need'?NEED.html:`
       ${P.show==='add'?'':nsRows}
-      ${groups.length?groups.map(([g,xs],gi)=>`<div class="pr-g" id="prg-${gi}">${esc(g)}<span>${xs.length} tasks</span></div>${xs.map(row).join('')}`).join(''):(nsRows?'':'<div class="pr-more">No tasks match.</div>')}`}
-    </div>`}</div>`;
-  prCols(); prJbSync();
+      ${groups.length?groups.map(([g,xs],gi)=>`<div class="pr-g${gi===0&&!(P.show!=='add'&&nsRows)?' is-first':''}" id="prg-${gi}">${esc(g)}<span>${xs.length} tasks</span></div>${xs.map(row).join('')}`).join(''):(nsRows?'':'<div class="pr-more">No tasks match.</div>')}`}
+    </div>`}</div></div>`;
+  prTb(); prCols(); prJbSync();
 }
 /* Columns, like a spreadsheet: any but Task and Price can be hidden. The table also drops some on its own as it narrows. */
 const PR_COLS=[{n:'Task',min:150,w:'minmax(150px,1.6fr)'},{n:'Cost type',h:'Cost type',min:96,w:'96px'},{n:'Unit',h:'Unit',min:40,w:'40px'},{n:'Default qty',h:'Default qty',min:84,w:'84px'},
@@ -61547,6 +61940,8 @@ const PR_COLS=[{n:'Task',min:150,w:'minmax(150px,1.6fr)'},{n:'Cost type',h:'Cost
   {n:'Performed by',h:'Performed by',min:112,w:'minmax(112px,.75fr)'},{n:'Duration',h:'Duration',min:132,w:'132px'},{n:'Price · Cost',min:128,w:'minmax(128px,1fr)'}];
 /* When the table is too narrow for every column, these go first. */
 const PR_DROP=[4,9,3,2,7,6,8,5];
+/* Cost type and Default qty belong to line items, so Tasks only leaves them out. */
+const prTasksOnly=()=>L.pr.rows==='tasks'&&L.pr.show!=='need';
 function prHide(i,on){ const H=L.pr.hide; on?H.add(i):H.delete(i); renderPricing(BOOKS.find(x=>x.id===L.book),$('vBook')); }
 function prShowCols(xs){ xs.forEach(i=>L.pr.hide.delete(i)); renderPricing(BOOKS.find(x=>x.id===L.book),$('vBook')); }
 function prHmClose(){ document.querySelectorAll('.pr-hm').forEach(m=>m.remove()); document.querySelectorAll('.pr-hc.is-menu').forEach(c=>c.classList.remove('is-menu')); }
@@ -61560,11 +61955,12 @@ function prHm(ev,i){ ev.stopPropagation(); const open=document.querySelector('.p
 document.addEventListener('click',e=>{ if(!e.target.closest('.pr-hm')) prHmClose(); });
 document.addEventListener('scroll',e=>{ if(!(e.target.closest&&e.target.closest('.pr-hm'))) prHmClose(); },true);
 function prShowAll(){ L.pr.hide.clear(); renderPricing(BOOKS.find(x=>x.id===L.book),$('vBook')); }
+function prTb(){ const b=document.querySelector('.pr-box'), t=b&&b.querySelector('.pr-tools'); if(!t) return; const set=()=>b.style.setProperty('--pr-tb',t.offsetHeight+'px'); set(); new ResizeObserver(set).observe(t); }
 function prCols(){
   const t=$('prT'), st=document.getElementById('prColsCss')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'prColsCss'}));
   if(!t){ st.textContent=''; return; }
   if(t.__ro!==true){ t.__ro=true; let lw=t.clientWidth; new ResizeObserver(()=>{ if(Math.abs(t.clientWidth-lw)>4){ lw=t.clientWidth; prCols(); } }).observe(t); }
-  const W=t.clientWidth-28, off=new Set(L.pr.hide), fits=()=>{ const on=PR_COLS.map((c,j)=>j+1).filter(i=>!off.has(i)); return on.reduce((a,i)=>a+PR_COLS[i-1].min,0)+10*(on.length-1)<=W; };
+  const W=t.clientWidth-28, off=new Set([...L.pr.hide,...(prTasksOnly()?[2,4]:[])]), fits=()=>{ const on=PR_COLS.map((c,j)=>j+1).filter(i=>!off.has(i)); return on.reduce((a,i)=>a+PR_COLS[i-1].min,0)+10*(on.length-1)<=W; };
   for(const i of PR_DROP){ if(fits()) break; off.add(i); }
   const on=PR_COLS.map((c,j)=>j+1).filter(i=>!off.has(i)), cs=on.length>=8?3:on.length>=6?2:1;
   const cell=i=>`#prT .pr-hd>:nth-child(${i}),#prT .pr-r:not(.is-need)>:nth-child(${i}),#prT .pli-r>:nth-child(${i})`;
@@ -61574,19 +61970,30 @@ ${off.size?[...off].map(i=>cell(i)).join(',')+'{display:none!important}':''}
 }
 window.addEventListener('resize',()=>prCols());
 function prAdd(key){ const b=BOOKS.find(x=>x.id===L.book), a=bookData(b).tasks[key], t=TASKS.find(x=>x.key===key); a.inBook=true; a.answered=false; markEdited(b); syncChk(b); renderPricing(b,$('vBook')); toast(`${t.verb} ${t.n.noun.toLowerCase()} added. Set its price when you’re ready.`); }
-function prJump(i){ const g=$('prg-'+i), t=$('prT'); if(!g||!t) return; const off=(t.querySelector('.pr-jb')?.offsetHeight||0)+(t.querySelector('.pr-hd')?.offsetHeight||0);
-  const sc=(function f(e){ for(e=e.parentElement;e;e=e.parentElement){ const o=getComputedStyle(e).overflowY; if((o==='auto'||o==='scroll')&&e.scrollHeight>e.clientHeight) return e; } return document.scrollingElement; })(t);
-  const top=g.getBoundingClientRect().top-(sc===document.scrollingElement?0:sc.getBoundingClientRect().top)+sc.scrollTop-off+1; sc.scrollTo({top}); }
+const prScroller=t=>{ for(let e=t.parentElement;e;e=e.parentElement){ const o=getComputedStyle(e).overflowY; if((o==='auto'||o==='scroll')&&e.scrollHeight>e.clientHeight) return e; } return document.scrollingElement; };
+/* Where the rows start: the bottom edge of everything pinned (toolbar, tabs, column header). */
+const prPinned=t=>(document.querySelector('.pr-tools')?.offsetHeight||0)+(t.querySelector('.pr-jb')?.offsetHeight||0)+(t.querySelector('.pr-hd')?.offsetHeight||0);
+const prScTop=sc=>sc===document.scrollingElement?0:sc.getBoundingClientRect().top;
+/* Lands on the group's first task; the tab is its heading. */
+function prJump(i){ const g=$('prg-'+i), t=$('prT'); if(!g||!t) return; const sc=prScroller(t); sc.scrollTo({top:g.getBoundingClientRect().bottom-prScTop(sc)+sc.scrollTop-prPinned(t)}); prJbSync(); }
 function prJbSync(){ const t=$('prT'), jb=t&&t.querySelector('.pr-jb'); if(!jb) return; const y=jb.getBoundingClientRect().bottom+(t.querySelector('.pr-hd')?.offsetHeight||0)+2; let cur=0;
   t.querySelectorAll('.pr-g[id^="prg-"]').forEach(g=>{ if(g.getBoundingClientRect().top<=y) cur=+g.id.slice(4); });
   jb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.g===cur)); const on=jb.querySelector('.on'); if(on&&(on.offsetLeft<jb.scrollLeft||on.offsetLeft+on.offsetWidth>jb.scrollLeft+jb.clientWidth)) jb.scrollLeft=on.offsetLeft-12; }
 document.addEventListener('scroll',()=>prJbSync(),true);
-function prSet(k,v){ L.pr[k]=v; renderPricing(BOOKS.find(x=>x.id===L.book),$('vBook')); }
+/* The toolbar is in reach anywhere in the book: switching rows keeps the task you were on; a new filter or grouping starts at the top. */
+function prSet(k,v){ const t0=$('prT'), sc=t0&&prScroller(t0), y0=sc&&prScTop(sc)+prPinned(t0), was=sc?sc.scrollTop:0, deep=sc&&t0.getBoundingClientRect().top<prScTop(sc)+(document.querySelector('.pr-tools')?.offsetHeight||0)-1;
+  const at=deep&&[...t0.querySelectorAll('.pr-r[data-k]')].find(r=>r.getBoundingClientRect().bottom>y0+4), key=at&&at.dataset.k;
+  if(L.pr.sku&&((k==='rows'&&v==='tasks')||(k==='show'&&v==='need'))) closeSide();
+  L.pr[k]=v; renderPricing(BOOKS.find(x=>x.id===L.book),$('vBook')); if(!deep) return;
+  const t=$('prT'); if(!t) return; const s2=prScroller(t), r=k==='rows'&&key&&[...t.querySelectorAll('.pr-r[data-k]')].find(x=>x.dataset.k===key);
+  s2.scrollTop=was; s2.scrollTop+= r ? r.getBoundingClientRect().top-prScTop(s2)-prPinned(t) : document.querySelector('.pr-box').getBoundingClientRect().top-prScTop(s2); prJbSync(); }
 function prKeep(){ const pos=$('prQ').selectionStart; prSet('q',L.pr.q); const i=$('prQ'); i.focus(); i.setSelectionRange(pos,pos); }
 function prOpen(key){
-  L.pr.key=key; document.querySelectorAll('.pr-r.is-sel').forEach(e=>e.classList.remove('is-sel'));
+  L.pr.sku=null; skuMark(); L.pr.key=key; document.querySelectorAll('.pr-r.is-sel').forEach(e=>e.classList.remove('is-sel'));
   const r=document.querySelector(`.pr-r[data-k="${key}"]`); if(r){ r.classList.add('is-sel'); r.scrollIntoView({block:'nearest'}); }
   renderPrPanel(); openPane();
+  /* The panel narrows the table and can wrap the toolbar; keep the row in view once it has. */
+  setTimeout(()=>{ const b=document.querySelector('.pr-box'), t=b&&b.querySelector('.pr-tools'), x=document.querySelector('.pr-r.is-sel'); if(t&&x){ b.style.setProperty('--pr-tb',t.offsetHeight+'px'); x.scrollIntoView({block:'nearest'}); } },80);
 }
 
 /* ── The task panel: Task (shared) → Option (this verb) → line items ── */
@@ -63879,7 +64286,7 @@ const SCREENS = [
   { t:'Groups and their measurements', go: async w => { await wizard(w); await tab(w, 'groups'); try{ w.grpOpen(w.eval("grpData(BOOKS.find(b=>b.id===L.book)).find(g=>g.name==='Kitchen').id")); }catch(e){} await z(300); },
     what:'The rooms and areas a scope is built from: <b>each group’s items, and the measurements their quantities come from</b>.',
     src:['Live template editor · groups', '~Not in the design reference'] },
-  { t:'Pricing, with line items', go: async w => { await wizard(w); w.eval("L.pr.show='all'"); await tab(w, 'pricing');
+  { t:'Pricing, with line items', go: async w => { await wizard(w); w.eval("L.pr.rows='all'; L.pr.show='all'"); await tab(w, 'pricing');
       const ks = [...w.document.querySelectorAll('.pr-r[data-k]')].map(r => r.dataset.k).filter(k => !k.startsWith('ns:'));
       const pr = ks.filter(k => { try{ return w.eval(`eff(BOOKS.find(b=>b.id===L.book), TASKS.find(t=>t.key==='${k}')).answered`); }catch(e){ return false; } });
       (pr.length ? pr : ks).slice(0, 2).forEach(k => w.eval(`L.pr.exp.add('${k}')`)); await tab(w, 'pricing'); },
