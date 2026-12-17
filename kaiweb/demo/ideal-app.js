@@ -127,7 +127,7 @@ const S = {
   pv: 'labor', pvPrev: 'labor', pvAuto: false, wasShop: true, pvOpen: new Set(), pvShut: new Set(), pvFind: false, pvQ: '',   // the left panel: all | labor | materials; demo: opens on Labor and keeps whatever you pick
   sel: {kind: 'room', room: 'all'},   // Shop opens on All materials · every product type. need | type | room ('all' = every room) | dept (a department's items stacked, like a room)
   q: '', chips: new Set(), sort: 'rec',
-  detail: null, detailImg: 0, detailFor: null,   // detailFor: the need a room-view sheet is for
+  detail: null, detailImg: 0, detailFor: null, detailSh: null,   // detailSh: the shared item it was opened from · detailFor: the need a room-view sheet is for
   ref: {open: ['plan'], full: false, w: 420, ph: null, prod: null, flash: null, page: null, side: 'right'},   // the side panel: one reference or one page, on the left or the right
   pair: null,               // two pages side by side without the shelf, in pane order
   ack: new Set(), excl: {},
@@ -156,7 +156,7 @@ const S = {
   dQty: null,               // the product sheet's count before Add
   dSup: null,               // the product sheet's store before Add (a pick changes store at once)
   car: {},                  // need id → how far its room-view carousel is scrolled
-  shOpen: new Set(), shShut: new Set(), shAll: new Set(), shMode: {}, shRow: new Set(), shAlt: {}, shDD: null, shQ: {}, shBig: false   // shared products: need id → set no, groups opened / folded, rooms selected, full lists, searches, the set being changed
+  shOpen: new Set(), shShut: new Set(), shAll: new Set(), shSel: null, shQ: {}, shBig: false   // shared products: items opened / folded, full task lists, the product picked and waiting for its tasks {k, sku, sup, off: unticked task ids}, searches, the bigger demo job
 };
 
 /* ── Helpers: needs, quantities, stock ── */
@@ -674,8 +674,7 @@ function pickHtml(needs){
    rooms are listed by name, each with its own task and amount. */
 const LINK = '<svg class="ic-link" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.6 9.4a2.6 2.6 0 0 0 3.7 0l2.3-2.3a2.6 2.6 0 0 0-3.7-3.7l-.9.9M9.4 6.6a2.6 2.6 0 0 0-3.7 0L3.4 8.9a2.6 2.6 0 0 0 3.7 3.7l.9-.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 const shKey = n => `${n.cat}|${optShort(n).toLowerCase().replace(/s$/, '')}`;
-let SH_G = null, SH_ALL = false, SH_PER = false;   // SH_PER: drawing a shared item's "Choose per task" shelves   // SH_ALL: drawing the every-room page, where shared items are chosen in their own section
-const SH_L = 'ABCDEFGH';
+let SH_G = null, SH_ALL = false;   // SH_ALL: drawing the every-room page, where shared items are chosen in their own section
 /* Demo, "Bigger job": copies each room of a shared item into Units 2–4, so an item covers 12–16 rooms.
    Only this section grows; the left panel and totals stay the six-room job. */
 const SH_UNITS = ['Unit 2', 'Unit 3', 'Unit 4'], SH_SYN = {};
@@ -715,10 +714,6 @@ function shareHtml(){
     ${G.map(shGroupHtml).join('')}</div>`;
 }
 const SH_CAR = open => `<span class="nb-car${open ? ' o' : ''}" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M4.5 3L7.5 6l-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
-const SH_DD = '<svg class="nb-dd-car" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-/* One shared item, opened: a plain list of rooms. Each room shows its product in a dropdown; the
-   dropdown offers the products the other rooms use ("Same as Kitchen and Bathroom") or another one.
-   One button changes every room at once. Rooms that are missing it get one button to catch up. */
 /* A shared item whose recommendations are still loading: everything the scope already knows (name, tasks,
    rooms) is there; only the product, the price and the shelf are placeholders. The first item shows its shelf. */
 const SK = (w, h) => `<i class="sk" style="width:${w};height:${h || 10}px"></i>`;
@@ -729,10 +724,12 @@ function shLoadHtml(g){
   const hd = `<header class="shg-hd"><span class="shg-th sk-b"></span><span class="shg-t"><b>${esc(CAT_INFO[g.cat].label)}</b><span class="shg-opt">${cur ? '<i class="pk-spin" aria-hidden="true"></i>Loading recommendations' : SK('190px')}</span></span>
       <span class="shg-where">${LINK}<b>${N} tasks</b>${chips}</span><span class="shg-amt">${SK('74px', 14)}</span><span class="nb-car" aria-hidden="true"></span></header>`;
   if(!open) return `<section class="shg shut pkw-g${cur ? ' cur' : ''}" data-shk="${k}">${hd}</section>`;
-  const names = g.ns.slice(0, g.ns.length <= LIM + 1 ? N : LIM).map(n => `${shTk(n)} <i>(${qtyText(n.cat, n.qty)})</i>`).join(', ') + (N > LIM + 1 ? ` and ${N - LIM} more` : '');
   const card = `<div class="skc"><span class="skc-im sk-b"></span><span class="skc-tx">${SK('42%', 8)}${SK('88%')}${SK('60%')}${SK('46%', 14)}</span></div>`;
-  return `<section class="shg pkw-g${cur ? ' cur' : ''}" data-shk="${k}">${hd}<div class="shg-bd3"><div class="sh-top"><div class="sh-for"><b>For ${N} tasks:</b> ${names}</div></div>
-      <div class="sk-shelf" aria-hidden="true">${card.repeat(5)}</div></div></section>`;
+  const rows = g.ns.slice(0, N <= LIM + 1 ? N : LIM).map(n => `<div class="shk-r"><span class="shk-th sk-b"></span><span class="shk-t"><b>${shTk(n)}</b><span>${qtyText(n.cat, n.qty)}</span></span><span class="shk-p">${SK('54px', 12)}</span></div>`).join('');
+  return `<section class="shg pkw-g${cur ? ' cur' : ''}" data-shk="${k}">${hd}<div class="shg-bd3">
+      <div class="shg-ak"><b>Choose a product</b></div>
+      <div class="sk-shelf" aria-hidden="true">${card.repeat(5)}</div>
+      <div class="shk"><div class="shk-hd"><span class="shk-ti"><b>${N} tasks</b><span>Kai is finding products for these</span></span></div><div class="shk-l">${rows}</div></div></div></section>`;
 }
 function shGroupHtml(g){
   if(!pkSecReady(g.ns.filter(n => !n.syn))) return shLoadHtml(g);
@@ -748,58 +745,77 @@ function shGroupHtml(g){
       <span class="shg-where">${LINK}<b>${N} tasks</b>${chips}</span>
       ${status}<span class="shg-amt"><b class="num">${tot ? money(tot) : '—'}</b></span>${SH_CAR(open)}</header>`;
   if(!open) return `<section class="shg shut" data-shk="${k}">${hd}</section>`;
-  /* Like KaiWeb's Common products: by default every task here gets one product, picked from the shelf below.
-     "Choose per task" swaps the shelf for each task's own shelf, the same as on its room's page. */
-  const per = S.shMode[g.k] ? S.shMode[g.k] === 'per' : used.length > 1, ref = (g.ns.find(n => !n.syn) || g.ns[0]).id;
-  const tasks = g.ns.map(n => `<span class="sht2${n.pick ? '' : ' none'}">${n.syn ? shTk(n) : `<button type="button" class="link" data-act="task-open" data-id="${n.id}" title="Open this task">${shTk(n)}</button>`} <i>(${qtyText(n.cat, n.qty)})</i></span>`);
-  const LIM = 6, all = g.ns.length <= LIM + 1 || S.shAll.has(g.k);
-  const forLine = `<div class="sh-for"><b>For ${N} tasks:</b> ${(all ? tasks : tasks.slice(0, LIM)).join(', ')}${all ? '' : ` <button type="button" class="link" data-act="sh-all" data-k="${k}">and ${N - LIM} more</button>`}${all && S.shAll.has(g.k) ? ` <button type="button" class="link" data-act="sh-all" data-k="${k}">Show fewer</button>` : ''}</div>`;
-  const mode = `<div class="sh-mode" role="group" aria-label="How to choose"><button type="button" class="${per ? '' : 'on'}" data-act="sh-per" data-k="${k}" data-v="0" aria-pressed="${!per}">One product for all</button><button type="button" class="${per ? 'on' : ''}" data-act="sh-per" data-k="${k}" data-v="1" aria-pressed="${per}">Choose per task</button></div>`;
-  let body;
-  if(per){
-    /* One compact row per task: what it has, its price, and Change. Change opens that task's shelf under its row. */
-    const row = n => { const q = n.pick && CATALOG[n.pick], on = S.shRow.has(n.id);
-      const nm = n.syn ? `<span class="shr-nm shr-tk"><b>${esc(n.task)}</b><span>${shRm(n)}</span></span>` : `<button type="button" class="shr-nm shr-tk" data-act="task-open" data-id="${n.id}" title="Open this task"><b>${esc(n.task)}</b><span>${shRm(n)}</span></button>`;
-      const shelf = on && !n.syn ? (SH_PER = true, needBlock(n)) : ''; SH_PER = false;
-      return `<div class="shpr${on ? ' on' : ''}"><div class="shr">${nm}<span class="shr-q">${qtyText(n.cat, n.qty)}</span>
-        <span class="shpr-p${q ? '' : ' none'}">${q ? `<img src="${ART.product(q)}" alt="">${esc(shortName(q))}` : 'No product yet'}</span>
-        <b class="num shr-p">${q ? money(needTotal(n)) : '—'}</b>
-        ${n.syn ? '<span class="shpr-demo">Demo copy</span>' : `<button type="button" class="btn ${q ? 'ghost' : 'pri'} sm" data-act="sh-row" data-id="${n.id}" aria-expanded="${on}">${on ? 'Done' : q ? 'Change' : 'Choose'}</button>`}</div>${shelf}</div>`; };
-    body = `<div class="sh-per">${g.ns.map(row).join('')}</div>`;
-  } else {
-    const forAll = c => g.ns.reduce((a, n) => a + buy(c, n.qty, prefOffer(c, n)).total, 0), base = p ? forAll(p) : 0;
-    const gap = p ? g.ns.filter(n => !n.pick && fitsNeed(p, n)) : [];
-    const note = used.length > 1 ? `<div class="sh-note">These tasks are on ${used.length} different products now. Choosing one below puts all ${N} on it.</div>` : '';
-    const chosen = p ? `<div class="nb-pick shp-pick"><div class="im" data-act="detail" data-sku="${p.sku}" data-id="${ref}"><img src="${ART.product(p)}" alt="${esc(p.name)}"><span class="nb-tags"><span class="tag ink">Chosen</span>${isTpl(p.sku, g.ns) ? '<span class="tag acc">Template pick</span>' : ''}</span></div>
-        <div class="tx"><span class="brand">${esc(p.brand)}</span><b class="nm" data-act="detail" data-sku="${p.sku}" data-id="${ref}">${esc(p.name)}</b>
-          <span class="ln"><b class="num">${money(base)}</b> for all ${N} tasks</span>
-          ${gap.length ? `<button type="button" class="btn pri sm" data-act="sh-fill" data-k="${k}" data-sku="${p.sku}">Add to the ${gap.length === 1 ? 'task' : `${gap.length} tasks`} without one</button>` : ''}</div></div>` : '';
-    const q = (S.shQ[g.k] || '').trim().toLowerCase(), hit = c => !q || (c.brand + ' ' + c.name).toLowerCase().includes(q);   // search: every product of this type, not just the best 16
-    const list = BY_CAT[g.cat].filter(c => sold(c) && !(p && c.sku === p.sku) && g.ns.every(n => fitsNeed(c, n)) && hit(c)).sort((a, b) => score(b, g.ns) - score(a, g.ns)).slice(0, q ? 99 : 16);
-    const card = c => { const t = forAll(c);
-      return `<article class="nb-alt" data-act="detail" data-sku="${c.sku}" data-id="${ref}"><div class="im" data-act="detail" data-sku="${c.sku}" data-id="${ref}"><img src="${ART.product(c)}" alt="" loading="lazy"><span class="nb-alt-tags">${isTpl(c.sku, g.ns) ? '<span class="tag acc">Template pick</span>' : c.std ? '<span class="tag ink">Team standard</span>' : ''}</span></div>
-        <span class="brand">${esc(c.brand)}</span><span class="nm" title="${esc(c.name)}">${esc(c.name)}</span><span class="ln">${altLnHtml({total: t}, t - base, !!p)}</span>
-        <span class="acts"><button type="button" class="btn ${p ? 'ghost' : 'pri'} sm" data-act="sh-use" data-k="${k}" data-to="*" data-sku="${c.sku}">Choose for all ${N}</button></span></article>`; };
-    body = `${note}<div class="shg-ak"><b>${p ? 'Change it for all' : 'Choose one for all'}</b><label class="sh-srch">${IC.search}<input type="search" class="sh-q" data-k="${k}" value="${esc(S.shQ[g.k] || '')}" placeholder="Search ${esc(CAT_INFO[g.cat].label.toLowerCase())}" aria-label="Search ${esc(CAT_INFO[g.cat].label.toLowerCase())}"></label>
+  /* Product first, then its tasks. The shelf is always here; selecting a product asks, right under it, which
+     tasks get it: all of them (the default, one more click) or any you tick. Until then the same place
+     lists the tasks and what each one has now. */
+  const sel = shSelOf(g), ref = (g.ns.find(n => !n.syn) || g.ns[0]).id, q = (S.shQ[g.k] || '').trim();
+  const fitN = c => g.ns.filter(n => fitsNeed(c, n)).length, usedN = c => (used.find(u => u.sku === c.sku) || {ns: []}).ns.length;
+  // what's in use comes first, then the best matches; a search looks through every product of this type
+  const list = BY_CAT[g.cat].filter(c => (usedN(c) || (sold(c) && fitN(c))) && srchHit(c, q))
+    .sort((a, b) => usedN(b) - usedN(a) || fitN(b) - fitN(a) || score(b, g.ns) - score(a, g.ns)).slice(0, q ? 99 : 16);
+  const card = c => { const u = usedN(c), on = !!sel && sel.sku === c.sku, f = fitN(c), full = u === N;
+    return `<article class="nb-alt shc${on ? ' sel' : u ? ' use' : ''}" data-act="detail" data-sku="${c.sku}" data-id="${ref}"><div class="im" data-act="detail" data-sku="${c.sku}" data-id="${ref}"><img src="${ART.product(c)}" alt="" loading="lazy"><span class="nb-alt-tags">${u ? `<span class="tag ink">${full ? `On ${allTk(N)}` : `On ${u} of ${N} tasks`}</span>` : ''}${isTpl(c.sku, g.ns) ? '<span class="tag acc">Template pick</span>' : c.std && !u ? '<span class="tag ink">Team standard</span>' : ''}</span></div>
+        <span class="brand">${esc(c.brand)}</span><span class="nm" title="${esc(c.name)}">${esc(c.name)}</span><span class="ln"><b class="num">${money(prefOffer(c, g.ns[0]).price)}</b> <span>${perUnit(c) === 'each' ? 'each' : `/ ${perUnit(c)}`}</span></span>
+        ${f < N ? `<span class="nb-alt-more td-part">Fits ${f} of ${N} tasks</span>` : ''}
+        <span class="acts">${full ? '<span class="shc-in">✓ In use</span>' : `<button type="button" class="btn ${on ? 'ink' : p ? 'ghost' : 'pri'} sm" data-act="sh-sel" data-k="${k}" data-sku="${c.sku}" aria-pressed="${on}">${on ? '✓ Selected' : 'Select'}</button>`}</span></article>`; };
+  return `<section class="shg" data-shk="${k}">${hd}
+    <div class="shg-bd3"><div class="shg-ak"><b>Choose a product</b>${srchBox(g.k, g.cat)}
         <button type="button" class="link" data-act="sel-type" data-cat="${g.cat}">View all ${BY_CAT[g.cat].filter(sold).length} →</button>
         <span class="rcar-n" aria-live="polite"></span><button type="button" class="rcar-b" data-act="car" data-d="-1" aria-label="Previous products">‹</button><button type="button" class="rcar-b" data-act="car" data-d="1" aria-label="Next products">›</button></div>
-      <div class="nb-bd shp-bd${p ? '' : ' none'}">${chosen}<div class="rcar" data-car="sh-${k}"><div class="rcar-track" role="list">${list.length ? list.map(card).join('') : `<div class="sh-none">No ${esc(CAT_INFO[g.cat].label.toLowerCase())} match “${esc(S.shQ[g.k])}”. <button type="button" class="link" data-act="sh-qx" data-k="${k}">Clear search</button></div>`}</div></div></div>`;
+      <div class="rcar" data-car="sh-${k}"><div class="rcar-track" role="list">${list.length ? list.map(card).join('') : srchNone(g.k, g.cat)}</div></div>
+      ${shTasksHtml(g, sel)}</div></section>`;
+}
+const allTk = n => n === 2 ? 'both tasks' : `all ${n} tasks`;
+const shSelOf = g => S.shSel && S.shSel.k === g.k ? S.shSel : null;
+const shWhy = (p, n) => hasSku(n, p.sku) ? 'Already has it' : !fitsNeed(p, n) ? `Doesn’t fit the ${n.fit}″ opening` : '';   // why a task can't be ticked
+const shOffer = (p, n, sup) => (sup && p.offers.find(o => o.sup === sup)) || prefOffer(p, n);
+const shTicked = (g, x) => g.ns.filter(n => !shWhy(CATALOG[x.sku], n) && !x.off.has(n.id));
+/* Under the shelf: the item's tasks. With a product selected, each is a tick box. */
+function shTasksHtml(g, x){
+  const N = g.ns.length, k = esc(g.k), LIM = 6;
+  const tx = (n, link, sub) => `<span class="shk-t">${link && !n.syn ? `<button type="button" class="link" data-act="task-open" data-id="${n.id}" title="Open this task">${shTk(n)}</button>` : `<b>${shTk(n)}</b>`}<span>${qtyText(n.cat, n.qty)} · ${sub}</span></span>`;
+  const th = c => `<span class="shk-th${c ? '' : ' none'}">${c ? `<img src="${ART.product(c)}" alt="">` : ''}</span>`;
+  if(!x){
+    const all = N <= LIM + 1 || S.shAll.has(g.k);
+    const row = n => { const c = n.pick && CATALOG[n.pick];
+      return `<div class="shk-r">${th(c)}${tx(n, true, c ? shortName(c) : '<em>No product yet</em>')}<b class="num shk-p">${c ? money(needTotal(n)) : '—'}</b></div>`; };
+    return `<div class="shk"><div class="shk-hd"><span class="shk-ti"><b>${N} tasks</b><span>Select a product above, then choose which tasks get it</span></span></div>
+      <div class="shk-l">${(all ? g.ns : g.ns.slice(0, LIM)).map(row).join('')}</div>
+      ${N > LIM + 1 ? `<button type="button" class="link shk-more" data-act="sh-all" data-k="${k}">${all ? 'Show fewer' : `Show all ${N} tasks`}</button>` : ''}</div>`;
   }
-  return `<section class="shg" data-shk="${k}">${hd}
-    <div class="shg-bd3"><div class="sh-top">${forLine}${mode}</div>${body}</div></section>`;
+  const p = CATALOG[x.sku], can = g.ns.filter(n => !shWhy(p, n)), on = shTicked(g, x), m = on.length, had = can.length < N;
+  const cost = n => buy(p, n.qty, shOffer(p, n, x.sup)).total, was = n => n.pick ? buy(CATALOG[n.pick], n.qty, offerOf(n, CATALOG[n.pick])).total : 0;
+  const tot = on.reduce((a, n) => a + cost(n), 0), d = tot - on.reduce((a, n) => a + was(n), 0), swaps = on.some(n => n.pick);
+  const row = n => { const why = shWhy(p, n), c = n.pick && CATALOG[n.pick], t = !why && !x.off.has(n.id), dd = cost(n) - was(n);
+    return `<label class="shk-r${why ? ' no' : t ? ' on' : ''}"><input type="checkbox" data-act="sh-tk" data-id="${n.id}"${t ? ' checked' : ''}${why ? ' disabled' : ''}>${th(t ? p : c)}${tx(n, false, why || (c ? `Now: ${shortName(c)}` : '<em>No product yet</em>'))}
+      <span class="shk-p">${t ? `<b class="num">${money(cost(n))}</b>${c && Math.abs(dd) >= 1 ? `<span>${money0(Math.abs(dd))} ${dd > 0 ? 'more' : 'less'}</span>` : ''}${overFor(p, n) ? '<span class="tag warn">Over allowance</span>' : ''}` : c ? `<b class="num">${money(needTotal(n))}</b>` : '—'}</span></label>`; };
+  const go = !m ? 'Tick a task first' : m === N ? `Use for ${allTk(N)}` : had && m === can.length ? `Use for the other ${m === 1 ? 'task' : `${m} tasks`}` : `Use for ${m} ${m === 1 ? 'task' : 'tasks'}`;
+  return `<div class="shk ask" role="group" aria-label="Which tasks get it?"><div class="shk-hd"><span class="shk-th"><img src="${ART.product(p)}" alt=""></span>
+      <span class="shk-ti"><b>Which tasks get it?</b><span>${shortName(p)}</span></span>
+      ${m ? `<span class="shk-tot"><b class="num">${money(tot)}</b>${swaps && Math.abs(d) >= 1 ? `<span>${money0(Math.abs(d))} ${d > 0 ? 'more' : 'less'} than now</span>` : ''}</span>` : ''}
+      <span class="shk-go"><button type="button" class="btn ghost" data-act="sh-no">Cancel</button><button type="button" class="btn pri" data-act="sh-ok"${m ? '' : ' disabled'}>${go}</button></span></div>
+    ${can.length > 1 ? `<label class="shk-all"><input type="checkbox" data-act="sh-tka"${m === can.length ? ' checked' : ''}${m && m < can.length ? ' data-some="1"' : ''}><b>Select all</b><span>${m} of ${can.length} selected</span></label>` : ''}
+    <div class="shk-l">${g.ns.map(row).join('')}</div></div>`;
 }
-function shUse(k, to, sku){
-  const g = shGroups().find(x => x.k === k); if(!g) return;
-  const top = shUsed(g)[0], main = g.ns.filter(n => !n.pick || !top || n.pick === top.sku);   // 'main': every task on the chosen product, plus those without one
-  const ns = (to === 'main' ? main : to === '*' ? g.ns : g.ns.filter(n => n.id === to)).filter(n => fitsNeed(CATALOG[sku], n)), undo = setAllTo(sku, ns);
-  S.shAlt[k] = null; S.tkRank.clear(), S.youSet = null; render();
-  toast(`${esc(shortName(CATALOG[sku]))} for ${shTasksTxt(ns)}.`, () => { undo(); render(); });
+// After a product is selected, bring its tasks into view without pushing the products off the top.
+function shShow(k){
+  const el = document.querySelector(`.shg[data-shk="${CSS.escape(k)}"]`), w = el && el.closest('.work-main'); if(!el) return;
+  const a = el.querySelector('.shk').getBoundingClientRect(), c = el.querySelector('.rcar').getBoundingClientRect(), b = w.getBoundingClientRect();
+  const bar = w.querySelector('.shop-bar'), hd = w.querySelector('.rm-stick') || w.querySelector('.shp > .rm-hd'), low = bar ? bar.getBoundingClientRect().top : b.bottom, top = b.top + (hd ? hd.offsetHeight : 0) + 12;
+  const dy = Math.min(a.bottom + 16 - low, c.top - top);
+  if(dy > 0) w.scrollBy({top: dy, behavior: 'smooth'});
 }
-function shSetOne(k, id, sku){
-  const g = shGroups().find(x => x.k === k), n = g && g.ns.find(m => m.id === id); if(!n) return;
-  S.shDD = null; if(n.pick === sku){ renderWork(); return; }
-  const undo = setAllTo(sku, [n]); render();
-  toast(`${shTk(n)} now uses ${esc(shortName(CATALOG[sku])).replace(/\.$/, '')}.`, () => { undo(); render(); });
+function shSelect(k, sku, sup){
+  S.shSel = S.shSel && S.shSel.k === k && S.shSel.sku === sku && !sup ? null : {k, sku, sup: sup || null, off: new Set()};
+  S.shShut.delete(k); S.shOpen.add(k); S.detail = null; S.detailFor = null; S.detailSh = null; S.dSup = null; S.dQty = null;
+  renderWork(); if(S.shSel) shShow(k);
+}
+function shApply(){
+  const x = S.shSel, g = x && shGroups().find(y => y.k === x.k); if(!g) return;
+  const p = CATALOG[x.sku], ns = shTicked(g, x); if(!ns.length) return;
+  const undo = setAllTo(x.sku, ns); if(x.sup) ns.forEach(n => { S.offer[n.id] = x.sup; });
+  S.shSel = null; S.shQ[g.k] = ''; S.car['sh-' + g.k] = 0; S.tkRank.clear(); S.youSet = null; render();
+  toast(`${shortName(p)} for ${ns.length === g.ns.length ? allTk(ns.length) : shTasksTxt(ns)}.`, () => { undo(); render(); });
 }
 /* ═════════════ SHOP: the room view ═════════════
    Every shelf in a room, stacked: the room's look at the top, then one row per
@@ -854,6 +870,10 @@ function overFor(c, n){
   return !!aw && tkMat(tA) - needTotal(n) + buy(c, n.qty, prefOffer(c, n)).total - aw > .5;
 }
 const rankKey = (c, ns) => (ns.some(n => fitsNeed(c, n)) ? (ns.some(n => fitsNeed(c, n) && overFor(c, n)) ? 1 : 0) : 2);   // 0 fine · 1 over allowance · 2 doesn't fit
+// Every product row has its own search. k: a shared item's key, or 'n:' + a task's id. All typed words must match.
+const srchHit = (c, v) => { const t = (c.brand + ' ' + c.name).toLowerCase(); return (v || '').toLowerCase().split(/\s+/).every(w => t.includes(w)); };
+const srchBox = (k, cat) => { const l = `Search ${esc(CAT_INFO[cat].label.toLowerCase())}`; return `<label class="sh-srch">${IC.search}<input type="search" class="sh-q" data-k="${esc(k)}" value="${esc(S.shQ[k] || '')}" placeholder="${l}" aria-label="${l}"></label>`; };
+const srchNone = (k, cat, p) => `<div class="sh-none">${p && srchHit(p, S.shQ[k]) ? `Only the one you have, ${shortName(p)}, matches` : `No ${esc(CAT_INFO[cat].label.toLowerCase())} match`} “${esc(S.shQ[k].trim())}”. <button type="button" class="link" data-act="sh-qx" data-k="${esc(k)}">Clear search</button></div>`;
 function roomAlts(n){
   return BY_CAT[n.cat].filter(c => c.sku !== n.pick && !(n.more || []).some(x => x.pick === c.sku) && fitsNeed(c, n) && sold(c))
     .sort((a, b) => (rankKey(a, [n]) - rankKey(b, [n])) || (fitCount(b, [n]) - fitCount(a, [n])) || ((b.mood ? 1 : 0) - (a.mood ? 1 : 0)) || (score(b, [n]) - score(a, [n])));
@@ -979,11 +999,11 @@ function flashPick(id){
   const r = el.getBoundingClientRect(); if(r.top < 90 || r.bottom > innerHeight) el.scrollIntoView({block: 'nearest', behavior: 'smooth'});
 }
 function needBlock(n, inTask){
-  if(!SH_ALL && !SH_PER && shLinked(n)) return shLineHtml(n);
+  if(!SH_ALL && shLinked(n)) return shLineHtml(n);
   if(SH_ALL && shLinked(n)) return `<div class="nb-shref">${LINK}<span><b>${verbObj(n)}</b> · same product as ${shTasksTxt(shMates(n).filter(m => m !== n))} · chosen in Shared products above</span><button type="button" class="link" data-act="sh-go" data-k="${esc(shOf(n).k)}">See it ↑</button></div>`;
   const p = n.pick && CATALOG[n.pick], all = BY_CAT[n.cat].filter(sold).length, pt = needTotal(n);
   // Every other product that fits, best matches first, in a carousel: no leaving the room.
-  const alts = roomAlts(n);
+  const fits = roomAlts(n), sk = 'n:' + n.id, sq = (S.shQ[sk] || '').trim(), alts = fits.filter(c => srchHit(c, sq));
   const st = (pkChanged(n) ? '<span class="tag chg">Scope changed</span>' : '') + (!p ? '<span class="tag warn">Needs product</span>'
     : n.swap ? '<span class="tag ok">Swapped at pickup</span>' : isOver(n) ? '<span class="tag warn">Needs review</span>' : lateOf(n) ? `<span class="tag err">Arrives ${daysTxt(lateOf(n))} late</span>` : '');
   /* The task's cost against its allowance takes the header's right end, where
@@ -1046,7 +1066,7 @@ function needBlock(n, inTask){
       <span class="acts"><button type="button" class="btn ${p ? 'ghost' : 'pri'} sm qa" data-act="choose" data-sku="${c.sku}" data-id="${n.id}"${kD ? ` data-k="${kD}"` : ''}${p ? ' data-rep="1"' : ''} title="${p ? `Use it instead of ${esc(p.name)}` : 'Add to the list'} · ${b.label}. Click the product for every option."><span class="qa-d">${p ? 'Select' : 'Quick add'}</span><span class="qa-h">${p ? 'Select' : 'Quick add'} – ${b.label}</span></button>${p ? `<button type="button" class="btn ghost sm qa-add" data-act="detail" data-sku="${c.sku}" data-id="${n.id}" title="Add it to this task, beside ${esc(p.name)}. Opens the product.">Add</button>` : ''}</span></article>`;
   };
   /* the carousel's paging sits up in the header, under the allowance, to save a row */
-  const pager = `<div class="rcar-ft" data-act="none"><button type="button" class="link" data-act="sel-need" data-id="${n.id}">View all →</button>
+  const pager = `<div class="rcar-ft" data-act="none">${srchBox(sk, n.cat)}<button type="button" class="link" data-act="sel-need" data-id="${n.id}">View all →</button>
     <span class="rcar-n" aria-live="polite"></span>
     <button type="button" class="rcar-b" data-act="car" data-d="-1" aria-label="Previous products">‹</button><button type="button" class="rcar-b" data-act="car" data-d="1" aria-label="Next products">›</button></div>`;
   /* When the chosen product can't go on the other tasks of this type (a 48″ vanity, a 30″
@@ -1055,6 +1075,7 @@ function needBlock(n, inTask){
   const xSibs = p ? sibs.filter(m => !fitsNeed(p, m)) : [];
   const xAlts = p && xSibs.length && !sibs.some(m => fitsNeed(p, m) && !hasSku(m, p.sku))
     ? BY_CAT[n.cat].filter(c => sold(c) && !fitsNeed(c, n) && xSibs.some(m => fitsNeed(c, m) && !hasSku(m, c.sku))).sort((a, b) => score(b, xSibs) - score(a, xSibs)).slice(0, 4) : [];
+  const xHit = xAlts.filter(c => srchHit(c, sq));
   // the same collection in this task's size (Everdean 30″ ↔ Everdean 48″), so one click sets both
   const line = q => q.name.split(/\s\d/)[0], hue = q => (q.name.split(',')[1] || '').trim();
   const pairOf = c => BY_CAT[n.cat].find(q => sold(q) && fitsNeed(q, n) && line(q) === line(c) && hue(q) === hue(c));
@@ -1077,7 +1098,7 @@ function needBlock(n, inTask){
         <span class="nb-hd-r">${st}${tkAllowHtml(n)}</span>${tkCar(n, true)}</div><div class="nb-row2">${tkWho(n)}${pager}</div></header>`}
     ${notes.length ? `<div class="nb-notes">${notes.join('')}</div>` : ''}${shBandHtml(n)}
     <div class="nb-bd${p ? '' : ' none'}${withMore(n).filter(x => x.pick).length > 1 ? ` np${Math.min(3, withMore(n).filter(x => x.pick).length)}` : ''}">${pick}
-      <div class="rcar" data-car="${n.id}"><div class="rcar-track" role="list">${xAlts.map(altX).join('')}${alts.map(alt).join('')}</div></div></div>
+      <div class="rcar" data-car="${n.id}" data-all="${xAlts.length + fits.length}"><div class="rcar-track" role="list">${xHit.map(altX).join('')}${alts.map(alt).join('')}${sq && !xHit.length && !alts.length ? srchNone(sk, n.cat, p) : ''}</div></div></div>
     ${(() => { /* other tasks of this type, always: before picking, so you can shop once for all of them;
          after, whether the chosen product fits them and can be applied */
       const others = firstPerTask(NEEDS.filter(m => m.cat === n.cat && tkOf(m) !== tkOf(n))); if(!others.length || shOf(n)) return '';   // shared items say so in their band instead
@@ -1264,7 +1285,8 @@ function measHtml(ns, p){
 }
 function detailHtml(needs){
   const p = CATALOG[S.detail]; if(!p) return '';
-  const single = S.sel.kind === 'need' || !!S.detailFor, n0 = needs[0], tgt = single ? needs : inclNeeds();
+  const sh = S.detailSh && shGroups().find(g => g.k === S.detailSh); if(sh) needs = sh.ns;   // from Shared products: about all its tasks
+  const single = !sh && (S.sel.kind === 'need' || !!S.detailFor), n0 = needs[0], tgt = single || sh ? needs : inclNeeds();
   const q = needs.reduce((a, n) => a + n.qty, 0), b = buy(p, q), fid = S.detailFor ? ` data-id="${S.detailFor}"` : '';
   const fitT = tgt.filter(n => fitsNeed(p, n));
   const isPick = fitT.length > 0 && fitT.every(n => n.pick === p.sku), bk = n0.backups.includes(p.sku);
@@ -1281,7 +1303,8 @@ function detailHtml(needs){
      where it is, and Remove from them (amounts are set per room on the shelf). */
   const draft = `<div class="stp draft" role="group" aria-label="Quantity"><button type="button" data-act="dqty" data-d="-1" ${cnt <= 1 ? 'disabled' : ''} aria-label="One less">−</button><span class="stp-n"><b>${bb.label}</b></span><button type="button" data-act="dqty" data-d="1" aria-label="One more">+</button></div>`;
   const rmBtn = (ids, lbl) => `<button type="button" class="btn ghost pdm-rm" data-act="remove" data-sku="${p.sku}" data-ids="${ids}">${TRASH}${lbl}</button>`;
-  const ft = !single
+  const ft = sh ? (isPick ? `<span class="pdm-ft-note"><b>✓ In use for ${allTk(sh.ns.length)}</b></span>` : `<button class="btn pri pdm-go" data-act="sh-sel" data-k="${esc(sh.k)}" data-sku="${p.sku}" data-sup="${o0.sup}">Select, then choose tasks</button>`)
+    : !single
     ? (isPick ? `<span class="pdm-ft-note"><b>✓ In ${fitT.length} ${fitT.length === 1 ? 'task' : 'tasks'}</b>Amounts are set per room on the shelf</span>${rmBtn(fitT.map(n => n.id).join(','), `Remove from ${fitT.length} ${fitT.length === 1 ? 'room' : 'rooms'}`)}`
       : `<button class="btn pri pdm-go" data-act="choose" data-sku="${p.sku}" ${fitT.length ? '' : 'disabled'}>${!fitT.length ? 'Doesn’t fit' : selNeeds().length > 1 ? 'Add to tasks' : `${fitT[0].pick && fitT[0].pick !== p.sku ? 'Select' : 'Add'} · ${money(bb.total)}`}</button>`)   /* same words as the cards: several tasks choose them next */
     : isPick ? `${draft}${rmBtn(n0.id, 'Remove')}<button class="btn pri pdm-go" data-act="pd-update" data-k="${cnt}" ${cnt === live ? 'disabled title="Change the amount to update it"' : ''}>Update · ${money(bb.total)}</button>`
@@ -2733,6 +2756,7 @@ function renderWork(resetScroll){
   if(S.ref.page === 'scope'){ const t = el.querySelector('.pg-task.on'); if(t) t.scrollIntoView({block: 'nearest'}); }
   renderBar();   // a Media / Floorplan tab stays lit only while it fills the page
   sbAnimate();
+  el.querySelectorAll('.shk-all input[data-some]').forEach(i => { i.indeterminate = true; });
   el.querySelectorAll('.rcar').forEach(c => { const tr = c.querySelector('.rcar-track'); tr.style.scrollBehavior = 'auto'; tr.scrollLeft = S.car[c.dataset.car] || 0; tr.style.scrollBehavior = ''; carSync(c); });
   mdAfter();   // Models: light the current decision; keep the run window placed
 }
@@ -2799,16 +2823,16 @@ function carGeo(c){
   const tr = c.querySelector('.rcar-track'), it = tr.firstElementChild;
   const step = it ? it.getBoundingClientRect().width + parseFloat(getComputedStyle(tr).columnGap || 12) : 1;
   const per = it ? Math.max(1, Math.floor((tr.clientWidth + 12) / step + .02)) : (+getComputedStyle(c).getPropertyValue('--per') || 3);   // as many as fit, whatever the card width
-  return {tr, per, step, total: tr.children.length};
+  return {tr, per, step, total: tr.querySelectorAll(':scope > :not(.sh-none)').length};
 }
 function carSync(c){
   const {tr, per, step, total} = carGeo(c);
   const first = Math.min(total, Math.round(tr.scrollLeft / step) + 1), last = Math.min(total, first + per - 1);
-  const pg = c.closest('.nb')?.querySelector('.rcar-ft'); if(!pg) return;
-  pg.querySelector('.rcar-n').textContent = total ? `${total} ${total === 1 ? 'product' : 'products'}` : 'Nothing else fits';   // demo: a plain count; the arrows show there's more
+  const pg = c.closest('.nb') ? c.closest('.nb').querySelector('.rcar-ft') : c.closest('.shg')?.querySelector('.shg-ak'); if(!pg) return;
+  pg.querySelector('.rcar-n').textContent = total ? `${total} ${total === 1 ? 'product' : 'products'}` : +c.dataset.all ? '0 products' : 'Nothing else fits';   // demo: a plain count; the arrows show there's more
   const [prev, next] = pg.querySelectorAll('.rcar-b');
-  prev.disabled = first <= 1; next.disabled = last >= total;
-  pg.classList.toggle('no-pager', total <= per);
+  prev.disabled = first <= 1; next.disabled = last >= total || (tr.scrollLeft > 0 && tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 2);
+  pg.classList.toggle('no-pager', Math.max(total, +c.dataset.all || 0) <= per);   // judged on the whole row, so the search box doesn't move as results narrow
 }
 document.addEventListener('scroll', e => {
   const tr = e.target.closest && e.target.closest('.rcar-track'); if(!tr) return;
@@ -3719,7 +3743,7 @@ function renderPickup(){
 function select(sel){
   const from = S.sel;
   if(JSON.stringify(from) !== JSON.stringify(sel)){ S.tkOpen.clear(); S.tkShut.clear(); S.tkRank.clear(), S.youSet = null; }   // a new page starts from the rule again
-  S.sel = sel; S.detail = null; S.detailFor = null; S.q = ''; S.chips.clear(); S.sort = 'rec';
+  S.sel = sel; S.detail = null; S.detailFor = null; S.detailSh = null; S.q = ''; S.chips.clear(); S.sort = 'rec';
   // demo: the left panel follows a pick made in Scope or Shop. A room, contractor or department it can't show in
   // its current view switches it to the view that has that row (All, Labor, Materials).
   const pvFor = {room: sel.room !== 'all' && 'all', crew: 'labor', dept: 'materials', type: 'materials'}[sel.kind];
@@ -3842,7 +3866,7 @@ document.addEventListener('click', e => {
     case 'pk-demo-ready': { const P = S.picks, inShop = P.st === 'gen' && S.screen === 'shop'; P.st = 'ready'; P.p = 1; P.at = pkNow(); if(!inShop) pkFirstView(); clearInterval(PK_T); render(); break; }
     case 'pk-demo-load': {   // demo step: Shop from the moment Kai starts, at half speed so there's time to talk over it
       const P = S.picks; MD.pop = null; MD.popMore = false; S.g.on = false; P.changed.clear(); P.refresh.clear();
-      S.shOpen.clear(); S.shShut.clear(); S.shRow.clear(); S.shQ = {}; S.tkOpen.clear(); S.tkShut.clear(); S.tkRank.clear(); S.youSet = null;
+      S.shOpen.clear(); S.shShut.clear(); S.shSel = null; S.shQ = {}; S.tkOpen.clear(); S.tkShut.clear(); S.tkRank.clear(); S.youSet = null;
       if(S.screen !== 'shop') go('shop'); else if(!curPanes().includes('shop')) setPanes(['shop']);
       pkStart(null); P.ms = PK_MS * 2; const m = $('#shop .work-main'); if(m) m.scrollTop = 0; break; }
     case 'pk-bump': { const P = S.picks, k = t.dataset.k; P.front = [k, ...P.front.filter(x => x !== k)]; pkPatch(); toast('Kai will do this one next.'); break; }
@@ -3874,17 +3898,17 @@ document.addEventListener('click', e => {
       if(t.closest('.nv-gh') && S.sel.kind === 'crew' && S.sel.crew === c){ nvFlip('l:' + c); break; }
       S.pvShut.delete('l:' + c); select({kind: 'crew', crew: c}); break; }
     case 'style-all': styleAll(t.dataset.cat, t.dataset.key); break;
-    case 'sh-tog': { const k = t.dataset.k, el = t.closest('.shg'), o = el && !el.classList.contains('shut'); if(o){ S.shOpen.delete(k); S.shShut.add(k); } else { S.shShut.delete(k); S.shOpen.add(k); } renderWork(); break; }
-    case 'sh-use': shUse(t.dataset.k, t.dataset.to, sku); break;
+    case 'sh-tog': { const k = t.dataset.k, el = t.closest('.shg'), o = el && !el.classList.contains('shut'); if(o){ S.shOpen.delete(k); S.shShut.add(k); if(S.shSel && S.shSel.k === k) S.shSel = null; } else { S.shShut.delete(k); S.shOpen.add(k); } renderWork(); break; }
+    case 'sh-sel': shSelect(t.dataset.k, sku, t.dataset.sup); break;
+    case 'sh-no': S.shSel = null; renderWork(); break;
+    case 'sh-ok': shApply(); break;
+    case 'sh-tk': case 'sh-tka': { const x = S.shSel, g = x && shGroups().find(y => y.k === x.k); if(!g) break;
+      if(id) x.off.has(id) ? x.off.delete(id) : x.off.add(id);
+      else { const can = g.ns.filter(n => !shWhy(CATALOG[x.sku], n)); x.off = new Set(can.some(n => x.off.has(n.id)) ? [] : can.map(n => n.id)); }
+      renderWork(); const el = [...document.querySelectorAll('.shk input')].find(i => id ? i.dataset.id === id : i.dataset.act === 'sh-tka'); if(el) el.focus({preventScroll: true}); break; }
     case 'sh-qx': S.shQ[t.dataset.k] = ''; renderWork(); break;
-    case 'sh-row': S.shRow.has(id) ? S.shRow.delete(id) : S.shRow.add(id); renderWork(); break;
-    case 'sh-per': { const k = t.dataset.k; S.shMode[k] = t.dataset.v === '1' ? 'per' : 'all'; S.shOpen.add(k); S.shShut.delete(k); renderWork(); break; }
     case 'sh-all': { const k = t.dataset.k; S.shAll.has(k) ? S.shAll.delete(k) : S.shAll.add(k); renderWork(); break; }
-    case 'sh-dd': { const k = t.dataset.k; S.shDD = S.shDD && S.shDD.k === k && S.shDD.id === id ? null : {k, id}; renderWork(); break; }
-    case 'sh-set': case 'sh-join': shSetOne(t.dataset.k, id, sku); break;
-    case 'sh-fill': { const g = shGroups().find(x => x.k === t.dataset.k), ns = g.ns.filter(n => !n.pick && fitsNeed(CATALOG[sku], n)), undo = setAllTo(sku, ns); render(); toast(`${esc(shortName(CATALOG[sku]))} for ${shTasksTxt(ns)}.`, () => { undo(); render(); }); break; }
-    case 'sh-pick': { const k = t.dataset.k; S.shDD = null; S.shAlt[k] = id && S.shAlt[k] !== id ? id : null; renderWork(); if(S.shAlt[k]){ const el = document.querySelector(`.shg[data-shk="${CSS.escape(k)}"] .shg-alts`); if(el) el.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } break; }
-    case 'sh-big': S.shBig = !S.shBig; SH_G = null; S.sel = {kind: 'room', room: 'all'}; render(); toast(S.shBig ? 'Demo: Units 2–4 added to Shared products, so each item covers more rooms. Only that section grows.' : 'Back to the six-room job.'); break;
+    case 'sh-big': S.shSel = null; S.shBig = !S.shBig; SH_G = null; S.sel = {kind: 'room', room: 'all'}; render(); toast(S.shBig ? 'Demo: Units 2–4 added to Shared products, so each item covers more rooms. Only that section grows.' : 'Back to the six-room job.'); break;
     case 'sh-go': { const k = t.dataset.k; S.shShut.delete(k); S.shOpen.add(k);   // open the item in Shared products, from wherever you are
       const away = S.sel.kind !== 'room' || S.sel.room !== 'all' || S.filter !== 'all';
       if(away){ S.filter = 'all'; select({kind: 'room', room: 'all'}); } else renderWork();
@@ -3907,7 +3931,7 @@ document.addEventListener('click', e => {
       setAllTo(a.sku, [n]); setAllTo(b.sku, ms); render(); youSettled(n); break; }   // no toast: the cards themselves show the change
     case 'sel-type': if(t.closest('.nv-sh') && S.sel.kind === 'type' && S.sel.cat === t.dataset.cat){ nvFlip('c:' + t.dataset.cat); break; }   // a second click on the open type's row folds it
       S.ack.add('rep' + t.dataset.cat); S.pvShut.delete('c:' + t.dataset.cat); if(S.group !== 'product') S.group = 'product'; select({kind: 'type', cat: t.dataset.cat}); break;   // and open its tasks in the list
-    case 'choose': if(t.dataset.sup) S.dSup = t.dataset.sup;   // the box's buttons buy from the store it shows
+    case 'choose': S.shQ['n:' + id] = ''; if(t.dataset.sup) S.dSup = t.dataset.sup;   // the box's buttons buy from the store it shows
       choose(sku, id, t.dataset.k ? +t.dataset.k : null, !!t.dataset.rep); break;
     case 'cq': { const n = need(id); if(n) cqSet(n, n.qty + (+t.dataset.d) * cqStep(n.cat)); break; }
     case 'cq-reset': { const n = need(id); if(n) cqSet(n, n.planQty); break; }
@@ -3920,7 +3944,7 @@ document.addEventListener('click', e => {
       slot.outerHTML = lookPhHtml(rid);   // just the slot: the page doesn't move
       const b = document.querySelector(`.look-ph[data-room="${rid}"] .look-ph-b.${+t.dataset.d < 0 ? 'prev' : 'next'}`); if(b) b.focus();
       break; }
-    case 'car': { const c = t.closest('.nb').querySelector('.rcar'), g = carGeo(c); g.tr.scrollBy({left: (+t.dataset.d) * g.per * g.step, behavior: 'smooth'}); break; }
+    case 'car': { const c = t.closest('.nb, .shg').querySelector('.rcar'), g = carGeo(c); g.tr.scrollBy({left: (+t.dataset.d) * g.per * g.step, behavior: 'smooth'}); break; }
     case 'dqty': { const p = CATALOG[S.detail], n = S.detailFor ? need(S.detailFor) : selNeeds()[0]; if(!p || !n) break;
       S.dQty = Math.max(1, (S.dQty || buy(p, n.qty, offerOf(n, p)).n) + (+t.dataset.d)); renderWork(); break; }
     case 'remove': removePick((t.dataset.ids || '').split(',').filter(Boolean).map(need).filter(n => n && n.pick === sku)); break;
@@ -3934,8 +3958,8 @@ document.addEventListener('click', e => {
     case 'swap-unskip': S.pk.skip.delete(sku); renderPickup(); break;
     case 'rm-backup': (id ? [need(id)] : selNeeds()).forEach(n => { n.backups = n.backups.filter(s => s !== sku); if(!n.backups.length && n.sub === 'choose') n.sub = null; }); render(); break;
     case 'auto-backup': { const k = autoBackups(id ? [need(id)] : selNeeds()); toast(k ? `Kai added a backup: same look, close in price, in stock nearby.` : 'No more good backups for this one.'); render(); break; }
-    case 'detail': S.dQty = null; S.dSup = null; S.detail = sku; S.detailFor = stackSel() ? (id || null) : null; S.detailImg = 0; renderWork(); break;
-    case 'close-detail': S.detail = null; S.detailFor = null; renderWork(); break;
+    case 'detail': S.dQty = null; S.dSup = null; S.detail = sku; S.detailFor = stackSel() ? (id || null) : null; S.detailSh = t.closest('.shg') ? t.closest('.shg').dataset.shk : null; S.detailImg = 0; renderWork(); break;
+    case 'close-detail': S.detail = null; S.detailFor = null; S.detailSh = null; renderWork(); break;
     case 'img': S.detailImg = +t.dataset.i; renderWork(); break;
     case 'img-step': S.detailImg = (S.detailImg + (+t.dataset.d) + 3) % 3; renderWork(); break;
     case 'pd-step': { const L = pdList(S.detailFor ? [need(S.detailFor)] : selNeeds()), i = L.indexOf(S.detail) + (+t.dataset.d);
@@ -4108,10 +4132,9 @@ document.addEventListener('change', e => {
   if(t.matches('input[data-src], select[data-src]')) srcSet(t);
   if(t.matches('.cq-in')) cqSet(need(t.dataset.id), t.value);
 });
-document.addEventListener('click', e => { if(S.shDD && !e.target.closest('.sh-dd-w')){ S.shDD = null; if(!e.target.closest('[data-act]')) renderWork(); } }, true);
 document.addEventListener('input', e => {
   if(e.target.id === 'q'){ S.q = e.target.value; renderGridOnly(); }
-  if(e.target.classList.contains('sh-q')){ const k = e.target.dataset.k, v = e.target.value; S.shQ[k] = v; renderWork(); const i = [...document.querySelectorAll('.sh-q')].find(x => x.dataset.k === k); if(i){ i.focus(); i.setSelectionRange(v.length, v.length); } }
+  if(e.target.classList.contains('sh-q')){ const k = e.target.dataset.k, v = e.target.value; S.shQ[k] = v; S.car[k.startsWith('n:') ? k.slice(2) : 'sh-' + k] = 0; renderWork(); const i = [...document.querySelectorAll('.sh-q')].find(x => x.dataset.k === k); if(i){ i.focus(); i.setSelectionRange(v.length, v.length); } }
   if(e.target.id === 'nvQ'){ const v = e.target.value; S.pvQ = v; renderList(); const i = $('#nvQ'); if(i){ i.focus(); i.setSelectionRange(v.length, v.length); } }
   if(e.target.id === 'subNote' && S.subDraft) S.subDraft.note = e.target.value;
 });
