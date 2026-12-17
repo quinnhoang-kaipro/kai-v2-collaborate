@@ -5211,29 +5211,39 @@ button.sht-nm:hover{text-decoration:underline;text-underline-offset:3px}
 .shk-p{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px;font-size:13.5px}
 .shk-p > span:not(.tag){font-size:12px;color:var(--t2)}
 .shk-more{margin:10px 14px;font-size:13px}
-/* a product is selected: the same place asks which tasks get it */
-.shk.ask{border:2px solid var(--ink);background:var(--white)}
-.shk.ask .shk-hd{padding:12px 14px;background:var(--wash)}
-.shk.ask .shk-hd .shk-th{width:44px;height:44px}
-.shk.ask .shk-ti{display:flex;flex-direction:column;gap:2px}
-.shk.ask .shk-ti b{font-size:16px}
-.shk.ask .shk-ti > span{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.shk-tot{flex:none;display:flex;flex-direction:column;align-items:flex-end;font-size:12.5px;color:var(--t2)}
-.shk-tot b{font-size:16px;color:var(--ink)}
-.shk-go{flex:none;display:flex;gap:8px}
-.shk-go .btn{height:38px}
-.shk-go .btn.pri{min-width:176px;justify-content:center}
-.shk-all{display:flex;align-items:center;gap:11px;padding:10px 14px;border-top:1px solid var(--stroke);font-size:13.5px;cursor:pointer}
-.shk-all span{color:var(--t2)}
-.shk input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--ink);cursor:pointer}
-.shk label.shk-r{cursor:pointer}
-.shk label.shk-r:hover{background:var(--sunken-lift)}
-.shk label.shk-r.no{cursor:default;background:var(--sunken-lift)}
-.shk label.shk-r.no input{cursor:default}
-.shk label.no .shk-t b,.shk label.no .shk-p b{font-weight:400;color:var(--t2)}
-.shk label.no .shk-th{opacity:.6}
-@container shelf (max-width:760px){ .shk-l{grid-template-columns:minmax(0,1fr)} .shk.ask .shk-hd{flex-wrap:wrap} .shk-go{flex:1 1 100%} .shk-go .btn.pri{flex:1} .shk:not(.ask) .shk-ti > span{display:block;margin:2px 0 0} .shg-bd3 .shg-ak{flex-wrap:wrap} }
+@container shelf (max-width:760px){ .shk-l{grid-template-columns:minmax(0,1fr)} .shk-ti > span{display:block;margin:2px 0 0} .shg-bd3 .shg-ak{flex-wrap:wrap} }
 .shg:not(.shut) .shg-t{flex:1 1 auto}
 .shg-bd3 .shg-ak{min-height:32px}
 .shg .sk-shelf{display:flex;gap:12px;overflow:hidden;margin:0}
 .shg .sk-shelf > .skc{flex:0 0 208px;min-height:297px}
+/* a product is selected: a pop-up beside its card asks which tasks get it. Nothing on the page moves. */
+.shg{position:relative}
+.shk-pop{position:absolute;z-index:7;display:flex;flex-direction:column;background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow);outline:0;visibility:hidden}
+.shk-pop.in{visibility:visible}
+.shk-pop::before{content:'';position:absolute;top:var(--ay);width:14px;height:14px;margin-top:-7px;background:var(--white);border:solid var(--ink);border-width:0 0 2px 2px;transform:rotate(45deg)}
+.shk-pop[data-side="r"]::before{left:-9px}
+.shk-pop[data-side="l"]::before{right:-9px;transform:rotate(225deg)}
+.shk-pop[data-side="o"]::before{top:auto;bottom:-9px;left:var(--ax);margin:0 0 0 -7px;transform:rotate(-45deg)}
+.shp-hd{flex:none;display:flex;align-items:center;gap:11px;padding:12px 8px 12px 14px;background:var(--wash);border-bottom:1px solid var(--stroke)}
+.shp-ti{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;font-size:13px}
+.shp-ti b{font-size:16px}
+.shp-ti span{color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shp-x{flex:none;align-self:flex-start;width:32px;height:32px;margin-top:-4px;background:none;border:0;font-size:20px;line-height:1;color:var(--t2);cursor:pointer}
+.shp-x:hover{color:var(--ink)}
+.shp-r{display:flex;align-items:center;gap:11px;min-height:38px;padding:7px 14px;font-size:13.5px;line-height:1.3;cursor:pointer}
+.shp-r:hover{background:var(--sunken-lift)}
+.shp-r input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--ink);cursor:pointer}
+.shp-t{flex:1;min-width:0}
+.shp-t i{display:block;font-style:normal;font-size:12px}
+.shp-r > b{flex:none;font-weight:600}
+.shp-r:not(.on):not(.shp-all) > b{font-weight:400;color:var(--t3)}
+.shp-r.no{color:var(--t2);cursor:default;background:none}
+.shp-r.no input{cursor:default}
+.shp-all{flex:none;border-bottom:1px solid var(--stroke)}
+.shp-n{font-size:12.5px;color:var(--t2)}
+.shp-l{flex:1 1 auto;min-height:0;overflow:auto;padding:4px 0}
+.shp-ft{flex:none;padding:9px 14px 14px;border-top:1px solid var(--stroke);background:var(--white)}
+.shp-ft p{margin:0 0 8px;font-size:12.5px;color:var(--t2)}
+.shp-ft em{font-style:normal;color:var(--warn)}
+.shp-ft .btn{width:100%;height:40px;justify-content:center}
+.shp-ck{width:18px;flex:none;text-align:center;font-weight:700;color:var(--success)}

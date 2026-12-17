@@ -745,9 +745,9 @@ function shGroupHtml(g){
       <span class="shg-where">${LINK}<b>${N} tasks</b>${chips}</span>
       ${status}<span class="shg-amt"><b class="num">${tot ? money(tot) : '—'}</b></span>${SH_CAR(open)}</header>`;
   if(!open) return `<section class="shg shut" data-shk="${k}">${hd}</section>`;
-  /* Product first, then its tasks. The shelf is always here; selecting a product asks, right under it, which
-     tasks get it: all of them (the default, one more click) or any you tick. Until then the same place
-     lists the tasks and what each one has now. */
+  /* Product first, then its tasks. The shelf is always here; selecting a product opens a small pop-up beside
+     its card that asks which tasks get it: all of them (the default, one more click) or any you tick. Nothing
+     on the page moves. Under the shelf, the tasks and what each one has now. */
   const sel = shSelOf(g), ref = (g.ns.find(n => !n.syn) || g.ns[0]).id, q = (S.shQ[g.k] || '').trim();
   const fitN = c => g.ns.filter(n => fitsNeed(c, n)).length, usedN = c => (used.find(u => u.sku === c.sku) || {ns: []}).ns.length;
   // what's in use comes first, then the best matches; a search looks through every product of this type
@@ -763,52 +763,82 @@ function shGroupHtml(g){
         <button type="button" class="link" data-act="sel-type" data-cat="${g.cat}">View all ${BY_CAT[g.cat].filter(sold).length} →</button>
         <span class="rcar-n" aria-live="polite"></span><button type="button" class="rcar-b" data-act="car" data-d="-1" aria-label="Previous products">‹</button><button type="button" class="rcar-b" data-act="car" data-d="1" aria-label="Next products">›</button></div>
       <div class="rcar" data-car="sh-${k}"><div class="rcar-track" role="list">${list.length ? list.map(card).join('') : srchNone(g.k, g.cat)}</div></div>
-      ${shTasksHtml(g, sel)}</div></section>`;
+      ${shTasksHtml(g)}</div>${sel ? `<div class="shk-pop" role="dialog" aria-label="Which tasks get it?" tabindex="-1">${shPopHtml(g, sel)}</div>` : ''}</section>`;
 }
 const allTk = n => n === 2 ? 'both tasks' : `all ${n} tasks`;
 const shSelOf = g => S.shSel && S.shSel.k === g.k ? S.shSel : null;
 const shWhy = (p, n) => hasSku(n, p.sku) ? 'Already has it' : !fitsNeed(p, n) ? `Doesn’t fit the ${n.fit}″ opening` : '';   // why a task can't be ticked
 const shOffer = (p, n, sup) => (sup && p.offers.find(o => o.sup === sup)) || prefOffer(p, n);
 const shTicked = (g, x) => g.ns.filter(n => !shWhy(CATALOG[x.sku], n) && !x.off.has(n.id));
-/* Under the shelf: the item's tasks. With a product selected, each is a tick box. */
-function shTasksHtml(g, x){
-  const N = g.ns.length, k = esc(g.k), LIM = 6;
-  const tx = (n, link, sub) => `<span class="shk-t">${link && !n.syn ? `<button type="button" class="link" data-act="task-open" data-id="${n.id}" title="Open this task">${shTk(n)}</button>` : `<b>${shTk(n)}</b>`}<span>${qtyText(n.cat, n.qty)} · ${sub}</span></span>`;
-  const th = c => `<span class="shk-th${c ? '' : ' none'}">${c ? `<img src="${ART.product(c)}" alt="">` : ''}</span>`;
-  if(!x){
-    const all = N <= LIM + 1 || S.shAll.has(g.k);
-    const row = n => { const c = n.pick && CATALOG[n.pick];
-      return `<div class="shk-r">${th(c)}${tx(n, true, c ? shortName(c) : '<em>No product yet</em>')}<b class="num shk-p">${c ? money(needTotal(n)) : '—'}</b></div>`; };
-    return `<div class="shk"><div class="shk-hd"><span class="shk-ti"><b>${N} tasks</b><span>Select a product above, then choose which tasks get it</span></span></div>
-      <div class="shk-l">${(all ? g.ns : g.ns.slice(0, LIM)).map(row).join('')}</div>
-      ${N > LIM + 1 ? `<button type="button" class="link shk-more" data-act="sh-all" data-k="${k}">${all ? 'Show fewer' : `Show all ${N} tasks`}</button>` : ''}</div>`;
-  }
-  const p = CATALOG[x.sku], can = g.ns.filter(n => !shWhy(p, n)), on = shTicked(g, x), m = on.length, had = can.length < N;
-  const cost = n => buy(p, n.qty, shOffer(p, n, x.sup)).total, was = n => n.pick ? buy(CATALOG[n.pick], n.qty, offerOf(n, CATALOG[n.pick])).total : 0;
-  const tot = on.reduce((a, n) => a + cost(n), 0), d = tot - on.reduce((a, n) => a + was(n), 0), swaps = on.some(n => n.pick);
-  const row = n => { const why = shWhy(p, n), c = n.pick && CATALOG[n.pick], t = !why && !x.off.has(n.id), dd = cost(n) - was(n);
-    return `<label class="shk-r${why ? ' no' : t ? ' on' : ''}"><input type="checkbox" data-act="sh-tk" data-id="${n.id}"${t ? ' checked' : ''}${why ? ' disabled' : ''}>${th(t ? p : c)}${tx(n, false, why || (c ? `Now: ${shortName(c)}` : '<em>No product yet</em>'))}
-      <span class="shk-p">${t ? `<b class="num">${money(cost(n))}</b>${c && Math.abs(dd) >= 1 ? `<span>${money0(Math.abs(dd))} ${dd > 0 ? 'more' : 'less'}</span>` : ''}${overFor(p, n) ? '<span class="tag warn">Over allowance</span>' : ''}` : c ? `<b class="num">${money(needTotal(n))}</b>` : '—'}</span></label>`; };
-  const go = !m ? 'Tick a task first' : m === N ? `Use for ${allTk(N)}` : had && m === can.length ? `Use for the other ${m === 1 ? 'task' : `${m} tasks`}` : `Use for ${m} ${m === 1 ? 'task' : 'tasks'}`;
-  return `<div class="shk ask" role="group" aria-label="Which tasks get it?"><div class="shk-hd"><span class="shk-th"><img src="${ART.product(p)}" alt=""></span>
-      <span class="shk-ti"><b>Which tasks get it?</b><span>${shortName(p)}</span></span>
-      ${m ? `<span class="shk-tot"><b class="num">${money(tot)}</b>${swaps && Math.abs(d) >= 1 ? `<span>${money0(Math.abs(d))} ${d > 0 ? 'more' : 'less'} than now</span>` : ''}</span>` : ''}
-      <span class="shk-go"><button type="button" class="btn ghost" data-act="sh-no">Cancel</button><button type="button" class="btn pri" data-act="sh-ok"${m ? '' : ' disabled'}>${go}</button></span></div>
-    ${can.length > 1 ? `<label class="shk-all"><input type="checkbox" data-act="sh-tka"${m === can.length ? ' checked' : ''}${m && m < can.length ? ' data-some="1"' : ''}><b>Select all</b><span>${m} of ${can.length} selected</span></label>` : ''}
-    <div class="shk-l">${g.ns.map(row).join('')}</div></div>`;
+// Under the shelf: the item's tasks and what each has now.
+function shTasksHtml(g){
+  const N = g.ns.length, k = esc(g.k), LIM = 6, all = N <= LIM + 1 || S.shAll.has(g.k);
+  const row = n => { const c = n.pick && CATALOG[n.pick];
+    return `<div class="shk-r"><span class="shk-th${c ? '' : ' none'}">${c ? `<img src="${ART.product(c)}" alt="">` : ''}</span>
+      <span class="shk-t">${n.syn ? `<b>${shTk(n)}</b>` : `<button type="button" class="link" data-act="task-open" data-id="${n.id}" title="Open this task">${shTk(n)}</button>`}<span>${qtyText(n.cat, n.qty)} · ${c ? shortName(c) : '<em>No product yet</em>'}</span></span><b class="num shk-p">${c ? money(needTotal(n)) : '—'}</b></div>`; };
+  return `<div class="shk"><div class="shk-hd"><span class="shk-ti"><b>${N} tasks</b><span>Select a product above, then choose which tasks get it</span></span></div>
+    <div class="shk-l">${(all ? g.ns : g.ns.slice(0, LIM)).map(row).join('')}</div>
+    ${N > LIM + 1 ? `<button type="button" class="link shk-more" data-act="sh-all" data-k="${k}">${all ? 'Show fewer' : `Show all ${N} tasks`}</button>` : ''}</div>`;
 }
-// After a product is selected, bring its tasks into view without pushing the products off the top.
-function shShow(k){
-  const el = document.querySelector(`.shg[data-shk="${CSS.escape(k)}"]`), w = el && el.closest('.work-main'); if(!el) return;
-  const a = el.querySelector('.shk').getBoundingClientRect(), c = el.querySelector('.rcar').getBoundingClientRect(), b = w.getBoundingClientRect();
-  const bar = w.querySelector('.shop-bar'), hd = w.querySelector('.rm-stick') || w.querySelector('.shp > .rm-hd'), low = bar ? bar.getBoundingClientRect().top : b.bottom, top = b.top + (hd ? hd.offsetHeight : 0) + 12;
-  const dy = Math.min(a.bottom + 16 - low, c.top - top);
-  if(dy > 0) w.scrollBy({top: dy, behavior: 'smooth'});
+// The pop-up beside a selected product's card: one line per task, and one button.
+function shPopHtml(g, x){
+  const N = g.ns.length, p = CATALOG[x.sku], can = g.ns.filter(n => !shWhy(p, n)), on = shTicked(g, x), m = on.length, had = can.length < N;
+  const cost = n => buy(p, n.qty, shOffer(p, n, x.sup)).total, was = n => n.pick ? buy(CATALOG[n.pick], n.qty, offerOf(n, CATALOG[n.pick])).total : 0;
+  const tot = on.reduce((a, n) => a + cost(n), 0), d = tot - on.reduce((a, n) => a + was(n), 0), over = on.filter(n => overFor(p, n)).length;
+  const row = n => { const why = shWhy(p, n), t = !why && !x.off.has(n.id);
+    return `<label class="shp-r${why ? ' no' : t ? ' on' : ''}">${hasSku(n, p.sku) ? '<span class="shp-ck" aria-hidden="true">✓</span>' : `<input type="checkbox" data-act="sh-tk" data-id="${n.id}"${t ? ' checked' : ''}${why ? ' disabled' : ''}>`}<span class="shp-t">${shTk(n)}${why ? `<i>${why}</i>` : ''}</span>${why ? '' : `<b class="num">${money(cost(n))}</b>`}</label>`; };
+  const go = !m ? 'Tick a task first' : `${m === N ? `Use for ${allTk(N)}` : had && m === can.length ? `Use for the other ${m === 1 ? 'task' : `${m} tasks`}` : `Use for ${m} ${m === 1 ? 'task' : 'tasks'}`} · ${money(tot)}`;
+  return `<div class="shp-hd"><span class="shk-th"><img src="${ART.product(p)}" alt=""></span><span class="shp-ti"><b>Which tasks get it?</b><span>${shortName(p)}</span></span><button type="button" class="shp-x" data-act="sh-no" aria-label="Close">×</button></div>
+    ${can.length > 1 ? `<label class="shp-r shp-all"><input type="checkbox" data-act="sh-tka"${m === can.length ? ' checked' : ''}${m && m < can.length ? ' data-some="1"' : ''}><span class="shp-t"><b>Select all</b></span><span class="shp-n">${m} of ${can.length}</span></label>` : ''}
+    <div class="shp-l">${g.ns.map(row).join('')}</div>
+    <div class="shp-ft"><p>${[on.some(n => n.pick) && Math.abs(d) >= 1 ? `${money0(Math.abs(d))} ${d > 0 ? 'more' : 'less'} than now` : '', over ? `<em>Over allowance on ${over} ${over === 1 ? 'task' : 'tasks'}</em>` : ''].filter(Boolean).join(' · ') || '&nbsp;'}</p>
+      <button type="button" class="btn pri" data-act="sh-ok"${m ? '' : ' disabled'}>${go}</button></div>`;
+}
+/* Puts the pop-up beside its card, its foot level with the card's, so its button is next to Select. Right of
+   the card when there's room, else left; on a narrow page, over the card and just above Select. */
+function shPopPlace(){
+  const pop = document.querySelector('.shk-pop'), x = S.shSel; if(!pop || !x) return;
+  pop.querySelectorAll('input[data-some]').forEach(i => { i.indeterminate = true; });
+  const sec = pop.closest('.shg'), w = sec.closest('.work-main'), btn = sec.querySelector('[data-act="sh-sel"][aria-pressed="true"]'); if(!btn || !w) return shPopClose();
+  const R = e => e.getBoundingClientRect(), s = R(sec), tr = R(sec.querySelector('.rcar-track')), c = R(btn.closest('.shc')), b = R(btn), wr = R(w);
+  if(c.left + c.width / 2 < tr.left || c.left + c.width / 2 > tr.right) return shPopClose();   // paged out of sight
+  const bar = w.querySelector('.shop-bar'), hd = w.querySelector('.rm-stick') || w.querySelector('.shp > .rm-hd');
+  const top = Math.max(wr.top, hd ? R(hd).bottom : 0) + 8, low = (bar ? R(bar).top : wr.bottom) - 8, G = 12, lo = s.left + 8, hi = s.right - 8;
+  const right = hi - c.right - G, left = c.left - G - lo, W0 = 372, side = right >= W0 ? 'r' : left >= W0 ? 'l' : Math.max(right, left) >= 300 ? (right >= left ? 'r' : 'l') : 'o';
+  const W = side === 'o' ? Math.min(W0, hi - lo) : Math.min(W0, side === 'r' ? right : left);
+  pop.style.width = W + 'px'; pop.style.maxHeight = Math.max(240, Math.min(520, (side === 'o' ? b.top - G : low) - top)) + 'px';
+  const h = pop.offsetHeight, end = side === 'o' ? b.top - G : Math.min(Math.max(c.bottom, top + h), Math.max(low, c.bottom));
+  const x0 = side === 'r' ? c.right + G : side === 'l' ? c.left - G - W : Math.max(lo, Math.min(c.left, hi - W));
+  pop.style.left = x0 - s.left - sec.clientLeft + 'px'; pop.style.top = end - h - s.top - sec.clientTop + 'px';
+  pop.dataset.side = side; pop.style.setProperty('--ay', b.top + b.height / 2 - (end - h) + 'px'); pop.style.setProperty('--ax', b.left + b.width / 2 - x0 + 'px');
+  pop.classList.add('in');
+}
+// Ticking redraws only the pop-up: its list keeps its place, and the page isn't touched.
+function shPopDraw(focus){
+  const pop = document.querySelector('.shk-pop'), x = S.shSel, g = x && shGroups().find(y => y.k === x.k); if(!pop || !g) return;
+  const at = pop.querySelector('.shp-l').scrollTop; pop.innerHTML = shPopHtml(g, x); pop.querySelector('.shp-l').scrollTop = at; shPopPlace();
+  const el = focus && [...pop.querySelectorAll('input')].find(focus); if(el) el.focus({preventScroll: true});
+}
+// Closes in place, without redrawing the page (a click into a search box keeps its cursor).
+function shPopClose(back){
+  S.shSel = null; document.querySelectorAll('.shk-pop').forEach(e => e.remove());
+  document.querySelectorAll('[data-act="sh-sel"][aria-pressed="true"]').forEach(b => { const c = b.closest('.shc'); if(!c) return;
+    const g = shGroups().find(y => y.k === b.dataset.k), any = g && g.ns.some(n => n.pick);
+    b.setAttribute('aria-pressed', 'false'); b.textContent = 'Select'; b.classList.remove('ink'); b.classList.add(any ? 'ghost' : 'pri');
+    c.classList.remove('sel'); if(g && g.ns.some(n => n.pick === b.dataset.sku)) c.classList.add('use'); if(back) b.focus({preventScroll: true}); });
 }
 function shSelect(k, sku, sup){
   S.shSel = S.shSel && S.shSel.k === k && S.shSel.sku === sku && !sup ? null : {k, sku, sup: sup || null, off: new Set()};
   S.shShut.delete(k); S.shOpen.add(k); S.detail = null; S.detailFor = null; S.detailSh = null; S.dSup = null; S.dQty = null;
-  renderWork(); if(S.shSel) shShow(k);
+  const card = () => [...document.querySelectorAll('.shc')].find(c => c.dataset.sku === sku && c.closest('.shg').dataset.shk === k);
+  const x = S.shSel; renderWork(); if(!x) return;
+  toast.undo = null; $('#toast').innerHTML = '';   // the last pick's message would sit over the pop-up
+  S.shSel = x; if(!card() && S.shQ[k]){ S.shQ[k] = ''; renderWork(); S.shSel = x; }   // selected from its details, but the search hides it
+  const c = card(), tr = c && c.closest('.rcar-track');
+  if(tr){ const a = tr.getBoundingClientRect(), b = c.getBoundingClientRect(), mid = b.left + b.width / 2;   // out of the row's view: bring it in
+    if(mid < a.left || mid > a.right) S.car['sh-' + k] = tr.scrollLeft + b.left - a.left; }
+  if(!document.querySelector('.shk-pop')) renderWork();
+  const pop = document.querySelector('.shk-pop'); if(pop) pop.focus({preventScroll: true});
 }
 function shApply(){
   const x = S.shSel, g = x && shGroups().find(y => y.k === x.k); if(!g) return;
@@ -2756,8 +2786,8 @@ function renderWork(resetScroll){
   if(S.ref.page === 'scope'){ const t = el.querySelector('.pg-task.on'); if(t) t.scrollIntoView({block: 'nearest'}); }
   renderBar();   // a Media / Floorplan tab stays lit only while it fills the page
   sbAnimate();
-  el.querySelectorAll('.shk-all input[data-some]').forEach(i => { i.indeterminate = true; });
   el.querySelectorAll('.rcar').forEach(c => { const tr = c.querySelector('.rcar-track'); tr.style.scrollBehavior = 'auto'; tr.scrollLeft = S.car[c.dataset.car] || 0; tr.style.scrollBehavior = ''; carSync(c); });
+  shPopPlace();
   mdAfter();   // Models: light the current decision; keep the run window placed
 }
 /* Delivery & pickup, for the whole job: KaiWeb's control, top right of Shop. */
@@ -2836,8 +2866,12 @@ function carSync(c){
 }
 document.addEventListener('scroll', e => {
   const tr = e.target.closest && e.target.closest('.rcar-track'); if(!tr) return;
-  const c = tr.closest('.rcar'); S.car[c.dataset.car] = tr.scrollLeft; carSync(c);
+  const c = tr.closest('.rcar'); S.car[c.dataset.car] = tr.scrollLeft; carSync(c); if(S.shSel && c.closest('.shg')) shPopPlace();
 }, true);
+// the shared products pop-up: a click anywhere else, or Esc, closes it
+document.addEventListener('click', e => { if(S.shSel && !e.composedPath().some(x => x.matches && x.matches('.shk-pop, [data-act="sh-sel"]'))) shPopClose(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && S.shSel) shPopClose(true); });
+addEventListener('resize', () => { if(S.shSel) shPopPlace(); });
 function renderGridOnly(){
   const needs = selNeeds();
   $('#grid').innerHTML = gridHtml(needs);
@@ -3900,12 +3934,12 @@ document.addEventListener('click', e => {
     case 'style-all': styleAll(t.dataset.cat, t.dataset.key); break;
     case 'sh-tog': { const k = t.dataset.k, el = t.closest('.shg'), o = el && !el.classList.contains('shut'); if(o){ S.shOpen.delete(k); S.shShut.add(k); if(S.shSel && S.shSel.k === k) S.shSel = null; } else { S.shShut.delete(k); S.shOpen.add(k); } renderWork(); break; }
     case 'sh-sel': shSelect(t.dataset.k, sku, t.dataset.sup); break;
-    case 'sh-no': S.shSel = null; renderWork(); break;
+    case 'sh-no': shPopClose(true); break;
     case 'sh-ok': shApply(); break;
     case 'sh-tk': case 'sh-tka': { const x = S.shSel, g = x && shGroups().find(y => y.k === x.k); if(!g) break;
       if(id) x.off.has(id) ? x.off.delete(id) : x.off.add(id);
       else { const can = g.ns.filter(n => !shWhy(CATALOG[x.sku], n)); x.off = new Set(can.some(n => x.off.has(n.id)) ? [] : can.map(n => n.id)); }
-      renderWork(); const el = [...document.querySelectorAll('.shk input')].find(i => id ? i.dataset.id === id : i.dataset.act === 'sh-tka'); if(el) el.focus({preventScroll: true}); break; }
+      shPopDraw(i => id ? i.dataset.id === id : i.dataset.act === 'sh-tka'); break; }
     case 'sh-qx': S.shQ[t.dataset.k] = ''; renderWork(); break;
     case 'sh-all': { const k = t.dataset.k; S.shAll.has(k) ? S.shAll.delete(k) : S.shAll.add(k); renderWork(); break; }
     case 'sh-big': S.shSel = null; S.shBig = !S.shBig; SH_G = null; S.sel = {kind: 'room', room: 'all'}; render(); toast(S.shBig ? 'Demo: Units 2–4 added to Shared products, so each item covers more rooms. Only that section grows.' : 'Back to the six-room job.'); break;
