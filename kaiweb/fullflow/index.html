@@ -57200,6 +57200,29 @@ body.is-viewonly #vBook::before{content:'View only. Only admins can change price
 .tb-back svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .tb-back[hidden]{display:none}
 .tb-cta[hidden]{display:none}
+.work-hdr:has(.rvw-bar){height:auto;padding:0;background:#141412;border-bottom:0}.wmode-tabs:has(.rvw-bar){flex:1;height:auto}
+.rvw-bar{display:flex;align-items:center;gap:20px;width:100%;height:64px;padding:0 28px;color:#fff}
+.rvw-tag{flex:none;padding:4px 8px;border:1px solid #E2D93A;color:#E2D93A;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.rvw-hd{flex:none;min-width:0;max-width:300px}.rvw-hd b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--display);font-size:16px;font-weight:700;letter-spacing:-.01em;color:#fff;line-height:1.2}.rvw-hd span{font-size:13.5px;color:rgba(255,255,255,.7)}
+.rvw-x{flex:none;margin-left:0;height:34px;padding:0 14px;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap}.rvw-x:hover{border-color:#fff}
+.rvw-bar .wz-pi{color:rgba(255,255,255,.5)}.rvw-bar .wz-pi i{background:rgba(255,255,255,.18);height:4px}
+.rvw-bar .wz-pi.is-done{color:rgba(255,255,255,.8)}.rvw-bar .wz-pi.is-done i{background:#fff}.rvw-bar .wz-pi.is-done:hover span{color:#fff}
+.rvw-bar .wz-pi.is-on{color:#fff}.rvw-bar .wz-pi.is-on i{background:#E2D93A}
+.rvw-t{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.rvw-bar .wz-prog.rvw-prog{flex:1;width:auto;max-width:720px;margin:0 auto;gap:8px}
+.rvw-bar .rvw-prog{display:flex}.rvw-bar .rvw-prog .wz-pi{flex:1 1 auto}.rvw-bar .rvw-prog .wz-pi:nth-child(3){flex-grow:1.6}.rvw-bar{align-self:stretch}.rvw-prog .wz-pi{min-width:0}.rvw-prog .wz-pi span{font-size:12.5px}.rvw-prog .wz-pi:disabled{opacity:1}
+.rvw-n{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;background:var(--accent);color:var(--ink);font-size:10.5px;font-weight:700;text-align:center;line-height:16px}
+
+.rvw-ft{position:fixed;right:0;bottom:0;z-index:60;padding:12px 28px;box-shadow:0 -4px 14px rgba(0,0,0,.05)}
+body:has(#rvFt) .work-body{padding-bottom:78px}.rvw-ft .wz-ft-in{max-width:none}.rvw-ft .wz-need{text-align:left;margin:0 auto 0 0;font-size:13.5px;color:var(--t2)}
+.rvw-ft .rvw-pub{height:48px;margin:0}
+body:has(#rvFt) #toast{bottom:96px}
+.bk-rv{margin-top:10px;background:none;border:0;padding:0;font:inherit;font-size:12.5px;color:#fff;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.tb-cta.is-pub{height:42px;padding:0 24px;font-size:12px;letter-spacing:.05em}
+.pub-pop{position:fixed;z-index:400;width:340px;padding:18px 20px 16px;background:var(--white,#fff);border:1px solid var(--stroke);box-shadow:0 12px 32px rgba(0,0,0,.18);font-size:13.5px;line-height:1.5;color:var(--ink)}
+.pub-pop b{display:block;font-family:var(--display);font-size:16px;font-weight:700;margin-bottom:6px}
+.pub-pop p{margin:0 0 8px;color:var(--t2)}.pub-pop .pub-w{color:var(--ink)}
+.pub-a{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 
 .wmode-tag{margin-left:6px;font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.1em;padding:2px 5px;border:1px dashed currentColor;color:var(--t3)}
 .wmode.is-off{cursor:default}
@@ -57413,6 +57436,29 @@ body:has(.wz-step.is-on .nb-2col.is-wide) .wz-ft-in{max-width:1180px}
 .wzb li.is-done{color:var(--t2)}.wzb li.is-done::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.5 5 9l4.5-6' fill='none' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E") center/10px no-repeat;border-color:var(--ink)}
 .wzb-bar{height:3px;background:#E6E1D4;overflow:hidden;margin-top:6px}.wzb-bar i{display:block;height:100%;width:0;background:#E2D93A;animation:wzbFill 2.55s ease-out forwards}
 @keyframes wzbSpin{to{transform:rotate(360deg)}}@keyframes wzbFill{to{width:100%}}
+/* Louder: a full dark screen while Kai builds the book, then a "created" moment before the review. */
+.wzb{background:#141412;color:#fff}
+.wzb-c{width:min(560px,90vw);gap:18px}
+.wzb-eb{color:#E2D93A;font-size:11px;letter-spacing:.16em}
+.wzb h2{color:#fff;font-size:44px;line-height:1.08;letter-spacing:-.02em}
+.wzb li{font-size:16px;color:rgba(255,255,255,.45);gap:12px}
+.wzb li::before{width:18px;height:18px;border-color:rgba(255,255,255,.3)}
+.wzb li.is-on{color:#fff}.wzb li.is-on::before{border-color:#fff;border-right-color:transparent}
+.wzb li.is-done{color:rgba(255,255,255,.8)}.wzb li.is-done::before{background-color:var(--success,#2E9048);border-color:var(--success,#2E9048)}
+.wzb-bar{height:4px;background:rgba(255,255,255,.14);margin-top:10px}
+.wzb-ok{width:72px;height:72px;border-radius:50%;background:var(--success,#2E9048);display:grid;place-items:center;animation:wzbPop .45s cubic-bezier(.2,1.6,.4,1) both}
+.wzb-ok svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:wzbDraw .35s .3s ease-out forwards}
+.wzb-done>*{animation:wzbUp .4s ease-out both}.wzb-done>*:nth-child(2){animation-delay:.08s}.wzb-done>*:nth-child(3){animation-delay:.14s}.wzb-done>*:nth-child(4){animation-delay:.2s}.wzb-done>*:nth-child(5){animation-delay:.26s}.wzb-done>*:nth-child(6){animation-delay:.32s}
+.wzb-sub{font-size:17px;color:rgba(255,255,255,.75);margin:-6px 0 0;line-height:1.5}.wzb-sub b{color:#fff;font-weight:600}
+.wzb-steps{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.14);margin-top:6px}
+.wzb-st{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.wzb-st i{grid-row:span 2;font-style:normal;font-family:var(--mono);font-size:12px;font-weight:700;color:rgba(255,255,255,.5);padding-top:3px}
+.wzb-st b{font-size:16px;font-weight:600;color:#fff}.wzb-st span{font-size:13.5px;color:rgba(255,255,255,.6)}
+.wzb-st em{font-style:normal;display:inline-block;padding:0 6px;margin-left:6px;background:var(--accent);color:var(--ink);font-size:11px;font-weight:700;line-height:18px}
+.wzb-acts{display:flex;align-items:center;gap:20px;margin-top:10px}
+.wzb-go{height:52px;padding:0 28px;background:#fff;border:0;color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:10px}.wzb-go:hover{background:#EDEAE2}
+.wzb-later{background:none;border:0;padding:0;font:inherit;font-size:14px;color:rgba(255,255,255,.75);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.wzb-later:hover{color:#fff}
+@keyframes wzbPop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}@keyframes wzbDraw{to{stroke-dashoffset:0}}@keyframes wzbUp{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
 .pr:has(.pr-hd.is-2){--pr-hd-h:45px}
 .pr-hd.is-2{height:45px;box-sizing:border-box;padding-top:6px;padding-bottom:6px;align-items:start}
 .pr-hd.is-2 i{display:block;margin-top:2px;font-style:normal;font-weight:500;letter-spacing:.06em;color:#A8A294}
@@ -58283,6 +58329,8 @@ body.dw-open .dw-scrim:not(.tm-scrim){opacity:0}
 .rv-srcfiles .k{margin:0}
 .rv-sf i{font-style:normal;color:var(--t3);margin-left:6px}
 .co-sel{min-width:150px}
+.co-pop{width:300px}.co-pop .co-in{display:block;width:100%;box-sizing:border-box;height:36px;margin:10px 0 0;padding:0 10px;border:1px solid var(--stroke);font:inherit;font-size:13.5px;color:var(--ink);background:#fff;border-radius:0}
+.co-pop .co-in:focus{outline:none;border-color:var(--ink)}.co-pop .co-err{margin:6px 0 0;font-size:12px;color:var(--t2)}.co-pop .pub-a{margin-top:12px}
 .co-sel.is-gap{color:var(--error);border-color:#E9C6C0}
 
 /* Hero text at regular weight; who updated sits under when */
@@ -58634,7 +58682,6 @@ body.dw-open .dw-scrim:not(.tm-scrim){opacity:0}
     </button>
     <span class="app-avatar" aria-hidden="true">QH</span>
   </header>
-  <div class="pb-strip" id="pbStrip" role="note" hidden><svg class="i" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".6" fill="currentColor" stroke="none"/></svg><span id="pbStripT"></span><button class="pb-strip-x" type="button" aria-label="Dismiss" onclick="if(L.libTab==='template') L.tplStripOff=true; else L.stripOff=true;$('pbStrip').hidden=true"><svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button></div>
 
   <div class="body">
     <!-- RIGHT: work area -->
@@ -58658,7 +58705,7 @@ body.dw-open .dw-scrim:not(.tm-scrim){opacity:0}
               <button class="active" data-f="all">All <i data-c="all"></i></button>
               <button data-f="pub" data-tip="Scopes can use these. Includes books with unpublished changes.">Published <i data-c="pub"></i></button>
               <button data-f="prog" data-tip="Published books where someone is editing the next version. Scopes keep using the published one.">Unpublished changes <i data-c="prog"></i></button>
-              <button data-f="draft" data-tip="Still being set up. No scopes can use them yet.">Not published <i data-c="draft"></i></button>
+              <button data-f="draft" data-tip="Still being set up. No scopes can use them yet.">Draft <i data-c="draft"></i></button>
               
             </div>
             <span class="pb-tools-sp"></span>
@@ -58953,7 +59000,7 @@ const US_STATES = [['AL','Alabama'],['AK','Alaska'],['AZ','Arizona'],['AR','Arka
 function kaiMarkets(fn,arg){ try{ const w=parent.document.getElementById('pg-markets').contentWindow; if(w && w[fn]) w[fn](arg); }catch(e){} }
 /* Time of the last update: real when edited here, otherwise a fixed sample time. */
 const nowTime = () => new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-const editTime = o => o.time || (()=>{ let h=0; for(const c of (o.id||o.name||'')) h=(h*31+c.charCodeAt(0))>>>0; const hr=8+h%10, mn=(h>>4)%60; return `${hr>12?hr-12:hr}:${String(mn).padStart(2,'0')} ${hr>=12?'PM':'AM'}`; })();
+const editTime = o => o.time || (()=>{ let h=0; for(const c of (o.id||o.name||'')) h=(h*31+c.charCodeAt(0))>>>0; const hr=8+h%10, mn=(h>>>4)%60; return `${hr>12?hr-12:hr}:${String(mn).padStart(2,'0')} ${hr>=12?'PM':'AM'}`; })();
 /* Where a book came from, in a few words. The full detail shows on hover. */
 const fromShort = b => { const f=b.from||''; if(/^Saved from/.test(f)) return 'Saved from a scope'; const scan=/first scan/i.test(f), files=/partner|historical|price book|price book|files/i.test(f);
   return scan&&files ? 'First scan + partner files' : files ? 'Partner files' : scan ? 'First scan' : f; };
@@ -58965,13 +59012,13 @@ const tplBooks = id => BOOKS.filter(b=>tplOf(b).id===id);
 const MARKETS = [...new Set(BOOKS.map(b=>b.market))];
 /* Price book words stay apart from scope words (Draft, In progress, Completed, Closed, Archived). */
 /* One verb, publish. Published books may also have unpublished changes (a new version being edited). */
-const ST_LABEL = {pub:'Published', prog:'Published', draft:'Not published'};
+const ST_LABEL = {pub:'Published', prog:'Published', draft:'Draft'};
 /* One tag set for version states everywhere: same as the price book list. */
 const verTag = st => `<span class="st ${st==='Published'?'is-pub':st==='Archived'?'is-arch':st==='Unpublished'?'is-unpub':'is-draft'}">${esc(st)}</span>`;
 const inFilter = (b,f) => f==='all' || (f==='pub' ? b.status!=='draft' : b.status===f);
 const ST_TIP = {
   pub:'Published: scopes can use this price book. New scopes start from the published version.',
-  draft:'Not published: this price book is still being set up. No scopes can use it until you publish it.',
+  draft:'Draft: this price book is still being set up. No scopes can use it until you publish it.',
   prog:'Unpublished changes: someone is editing the next version. Scopes keep using the published version until you publish the changes.' };
 const stTag = b => `<span class="st is-${b.status==='prog'?'pub':b.status}" data-tip="${ST_TIP[b.status==='prog'?'pub':b.status]}">${ST_LABEL[b.status]}</span>${b.status==='prog'?`<span class="st-flag" data-tip="${ST_TIP.prog}">Unpublished changes</span>`:''}`;
 /* A draft that's still matching its sources to the Foundational Template. */
@@ -58989,7 +59036,7 @@ function todo(b){
 function version(b){
   if(isMatching(b)) return 'v1 · building · matching';
   if(b.live && b.draft) return b.live+' published · editing '+b.draft;
-  return b.live ? b.live+' published' : b.draft;
+  return b.live ? b.live+' published' : b.draft+' draft';
 }
 const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function visible(){
@@ -59649,13 +59696,13 @@ function wzGo(i){
 }
 /* Demo shortcut: the price book has just been made from the sample cost book, with its decisions waiting on Pricing. */
 window.kfDraft=function(){
-  if(BOOKS.some(b=>b.dec&&!b.dec.done)){ const b=BOOKS.find(b=>b.dec&&!b.dec.done); L.pr.show='all'; openBook(b.id,'pricing'); return; }
+  if(BOOKS.some(b=>b.dec&&!b.dec.done)){ const b=BOOKS.find(b=>b.dec&&!b.dec.done); rvStart(b.id); return; }
   openKaiEdit(); const d=document;
   d.querySelector('#nbFrom .opt[data-s="book"]').click();
   d.querySelector('[data-via="book"] [data-v="file"]').click();
   d.getElementById('nbDemoFilesBook').click();
   wzNext(); clearTimeout(nb.readT); nb.reading=false; wzSync();
-  setTimeout(()=>{ createBook(); L.pr.show='all'; if(L.view==='book') bookTab('pricing'); },60);
+  setTimeout(()=>{ createBook(); },60);
 };
 function wzNext(){ if(!wzOk(WZ.i)) return; WZ.i===WZ.steps.length-1 ? wzMaking() : wzGo(WZ.i+1); }
 /* A short "making your price book" screen between Create and the new book. */
@@ -59669,7 +59716,27 @@ function wzMaking(){
   document.body.appendChild(o);
   const li=[...o.querySelectorAll('li')]; li.forEach((x,i)=>setTimeout(()=>{ li.forEach((y,j)=>{ y.classList.toggle('is-done',j<i); y.classList.toggle('is-on',j===i); }); },i*550));
   setTimeout(()=>{ li.forEach(y=>{ y.classList.remove('is-on'); y.classList.add('is-done'); }); },steps.length*550);
-  setTimeout(()=>{ createBook(); o.classList.add('is-out'); setTimeout(()=>o.remove(),250); },steps.length*550+350);
+  setTimeout(()=>{ createBook(); wzbDone(o); },steps.length*550+350);
+}
+/* The book exists now, as a draft: say so loudly, then hand over to the review. */
+function wzbDone(o){ const b=BOOKS.find(x=>x.id===L.book); if(!b||b.status!=='draft'){ o.classList.add('is-out'); setTimeout(()=>o.remove(),250); return; }
+  const left=rvLeft(b), c=b.chk||{trades:[0,0]}, noCo=c.trades[1]-c.trades[0], jobs=`${esc(b.label||b.job)} jobs${b.market&&b.market!=='No market yet'?' in '+esc(b.market):''}`;
+  o.setAttribute('role','dialog'); o.setAttribute('aria-label','Price book created');
+  o.innerHTML=`<div class="wzb-c wzb-done"><span class="wzb-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+    <span class="wzb-eb">Draft created · ${esc(b.draft||'v1')}</span>
+    <h2>${esc(b.market)} · ${esc(title(b))} is ready to review</h2>
+    <p class="wzb-sub">It’s a <b>draft</b>, so no ${jobs} use it yet. Check four things, then publish it.</p>
+    <div class="wzb-steps">
+      <div class="wzb-st"><i>01</i><b>Trades</b><span>${noCo?`Who does each trade. ${noCo} ${noCo===1?'has':'have'} no contractor yet.`:'Who does each trade, and how it’s priced.'}</span></div>
+      <div class="wzb-st"><i>02</i><b>Departments</b><span>The GL code for each Department.</span></div>
+      <div class="wzb-st"><i>03</i><b>What needs you${left?`<em>${left}</em>`:''}</b><span>${left?`Things Kai wasn’t sure about. Decide them before publishing.`:'Nothing. Kai was sure about everything.'}</span></div>
+      <div class="wzb-st"><i>04</i><b>Overview</b><span>A last look, then publish it for ${jobs}.</span></div></div>
+    <div class="wzb-acts"><button type="button" class="wzb-go" id="wzbGo">Start review <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      <button type="button" class="wzb-later" id="wzbLater">Review later</button></div></div>`;
+  const out=()=>{ o.classList.add('is-out'); setTimeout(()=>o.remove(),250); };
+  o.querySelector('#wzbGo').onclick=out;
+  o.querySelector('#wzbLater').onclick=()=>{ L.rv=null; bookTab('overview'); out(); };
+  setTimeout(()=>o.querySelector('#wzbGo').focus(),500);
 }
 /* What the guided demo should point at in this flow. */
 function wzTarget(){
@@ -59696,7 +59763,7 @@ function createBook(){
   if(fromTpl) base.tpl=fromTpl.id;
   let b; const S=nb.srcs, scs=SCANS.filter(x=>nb.scans.has(x.id)), src=S.has('clone')&&!fromTpl?BOOKS.find(x=>x.id===cv):null;
   if(S.has('tpl')){
-    b={...base, status:'pub', live:'v1', sup, from:`Scratch`, chk:{trades:[0,14,'No contractors assigned yet'], pricing:[0,T], durations:[0,T], shop:T}};
+    b={...base, status:'draft', draft:'v1', sup, from:`Scratch`, chk:{trades:[0,14,'No contractors assigned yet'], pricing:[0,T], durations:[0,T], shop:T}};
   } else {
     const parts=[], mix=[];
     if(src){ parts.push(`Cloned from ${src.market} · ${title(src)} ${src.live||src.draft}`); mix.push({lbl:`${src.market} · ${title(src)}`, note:'Cloned book'}); }
@@ -59705,7 +59772,7 @@ function createBook(){
     if(S.has('files')){ parts.push(`Partner files (${nb.files.map(f=>f.name).join(', ')})`); mix.push({lbl:'Your files', note:nb.files.length+' files'}); }
     const n=Math.min(T, scs.reduce((a,x)=>a+x.tasks,0));
     const chk = src ? JSON.parse(JSON.stringify(src.chk)) : fromTpl&&!scs.length&&!S.has('files') ? {trades:[0,14,'No contractors assigned yet'], pricing:[0,T], durations:[0,T], shop:T} : scs.length ? {trades:[8,14,'6 trades have no contractor'], pricing:[n,T], durations:[n,T], shop:T-n} : undefined;
-    b={...base, status:'pub', live:'v1', sup, from:parts.join(' + '), chk, mix:{srcs:mix, scopes:scs.length>1&&mix.length===scs.length}};
+    b={...base, status:'draft', draft:'v1', sup, from:parts.join(' + '), chk, mix:{srcs:mix, scopes:scs.length>1&&mix.length===scs.length}};
     if(src){ b.clonedFrom=`${src.market} · ${title(src)}`; const tag=m+' · '+(base.label||job); if(!src.clonedTo.includes(tag)) src.clonedTo.push(tag); }
     if(S.has('files')){ b.match={ok:0,review:0,none:0}; b.files=nb.files.map(f=>({name:f.name, kind:f.kind})); }
   }
@@ -59713,15 +59780,15 @@ function createBook(){
   BOOKS.push(b);
   { const zi=document.getElementById('nmZip'), zv=zi.value.trim(); if(/^\d{5}$/.test(zv) && !nb.zips.includes(zv)) nb.zips.push(zv); zi.value=''; }
   if(isNewMkt){ const mk={name:m, st:document.getElementById('nmSt').value, zips:[...nb.zips]}; DEMO.markets.push(mk); kaiMarkets('kaiAddMarket',mk); }
-  const bk={name:`${m} · ${base.label||job}`, mktName:m, job, status:'pub'}; DEMO.books=DEMO.books||[]; DEMO.books.push(bk); kaiMarkets('kaiAddBook',bk);
+  const bk={name:`${m} · ${base.label||job}`, mktName:m, job, status:'draft'}; DEMO.books=DEMO.books||[]; DEMO.books.push(bk); kaiMarkets('kaiAddBook',bk);
   closeNew(); state.filter='all';
   document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('active',x.dataset.f==='all'));
   document.getElementById('sbQ').value='';
   render();
   const el=document.querySelector('.shelf-mkt[data-mkt="'+m.replace(/"/g,'')+'"]');
   if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); el.classList.add('is-flash'); setTimeout(()=>el.classList.remove('is-flash'),1600); }
-  if(!isMatching(b)){ const scs=SCANS.filter(x=>nb.scans.has(x.id)), ms=(b.mix&&b.mix.srcs.length)||0; b.dec=makeDec(b, nb.srcs.has('scan')?'scope':nb.srcs.has('clone')&&!fromTpl?'clone':'kai', ms>1?(b.mix.scopes?`${scs.length} past scopes`:'your sources'):nb.srcs.has('scan')&&scs[0]?scs[0].addr.split(',')[0]:nb.srcs.has('clone')?b.clonedFrom:''); openBook(b.id,'decide'); toast(`${isNewMkt?m+' added to Markets. ':''}${name} created. ${decItems(b.dec).length} decisions need you.`); return; }
-  if(isMatching(b)){ revData(b); toDecide(b); const later=nb.later; nb.later=false; const nLook=revData(b).lines.filter(l=>!l.res).length; L.pr.show='all'; openBook(b.id, later?'overview':'pricing'); toast(`${isNewMkt?m+' added to Markets. ':''}${name} created.${nLook?` ${nLook} lines from your files need a look.`:''}`); return; }
+  if(!isMatching(b)){ const scs=SCANS.filter(x=>nb.scans.has(x.id)), ms=(b.mix&&b.mix.srcs.length)||0; b.dec=makeDec(b, nb.srcs.has('scan')?'scope':nb.srcs.has('clone')&&!fromTpl?'clone':'kai', ms>1?(b.mix.scopes?`${scs.length} past scopes`:'your sources'):nb.srcs.has('scan')&&scs[0]?scs[0].addr.split(',')[0]:nb.srcs.has('clone')?b.clonedFrom:''); rvStart(b.id); toast(`${isNewMkt?m+' added to Markets. ':''}${name} created. ${decItems(b.dec).length} decisions need you.`); return; }
+  if(isMatching(b)){ revData(b); toDecide(b); const later=nb.later; nb.later=false; const nLook=revData(b).lines.filter(l=>!l.res).length; L.pr.show='all'; if(later) openBook(b.id,'overview'); else rvStart(b.id); toast(`${isNewMkt?m+' added to Markets. ':''}${name} created.${nLook?` ${nLook} lines from your files need a look.`:''}`); return; }
   toast(`${isNewMkt?m+' added to Markets. ':''}${name} created`);
 }
 let tT; function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(tT); tT=setTimeout(()=>t.classList.remove('show'),2200); }
@@ -59856,8 +59923,8 @@ function kaiRec(t, market){
 }
 /* Kai's default budget for a task, by finish level, from market data. Used until the org sets its own rate. */
 function kaiBudget(t, market, finish){ const r=kaiRec(t,market), m=((FINISH.find(x=>x[0]===(finish||'Standard'))||[0,1])[1]); return {labor:r.labor==null?null:round2(r.labor*m), mat:r.mat==null?null:round2(r.mat*m)}; }
-/* Department defaults: how products are grouped and shopped, so they set who
-   picks and who buys (and the GL code). Trades set who does the work. */
+/* Department defaults: how products are grouped and shopped; they hold the GL code.
+   Trades hold the three roles (Selected, Purchased, Performed by), per Design Reference frame 4.2. */
 const DEPT_DEF = {
   'Appliances':['5100','Org','Org'], 'Flooring & Tile':['5200','Org','Org'], 'Kitchen':['5300','Org','Org'], 'Bath':['5400','Org','Contractor'],
   'Lighting & Fans':['5500','Org','Contractor'], 'Paint & Walls':['5600','Org','Contractor'], 'Doors & Windows':['5700','Org','Org'],
@@ -59916,7 +59983,7 @@ function eff(b, t){
   const setup=g('setup',tr), cost=g('cost',tr);
   const tgt = a.labor!=null ? round2((a.labor+(a.mat||0))*.95) : null;
   const sees = a.sees || (setup==='Bid' ? ['Scope & specs','Photos'] : isAllow(setup) ? [setup==='Budget'?'Material budget':'Allowance amount','Scope & specs','Photos','Product'] : ['Rate','Scope & specs','Photos','Product']);
-  return { answered:a.answered, setup, cost, bidReq:g('bidReq',tr), sel:g('sel',dp), pur:g('pur',dp), perf:g('perf',tr), dur:a.hasDur?g('dur',tr):null,
+  return { answered:a.answered, setup, cost, bidReq:g('bidReq',tr), sel:g('sel',tr), pur:g('pur',tr), perf:g('perf',tr), dur:a.hasDur?g('dur',tr):null,
            labor:a.labor, mat:a.mat, rate:round2((a.labor||0)+(a.mat||0)),
            allowance:a.allowance!=null?a.allowance:a.mat, lo:a.lo!=null?a.lo:-10, hi:a.hi!=null?a.hi:15,
            target:a.target!=null?a.target:tgt, ceiling:a.ceiling!=null?a.ceiling:(tgt!=null?round2(tgt*1.2):null),
@@ -59928,7 +59995,7 @@ function eff(b, t){
 /* The fields set differently from their default, and what that default is. No default means nothing to differ from. */
 function ovDiff(t,a,tr,dp){ const out={}, nm=(k,v)=>k==='setup'&&v==='Budget'?'Allowance':k==='dur'?durFmt(v):v;
   Object.keys(a.ov).forEach(k=>{ if(k==='setup'&&t.verb==='Document') return; if(k==='cost'&&!['Split','Blended'].includes(a.ov[k])) return;
-    const dept=k==='sel'||k==='pur', def=nm(k,(dept?dp:tr)[k]); if(def==null||def===''||def===nm(k,a.ov[k])) return;
+    const dept=false, def=nm(k,tr[k]); if(def==null||def===''||def===nm(k,a.ov[k])) return;
     out[k]=`${dept?t.n.dept:t.n.trade} default: ${k==='bidReq'?(def?'bid required':'bid not required'):def}`; });
   return out; }
 /* Keep the book's checklist (and so its card) in step with its answers. */
@@ -59950,6 +60017,33 @@ const $ = id => document.getElementById(id);
 const XSV='<svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8"/></svg>';
 const LOCK='<svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>';
 
+/* Review before publishing: a new draft walks through Trades & Departments, then what Kai asked about, then the Overview. */
+const RV=[{k:'trades',by:'trade',lbl:'Trades'},{k:'trades',by:'dept',lbl:'Departments'},{k:'pricing',lbl:'What needs you'},{k:'overview',lbl:'Overview'}];
+const RV_NEED=2, RV_LAST=3;
+const rvOn = b => !!(L.rv && b && L.rv.id===b.id && b.status==='draft');
+const rvLeft = b => b.dec&&!b.dec.done ? decOpen(b.dec) : 0;
+function rvStart(id){ const b=BOOKS.find(x=>x.id===id); if(!b) return; L.rv={id, i:0, max:0}; L.tr='trade'; openBook(id,'trades'); }
+function rvGo(i){ const b=BOOKS.find(x=>x.id===L.book); if(!rvOn(b)) return; i=Math.max(0,Math.min(RV.length-1,i)); if(i===RV_LAST&&rvLeft(b)) i=RV_NEED;
+  L.rv.i=i; L.rv.max=Math.max(L.rv.max,i); if(RV[i].by) L.tr=RV[i].by; if(i===RV_NEED) L.pr.show='need'; bookTab(RV[i].k,true); }
+addEventListener('resize',()=>{ const f=document.getElementById('rvFt'), w=document.querySelector('.work'); if(f&&w) f.style.left=w.getBoundingClientRect().left+'px'; });
+function rvExit(done){ L.rv=null; showView(); renderBook(); if(done) toast('Review done. Publish the book when you’re ready.'); }
+function rvBar(b){ const i=L.rv.i, left=rvLeft(b);
+  const sub=['Check who does each trade, who picks and buys, and how it’s priced','Check each Department’s GL code','Decide what Kai wasn’t sure about','Take a last look, then publish'][i];
+  return `<div class="rvw-bar"><span class="rvw-tag" title="Draft ${esc(b.draft||'v1')}: jobs can’t use it until you publish">Draft · ${esc(b.draft||'v1')}</span>
+      <div class="rvw-hd" title="Step ${i+1} of ${RV.length} · ${sub}"><b>Reviewing ${esc(b.market)} · ${esc(title(b))}</b></div><div class="wz-prog rvw-prog">${RV.map((st,k)=>{ const can=k!==i&&!(k===RV_LAST&&left)&&(k<=L.rv.max||k===i+1);
+    return `<button type="button" class="wz-pi${k===i?' is-on':k<i||k<=L.rv.max?' is-done':''}" ${can?`onclick="rvGo(${k})"`:'disabled'}><i></i><span>${k+1} · ${k===RV_NEED?(left?`${left} ${left===1?'task needs':'tasks need'} review`:'Nothing left to review'):st.lbl}</span></button>`; }).join('')}</div><button class="rvw-x" type="button" onclick="rvExit()">Exit review</button></div>`; }
+function rvFoot(b){ let f=document.getElementById('rvFt'); const on=L.view==='book'&&rvOn(b);
+  if(!on){ if(f) f.remove(); return; }
+  if(!f){ f=document.createElement('div'); f.id='rvFt'; f.className='wz-ft rvw-ft'; document.body.appendChild(f); }
+  f.style.left=document.querySelector('.work').getBoundingClientRect().left+'px';
+  const i=L.rv.i, left=rvLeft(b), c=b.chk||{trades:[0,0]}, noCo=c.trades[1]-c.trades[0];
+  const note=[ noCo?`Check each trade’s contractor. ${noCo} ${noCo===1?'trade has':'trades have'} none yet; you can add them later.`:'Every trade has a contractor.',
+    'Check each Department’s GL code. Items can use their own in Pricing.',
+    left?`Decide the ${left} ${left===1?'thing':'things'} Kai asked about to continue.`:'Everything Kai asked about is decided.',
+    'Looks right? Publish it so new jobs can start from it.' ][i];
+  f.innerHTML=`<div class="wz-ft-in"><span class="wz-need">${note}</span>
+    ${i?`<button class="dw-btn" type="button" onclick="rvGo(${i-1})">Back</button>`:''}
+    ${i<RV_LAST?`<button class="dw-btn is-primary" type="button" onclick="rvGo(${i+1})"${i===RV_NEED&&left?' disabled':''}>Continue</button>`:`<button class="tb-cta is-pub rvw-pub" type="button" onclick="pubAsk(BOOKS.find(x=>x.id==='${b.id}'),this)">Publish price book</button>`}</div>`; }
 function tabsHtml(list, cur, fn){
   return list.map(([k,l,off])=>`<span class="wmode-wrap${k===cur?' active':''}"><button class="wmode${k===cur?' active':''}${off?' is-off':''}" type="button" ${off?'':`onclick="${fn}('${k}')"`}>${l}${off?`<span class="wmode-tag">${off}</span>`:''}</button></span>`).join('');
 }
@@ -59972,34 +60066,33 @@ function showView(){
   $('workTabs').innerHTML = lib ? ''
     : isMatching(b) ? tabsHtml([['review','Review'],['overview','Overview'],['trades','Trades & Departments','After review'],['pricing','Pricing','After review'],['shop','Shop','After review']], L.bookTab, 'bookTab')
     : tabsHtml([['overview','Overview'],['trades','Trades & Departments'],['groups','Groups'],['pricing',b.dec&&!b.dec.done&&decOpen(b.dec)?`Pricing <i class="wmode-n">${decOpen(b.dec)}</i>`:'Pricing'],['shop','Shop']], L.bookTab==='decide'?'pricing':L.bookTab, 'bookTab');
+  if(!lib&&rvOn(b)) $('workTabs').innerHTML=rvBar(b);
+  rvFoot(b);
   $('tbBack').hidden = true;
   $('tbBack').title = L.fromTpl&&tplById(L.fromTpl) ? 'Back to the '+tplName(tplById(L.fromTpl)) : 'Back to Price books';
   $('tbT').textContent = lib ? (APP==='templates'?'Templates':'Price books') : `Price book · ${b.market} · ${b.label||b.job}`;
   $('tbS').textContent = lib ? '' : version(b);
   $('tbS').hidden = lib;
-  const cta=$('tbCta');
+  const cta=$('tbCta'); cta.classList.remove('is-pub'); pubClose();
   cta.classList.toggle('is-quiet', lib && L.libTab==='books' && !BOOKS.length);
   if(lib){ cta.hidden=false; const t=L.libTab==='template'; cta.innerHTML='<svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9"/></svg>'+(t?'New template':'New price book'); cta.onclick=t?()=>openNewTpl(L.tpl.id):openNew; }
   else if(isMatching(b)){ cta.hidden=!!b.reading; cta.textContent='Finish review'; cta.onclick=()=>finishReview(b.id); }
+  else if(b.status==='draft'&&rvOn(b)){ cta.hidden=true; }
+  else if(b.status==='draft'){ cta.hidden=false; cta.classList.add('is-pub'); cta.textContent='Publish price book'; cta.onclick=e=>pubAsk(b,e.currentTarget); }
   else if(b.dec&&!b.dec.done){ cta.hidden=true; }
   else if(b.id==='kai-base'){ cta.hidden=false; cta.textContent='Upload files'; cta.onclick=()=>openKaiEdit(); }
   else if(b.status==='pub' && !(b.open||b.closed)){ cta.hidden=true; }
   else if(b.status==='pub'){ cta.hidden=false; cta.textContent=`Start ${nextV(b.live)}`; cta.onclick=()=>startVersion(b); }
   else { cta.hidden=false; cta.textContent=`Publish ${b.draft}`; cta.onclick=()=>publish(b); }
-  /* The blue info bar explains the library pages; inside a price book it's gone. */
-  const tpOn = lib && L.libTab==='template';
-  $('pbStrip').hidden = !lib || (tpOn ? !!L.tplStripOff : !!L.stripOff);
-  $('pbStripT').textContent = tpOn
-    ? `Templates hold the items, tasks and groups new price books start from. Price books already built don’t change.`
-    : `One price book per market and job type. New scopes use it; existing ones don’t change.`;
   closeSide();
   document.querySelector('.work-body').scrollTop=0;
 }
 const nextV = v => 'v'+((parseInt((v||'v0').slice(1))||0)+1);
 function libTab(k){ L.libTab=k; if(k==='template'){ L.tpl.id=null; closeSide(); } showView(); if(k==='template') renderTemplate(); else render(); }
-function bookTab(k){ if(SC.on||L.pr.sku) closeSide(); if(L.grp&&k!=='groups'){ L.grp=null; closeSide(); } const moved=L.bookTab!==k; L.bookTab=k; showView(); renderBook(); if(moved) document.querySelector('.work-body').scrollTop=0; }
+function bookTab(k,fromRv){ { const bb=BOOKS.find(x=>x.id===L.book); if(!fromRv&&rvOn(bb)){ let j=RV.findIndex(x=>x.k===k); if(k==='trades'&&L.rv.i===1) j=1; if(j<0||(j===RV_LAST&&rvLeft(bb))) L.rv=null; else { L.rv.i=j; L.rv.max=Math.max(L.rv.max,j); if(RV[j].by) L.tr=RV[j].by; } } }
+  if(SC.on||L.pr.sku) closeSide(); if(L.grp&&k!=='groups'){ L.grp=null; closeSide(); } const moved=L.bookTab!==k; L.bookTab=k; showView(); renderBook(); if(moved) document.querySelector('.work-body').scrollTop=0; }
 function openBook(id, tab){ if(SC.on) closeSide(); if(!tab||tab==='review'){ const bb=BOOKS.find(x=>x.id===id); if(bb&&isMatching(bb)){ if(bb.reading) tab='review'; else { toDecide(bb); tab='decide'; } } } L.fromTpl = L.view==='library' && L.libTab==='template' ? L.tpl.id : (L.view==='book' ? L.fromTpl : null); L.view='book'; L.book=id; L.bookTab=tab||'overview'; L.pr.key=null; showView(); renderBook(); }
-function closeBook(){ L.view='library'; L.libTab='books'; L.fromTpl=null; showView(); render(); }
+function closeBook(){ L.rv=null; L.view='library'; L.libTab='books'; L.fromTpl=null; showView(); render(); }
 function backToTpl(id){ L.fromTpl=null; openTpl(id); }
 function navTo(k){ L.fromTpl=null; if(k==='template') openTpl(null); else closeBook(); }
 function goBack(){ const t=L.fromTpl&&tplById(L.fromTpl); if(t) backToTpl(t.id); else closeBook(); }
@@ -60009,8 +60102,24 @@ function publish(b){
   if(n && !confirm2(b,n)) return;
   /* File lines nobody got to are kept, as non-standard tasks. */
   let ns=0; if(typeof REV!=='undefined' && REV[b.id]) REV[b.id].lines.forEach(l=>{ if(!l.res){ l.res={how:'ns'}; ns++; } });
-  logChange(b,`Published ${b.draft}`); b.live=b.draft; b.draft=null; b.status='pub'; b.edited='Nov 23, 2026';
+  L.rv=null; const first=!b.live; logChange(b,`Published ${b.draft}`); b.live=b.draft; b.draft=null; b.status='pub'; b.edited='Nov 23, 2026';
+  if(first){ kaiMarkets('kaiPubBook',`${b.market} · ${b.label||b.job}`); const d=(DEMO.books||[]).find(x=>x.name===`${b.market} · ${b.label||b.job}`); if(d) d.status='pub'; }
+  if(first){ toast(`${b.market} · ${title(b)} is published. New ${b.label||b.job} jobs in ${b.market} start from it.`); showView(); renderBook(); return; }
   toast(`${b.live} published.${ns?` ${ns} file ${ns===1?'line nobody reviewed was':'lines nobody reviewed were'} added as non-standard tasks.`:''} Open scopes keep their version until they choose to update.`); showView(); renderBook();
+}
+/* Publishing a draft: a small pop-up under the button says who can use the book from now on. */
+function pubClose(){ const o=document.getElementById('pubPop'); if(o) o.remove(); }
+function pubAsk(b,btn){
+  if(document.getElementById('pubPop')){ pubClose(); return; }
+  const open=b.dec&&!b.dec.done?decOpen(b.dec):0, c=b.chk||{trades:[0,0]}, noCo=c.trades[1]-c.trades[0], jobs=`${esc(b.label||b.job)} jobs${b.market&&b.market!=='No market yet'?' in '+esc(b.market):''}`;
+  const o=document.createElement('div'); o.id='pubPop'; o.className='pub-pop'; o.setAttribute('role','dialog'); o.setAttribute('aria-label','Publish price book');
+  o.innerHTML = open ? `<b>Decide what Kai asked about first</b><p>${open} ${open===1?'thing still needs':'things still need'} you. Once they’re decided, you can publish.</p>
+      <div class="pub-a"><button type="button" class="btn-s" onclick="pubClose()">Not now</button><button type="button" class="btn-s is-ink" onclick="pubClose();L.pr.show='need';bookTab('pricing')">Show them</button></div>`
+    : `<b>Publish ${esc(b.market)} · ${esc(title(b))}?</b><p>New ${jobs} will start from this book. You can keep editing it after; changes go into the next version.</p>
+      ${noCo?`<p class="pub-w">${noCo} ${noCo===1?'trade has':'trades have'} no contractor yet. You can add them after publishing.</p>`:''}
+      <div class="pub-a"><button type="button" class="btn-s" onclick="pubClose()">Cancel</button><button type="button" class="btn-s is-ink" onclick="pubClose();window.__forcePublish=true;publish(BOOKS.find(x=>x.id==='${b.id}'));window.__forcePublish=false">Publish</button></div>`;
+  document.body.appendChild(o); const r=btn.getBoundingClientRect(); if(r.bottom+o.offsetHeight+16>innerHeight){ o.style.top='auto'; o.style.bottom=(innerHeight-r.top+8)+'px'; } else o.style.top=(r.bottom+8)+'px'; o.style.right=Math.max(8,innerWidth-r.right)+'px';
+  setTimeout(()=>{ const off=e=>{ if(!o.contains(e.target)&&e.target!==btn){ pubClose(); document.removeEventListener('mousedown',off); } }; document.addEventListener('mousedown',off); },0);
 }
 function confirm2(b,n){ return window.__forcePublish || (toast(`${n} setup items are still open. Click Publish again to publish anyway.`), (window.__forcePublish=true, setTimeout(()=>window.__forcePublish=false,4000), false)); }
 
@@ -60020,14 +60129,14 @@ function confirm2(b,n){ return window.__forcePublish || (toast(`${n} setup items
    Price books copy a template when they're created; later template edits
    only reach new price books. */
 /* Info tips: a small (i) beside a label explains what it does. */
-const TIP={"tasks": "Each task is an action on this item, like Replace refrigerator. Leave one out and it isn’t offered when someone scopes this item.", "details": "Where this item sits and who does it by default. Changes reach new price books built on this template, not ones already built.", "dept": "How products are grouped and shopped across the house, like Appliances. Price books set the GL code and who picks and buys by Department.", "trade": "Who does the work by default, like Plumbing. Price books assign contractors and set pricing by trade.", "unit": "How the item is counted and priced: EA each, SF square feet, LF linear feet, SY square yards, SQ roofing squares.", "ptype": "The kind of product this needs, like LVP or ceiling fan. Never a brand or SKU. Shop matches products to tasks by it.", "measure": "Where the quantity comes from on a scope’s Measurements tab. It follows the unit.", "rooms": "Groups where this item is offered when someone scopes. Solid groups are on; click one to remove it, or click a dashed group to add it. Its settings are the same in every group.", "budget": "Kai’s starting budget from market data, used until a price book sets its own rate. Pick a market to compare.", "across": "How each price book on this template prices the chosen task. Click a price book to change its answer.", "name": "What people call it on site, like Mailbox. Tasks are named from it, like Replace mailbox.", "usedby": "Price books built from this template. They copied it when they were created, so later edits here don’t change them.", "setup": "How a task is priced: Fixed, Allowance or Bid.\nAllowance: an amount to stay within; in Shop, Kai recommends products that fit it.\nBid: the contractor returns a price.\nDocument tasks need no price.", "bidreq": "Whether tasks in this trade require a bid prior to scope approval.", "cost": "How you view the cost.\nBlended: labor and material as one price.\nSplit: labor and material shown separately.", "perf": "Who does the work: your own crew (Org) or a contractor.", "dur": "How long tasks in this trade take, in hours, days or weeks. A task can be set differently in Pricing.", "ovr": "Tasks set differently in Pricing. They don’t follow these defaults.", "cos": "The default contractor for this trade. The list shows contractors assigned to this market. If none is picked, the General Contractor is used.", "gl": "The accounting code for purchases in this Department.", "sel": "Who picks the product: your org or the contractor.", "pur": "Who buys the product: your org or the contractor.", "roles": "Selected by: picks the product.\nPurchased by: buys it.\nPerformed by: does the work.\nEach is Org or Contractor.", "sees": "What shows on the Scope of Work and the bid request for this task.", "shelf": "The products and labor that make up this task. Picks here become the defaults for new scopes.", "timing": "How long this task takes, in hours, days or weeks. Set by trade; a task can be set differently.", "thresh": "How far a job’s price can go below or above this before someone has to approve it.", "tpl": "The items, tasks and groups this price book starts from. Kai suggests one that fits the property type, job type or market."};
+const TIP={"tasks": "Each task is an action on this item, like Replace refrigerator. Leave one out and it isn’t offered when someone scopes this item.", "details": "Where this item sits and who does it by default. Changes reach new price books built on this template, not ones already built.", "dept": "How products are grouped and shopped across the house, like Appliances. Price books set the GL code and who picks and buys by Department.", "trade": "Who does the work by default, like Plumbing. Price books assign contractors and set pricing by trade.", "unit": "How the item is counted and priced: EA each, SF square feet, LF linear feet, SY square yards, SQ roofing squares.", "ptype": "The kind of product this needs, like LVP or ceiling fan. Never a brand or SKU. Shop matches products to tasks by it.", "measure": "Where the quantity comes from on a scope’s Measurements tab. It follows the unit.", "rooms": "Groups where this item is offered when someone scopes. Solid groups are on; click one to remove it, or click a dashed group to add it. Its settings are the same in every group.", "budget": "Kai’s starting budget from market data, used until a price book sets its own rate. Pick a market to compare.", "across": "How each price book on this template prices the chosen task. Click a price book to change its answer.", "name": "What people call it on site, like Mailbox. Tasks are named from it, like Replace mailbox.", "usedby": "Price books built from this template. They copied it when they were created, so later edits here don’t change them.", "setup": "How a task is priced: Fixed, Allowance or Bid.\nAllowance: an amount to stay within; in Shop, Kai recommends products that fit it.\nBid: the contractor returns a price.\nDocument tasks need no price.", "bidreq": "Whether tasks in this trade require a bid prior to scope approval.", "cost": "What contractors bid on, for trades that go to bid.\nBlended: one price for labor and material.\nSplit: labor and material priced separately.", "perf": "Who does the work: your own crew (Org) or a contractor.", "dur": "How long tasks in this trade take, in hours, days or weeks. A task can be set differently in Pricing.", "ovr": "Tasks set differently in Pricing. They don’t follow these defaults.", "cos": "The default contractor for this trade. The list shows contractors assigned to this market. If none is picked, the General Contractor is used.", "gl": "The accounting code for purchases in this Department. Each item can use its own.", "sel": "Who picks the product: your org or the contractor.", "pur": "Who buys the product: your org or the contractor.", "roles": "Selected by: picks the product.\nPurchased by: buys it.\nPerformed by: does the work.\nEach is Org or Contractor.", "sees": "What shows on the Scope of Work and the bid request for this task.", "shelf": "The products and labor that make up this task. Picks here become the defaults for new scopes.", "timing": "How long this task takes, in hours, days or weeks. Set by trade; a task can be set differently.", "thresh": "How far a job’s price can go below or above this before someone has to approve it.", "tpl": "The items, tasks and groups this price book starts from. Kai suggests one that fits the property type, job type or market."};
 const ti = t => `<span class="itip" tabindex="0" role="img" aria-label="${esc(t)}" data-tip="${esc(t)}"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".7" fill="currentColor" stroke="none"/></svg></span>`;
 const TPL = {};
 function tplData(id){
   if(TPL[id]) return TPL[id];
   const trades={}, depts={};
-  TRADES2.forEach(t=>{ const d=TRADE_DEF[t]; trades[t]={setup:d[0], bidReq:d[1], cost:'Blended', perf:d[5], dur:d[6]};   /* one price by default (Dec 11: split labor and material comes later) */ });
-  DEPTS.forEach(dp=>{ const d=DEPT_DEF[dp]; depts[dp]={gl:d[0], sel:d[1], pur:d[2]}; });
+  TRADES2.forEach(t=>{ const d=TRADE_DEF[t]; trades[t]={setup:d[0], bidReq:d[1], cost:'Blended', sel:d[3], pur:d[4], perf:d[5], dur:d[6]};   /* one price by default (Dec 11: split labor and material comes later) */ });
+  DEPTS.forEach(dp=>{ const d=DEPT_DEF[dp]; depts[dp]={gl:d[0]}; });
   const x={trades, depts, nouns:{}, added:[]};
   return (TPL[id]=x);
 }
@@ -60613,7 +60722,7 @@ function renderDecide(b,V){
   const why=(x,k)=>({co:`${x.opts&&x.opts.length} contractors do this trade in ${esc(b.market)}`, prods:esc(x.why||''), bd:`Your files say “${esc(x.said||'')}”`,
     bg:x.labor?'Labor only on your files':'No rate on your files', cf:'Your sources disagree', rates:'Differs from Kai’s rate', nt:`Used on ${esc(D.src)}`, ns:`Closest Kai task: ${esc(x.near||'')}`})[k]||'';
   const ctl=(x,k)=>{ const t=x.key&&TK(x.key), u=t?t.n.unit:(x.unit||'');
-    if(k==='co') return pick(x.id, x.opts.map(o=>[o,o]), 'Choose contractor');
+    if(k==='co') return coPick(x);
     if(k==='prods') return pick(x.id, x.opts.map((o,j)=>[j,`${o.name} · ${fmt(o.price)} /${x.unit}`]), 'Choose product');
     if(k==='cf') return pick(x.id, x.opts.map((o,j)=>[j,`${fmt(o.price)} /${u} · ${o.lbl}`]), 'Choose rate');
     if(k==='rates') return pick(x.id, [['yours',`Keep ${fmt(x.yours)}`],['kai',`Kai’s ${fmt(x.kai)}`]], 'Choose rate');
@@ -60674,9 +60783,9 @@ function finishDecide(id, stay){
   D.ns.filter(x=>x.res==='ns').forEach((x,i)=>d.nonstd.push({key:'ns:d'+i, noun:'Mailbox post', verb:'Replace', dept:'Exterior', trade:'Carpentry', unit:'EA', labor:45, mat:60, from:D.src, said:`“${x.said}”`, near:x.near}));
   D.done=true; syncChk(b);
   logChange(b, `Decided ${decItems(D).length} things Kai asked about`, `${TASKS.length} tasks`, []);
-  if(stay) L.pr.show='all';
-  L.bookTab=stay?'pricing':'overview'; showView(); renderBook();
-  toast(stay ? 'Everything that needed you is decided. New scopes start from this book.' : D.kind==='update' ? `${b.draft} is ready. Publish it when you’re happy; open scopes keep ${b.live} until they choose.` : `${b.market} · ${b.label||b.job} is ready. New scopes start from it.`);
+  if(rvOn(b)) L.pr.show='need'; else if(stay) L.pr.show='all';
+  L.bookTab=stay||rvOn(b)?'pricing':'overview'; showView(); renderBook();
+  toast(rvOn(b) ? 'Everything Kai asked about is decided. Continue to the Overview.' : b.status==='draft' ? 'Everything that needed you is decided. Publish the book when you’re ready.' : stay ? 'Everything that needed you is decided. New scopes start from this book.' : D.kind==='update' ? `${b.draft} is ready. Publish it when you’re happy; open scopes keep ${b.live} until they choose.` : `${b.market} · ${b.label||b.job} is ready. New scopes start from it.`);
 }
 /* New book from files: read, then review. */
 function startReading(b){ b.reading=true; revData(b); syncMatch(b); setTimeout(()=>{ const R=revData(b); toDecide(b); if(L.view==='book'&&L.book===b.id){ L.bookTab='decide'; showView(); renderBook(); } toast(`${R.ok.length} lines matched to Kai tasks. ${decOpen(b.dec)} things need you.`); },2800); }
@@ -61347,18 +61456,18 @@ const SEED_LOG = {
   'tpa-turn':[
     {from:'Nov 11', yr:'2026', who:'Q. Hoang', mark:'ink', what:'Changed Paint labor rate to $2.15/SF', ver:'v2', verSt:'Published', n:6, note:'', lines:[{dept:'Paint & Walls', code:'PNT-INS', name:'Install new interior paint', txt:'Labor $1.90 → $2.15 /SF'}]},
     {from:'Oct 02', yr:'2026', who:'Q. Hoang', mark:'done', what:'Published v2', ver:'v2', verSt:'Published', n:212, note:'', lines:[]},
-    {from:'Jul 21', yr:'2026', who:'Q. Hoang', mark:'open', what:'Cloned from Atlanta · Turn v2', ver:'v1', verSt:'Not published', n:212, note:'Same trades, Tampa rates.', lines:[]},
+    {from:'Jul 21', yr:'2026', who:'Q. Hoang', mark:'open', what:'Cloned from Atlanta · Turn v2', ver:'v1', verSt:'Draft', n:212, note:'Same trades, Tampa rates.', lines:[]},
   ],
 };
 const MONTHS3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function bookLog(b){
-  return b.log || (b.log = (SEED_LOG[b.id] || [{from:b.edited.replace(/, \d{4}/,''), yr:'2026', who:b.by, mark:'open', what:'Created this book', ver:b.draft||b.live||'v1', verSt:b.status==='pub'?'Published':b.status==='prog'?'Unpublished':'Not published', n:null, note:b.from, lines:[]}]).map(x=>({...x})));
+  return b.log || (b.log = (SEED_LOG[b.id] || [{from:b.edited.replace(/, \d{4}/,''), yr:'2026', who:b.by, mark:'open', what:'Created this book', ver:b.draft||b.live||'v1', verSt:b.status==='pub'?'Published':b.status==='prog'?'Unpublished':'Draft', n:null, note:b.from, lines:[]}]).map(x=>({...x})));
 }
 /* A real edit made in the prototype. Detail like "6 tasks" gives the count. */
 function logChange(b, what, detail, lines){
   const n = detail && /(\d+)/.test(detail) ? +RegExp.$1 : (lines&&lines.length)||null;
   bookLog(b).unshift({from:'Today', yr:'Nov 23', who:'Q. Hoang', mark:/^Published/.test(what)?'done':/^Started/.test(what)?'open':'ink',
-    what, ver:b.draft||b.live, verSt:b.status==='pub'?'Published':b.status==='prog'?'Unpublished':'Not published', n, note:'', lines:lines||[], live:true});
+    what, ver:b.draft||b.live, verSt:b.status==='pub'?'Published':b.status==='prog'?'Unpublished':'Draft', n, note:'', lines:lines||[], live:true});
 }
 const OA = {open:null, all:false};
 const tcode = t => (t.n.noun.replace(/[^A-Za-z]/g,'').slice(0,3)+'-'+({'Install new':'INS',Replace:'RPL',Remove:'RMV',Repair:'RPR',Document:'DOC'}[t.verb])).toUpperCase();
@@ -61426,7 +61535,7 @@ function renderBookOverview(b,V){
   const rel = relFull ? `<span class="v-tip" data-tip="${esc(relFull)}">${relShort} ${b.clonedTo.length+(b.clonedFrom?1:0)===1&&!b.clonedTo.length?'price book':(b.clonedTo.length===1?'price book':'price books')}</span>` : '<span class="muted">None</span>';
   const band=`<div class="bk-hero">
     <div class="bk-ver"><span class="bk-ver-k${b.status==='prog'?' is-red':''}" data-tip="${ST_TIP[b.status]}">${b.status==='prog'?'Unpublished changes':ST_LABEL[b.status]}</span><span class="bk-ver-v">${esc(b.draft||b.live||'v1')}</span>
-      <span class="bk-ver-s">${b.status==='prog'?esc(b.live)+' is published':b.status==='pub'?'':'Not published yet'}</span></div>
+      <span class="bk-ver-s">${b.status==='prog'?esc(b.live)+' is published':b.status==='pub'?'':'Jobs can’t use it until you publish'}</span>${b.status==='draft'&&!rvOn(b)?`<button type="button" class="bk-rv" onclick="rvStart('${b.id}')">Review step by step</button>`:''}</div>
     <div class="bk-hero-b">
       <div class="bk-hero-top"><div class="bk-hero-t">${bookName(b)}</div></div>
       <div class="bk-hero-s">${b.multi?'Multifamily':'Single-family'} · <i>${S.inB.length} tasks in this book</i></div>
@@ -61473,7 +61582,7 @@ function renderBookOverview(b,V){
   const split=(open,done,seed)=>{ const dr=Math.round(open*.25), cp=Math.round(done*.15), ar=Math.round(done*.08)+(seed%2);
     return [dr, open-dr, cp, Math.max(0,done-cp-ar), Math.min(ar,done)]; };
   const vers=[];
-  if(b.draft) vers.push({v:b.draft, st:b.status==='prog'?'Unpublished':'Not published', c:null});
+  if(b.draft) vers.push({v:b.draft, st:b.status==='prog'?'Unpublished':'Draft', c:null});
   if(b.live){ const lv=parseInt(b.live.slice(1)), liveClosed=lv>1?Math.round(b.closed*.7):b.closed;
     vers.push({v:b.live, st:'Published', c:split(b.open, liveClosed, hash(b.id))});
     if(lv>1) vers.push({v:'v'+(lv-1), st:'Archived', c:split(0, b.closed-liveClosed, hash(b.id)+1)}); }
@@ -61482,7 +61591,7 @@ function renderBookOverview(b,V){
   const useCard=!all?`<div class="card card-pad vz use-empty">
     <div class="vz-h"><span class="vz-t">Scopes using this book</span><span class="vz-s">None yet</span></div>
     <p class="use-empty-t">No scopes use ${esc(b.live||b.draft||'v1')} yet.</p>
-    <p class="inh">${b.live?`New ${b.multi?'multifamily':'single-family'} scopes${b.market&&b.market!=='No market yet'?' in '+esc(b.market):''} start from it once trades and pricing are set.`:'Publish it so new scopes can start from it.'} Publishing a new version later doesn’t change existing scopes.</p>
+    <p class="inh">${b.live?`New ${b.multi?'multifamily':'single-family'} scopes${b.market&&b.market!=='No market yet'?' in '+esc(b.market):''} start from it once trades and pricing are set.`:`Publish it so new ${esc(b.label||b.job)} jobs${b.market&&b.market!=='No market yet'?' in '+esc(b.market):''} can start from it.`} Publishing a new version later doesn’t change existing scopes.</p>
   </div>`:`<div class="card card-pad vz">
     <div class="vz-h"><span class="vz-t">Scopes using this book</span><span class="vz-s">${all} ${all===1?'scope':'scopes'}</span></div>
     <div class="sst">${SST.map((k,i)=>`<button type="button" class="sst-i is-${k.toLowerCase().replace(' ','-')}${SC.on&&SC.st===k?' is-sel':''}" onclick="openScopes('${k}')"${tot[i]?'':' disabled'}><span class="k">${k}</span><span class="hv">${tot[i]}</span></button>`).join('')}</div>
@@ -61534,11 +61643,11 @@ function durP(v){ if(v==null||v==='') return null; if(typeof v==='number') retur
 function durFmt(v,short){ const d=durP(v); if(!d) return ''; return short?`${d.n} ${DUR_U[d.u][2]}`:`${d.n} ${DUR_U[d.u][d.n===1?0:1]}`; }
 function durCtl(v,on,cls,inh){ const own=durP(v), ih=!own&&durP(inh), d=own||{n:'',u:ih?ih.u:'d'}; if(ih) cls=(cls||'')+' is-inh'; else if(!own && /is-li/.test(cls||'')) cls+=' is-inh is-blank'; const fire=`(function(c){ const n=c.querySelector('input').value, u=c.querySelector('select').value; ${on}(n===''?'':n+u); })(this.closest('.dur-c'))`;
   return `<span class="dur-c ${cls||''}" onclick="event.stopPropagation()"><input type="number" min="0" step="0.5" inputmode="decimal" placeholder="${ih?ih.n:'—'}" aria-label="Duration${ih?' (same as task)':''}" title="${ih?'Same as the task. Type a number to set this line item’s own duration.':''}" value="${d.n}" onchange="${fire}"><select aria-label="Duration unit" onchange="${fire}">${Object.entries(DUR_U).map(([k,x])=>`<option value="${k}"${d.u===k?' selected':''}>${x[1]}</option>`).join('')}</select></span>`; }
-const OV_LBL={setup:'Price source',cost:'Cost',bidReq:'Bid required',perf:'Performed by',dur:'Duration',sel:'Selected by',pur:'Purchased by'};
+const OV_LBL={setup:'Price source',cost:'Bid on',bidReq:'Bid required',perf:'Performed by',dur:'Duration',sel:'Selected by',pur:'Purchased by'};
 const ovFmt=(k,v)=>k==='bidReq'?(v?'Yes':'No'):k==='dur'?durFmt(v):String(v);
 function openOvr(scope,name){
   const b=BOOKS.find(x=>x.id===L.book), d=bookData(b), def=d[scope][name];
-  const keys=scope==='trades'?['setup','cost','bidReq','perf','dur']:['sel','pur'];
+  const keys=scope==='trades'?['setup','cost','bidReq','sel','pur','perf','dur']:[];
   const list=TASKS.filter(x=>(scope==='trades'?x.n.trade:x.n.dept)===name && d.tasks[x.key].answered && keys.some(k=>d.tasks[x.key].ov[k]!==undefined && !(k==='setup'&&x.verb==='Document'&&d.tasks[x.key].ov[k]==='None')));
   $('side').innerHTML=`<div class="side-hd"><div><div class="side-eb">${scope==='trades'?'Trade':'Department'} · ${esc(name)}</div><div class="side-t">${list.length} ${list.length===1?'override':'overrides'}</div>
       <div class="side-s">Tasks set differently from ${esc(name)}’s defaults</div></div><button class="side-x" type="button" aria-label="Close" onclick="closeSide()">${XSV}</button></div>
@@ -61557,31 +61666,32 @@ function renderTrades(b,V){
   const overrides=(filter,keys)=>TASKS.filter(x=>filter(x) && d.tasks[x.key].answered && keys.some(k=>d.tasks[x.key].ov[k]!==undefined && !(k==='setup'&&x.verb==='Document'&&d.tasks[x.key].ov[k]==='None'))).length;
   let table;
   if(by==='trade'){
-    table=`<table class="tt"><thead><tr><th>Trade</th><th>Tasks in book</th><th>Contractors in ${esc(b.market)} ${ti(TIP.cos)}</th><th>Price source ${ti(TIP.setup)}</th><th>Bid required ${ti(TIP.bidreq)}</th><th>Cost ${ti(TIP.cost)}</th><th>Performed by ${ti(TIP.perf)}</th><th>Duration ${ti(TIP.dur)}</th><th>Overrides ${ti(TIP.ovr)}</th></tr></thead><tbody>
-    ${TRADES2.map(t=>{ const tr=d.trades[t], n=TASKS.filter(x=>x.n.trade===t).length, ov=overrides(x=>x.n.trade===t,['setup','cost','bidReq','perf','dur']);
+    table=`<table class="tt"><thead><tr><th>Trade</th><th>Tasks in book</th><th>Contractors in ${esc(b.market)} ${ti(TIP.cos)}</th><th>Price source ${ti(TIP.setup)}</th><th>Bid required ${ti(TIP.bidreq)}</th><th>Bid on ${ti(TIP.cost)}</th><th>Selected by ${ti(TIP.sel)}</th><th>Purchased by ${ti(TIP.pur)}</th><th>Performed by ${ti(TIP.perf)}</th><th>Duration ${ti(TIP.dur)}</th><th>Overrides ${ti(TIP.ovr)}</th></tr></thead><tbody>
+    ${TRADES2.map(t=>{ const tr=d.trades[t], n=TASKS.filter(x=>x.n.trade===t).length, ov=overrides(x=>x.n.trade===t,['setup','cost','bidReq','sel','pur','perf','dur']);
       const inUse=used.includes(t), nb=TASKS.filter(x=>x.n.trade===t&&d.tasks[x.key].inBook).length;
       return `<tr class="${inUse?'':'is-unused'}"><td class="nm">${esc(t)}${inUse?'':'<span class="tt-un">Not in this book</span>'}</td><td class="num">${nb}</td>
-        <td><select class="mini-sel co-sel${tr.cos.length||!inUse?'':' is-gap'}" aria-label="Contractor for ${esc(t)}" onchange="setCo('${t}',this.value)"><option value="">None assigned</option>${[...new Set([...CONTRACTORS[t],...tr.cos])].map(c=>`<option${tr.cos[0]===c?' selected':''}>${esc(c)}</option>`).join('')}</select></td>
+        <td><select class="mini-sel co-sel${tr.cos.length||!inUse?'':' is-gap'}" aria-label="Contractor for ${esc(t)}" onchange="if(this.value==='__new')coAsk(this,'${t}',v=>setCo('${t}',v),()=>renderTrades(BOOKS.find(x=>x.id===L.book),$('vBook')));else setCo('${t}',this.value)"><option value="">None assigned</option>${[...new Set([...CONTRACTORS[t],...tr.cos])].map(c=>`<option${tr.cos[0]===c?' selected':''}>${esc(c)}</option>`).join('')}<option value="__new">+ New contractor…</option></select></td>
         <td>${selSrc('trades',t)}</td>
         <td>${tr.setup==='Bid'?`<select class="mini-sel" onchange="setDef('trades','${t}','bidReq',this.value==='Yes')"><option${tr.bidReq?' selected':''}>Yes</option><option${tr.bidReq?'':' selected'}>No</option></select>`:'<span class="muted">—</span>'}</td>
-        <td>${sel('trades',t,'cost',['Blended','Split'])}</td>
+        <td>${tr.setup==='Bid'?sel('trades',t,'cost',['Blended','Split']):'<span class="muted">—</span>'}</td>
+        <td>${sel('trades',t,'sel',['Org','Contractor'])}</td>
+        <td>${sel('trades',t,'pur',['Org','Contractor'])}</td>
         <td>${sel('trades',t,'perf',['Org','Contractor'])}</td>
         <td>${durCtl(tr.dur,`(v=>setDef('trades','${t}','dur',v))`,'is-mini')}</td>
         <td class="num ovr${ov?' has':''}">${ov?`<button type="button" class="ovr-n" onclick="openOvr('trades','${t}')">${ov}</button>`:ov}</td></tr>`; }).join('')}
     </tbody></table>`;
   } else {
-    table=`<table class="tt"><thead><tr><th>Department</th><th>Tasks</th><th>GL code ${ti(TIP.gl)}</th><th>Selected by ${ti(TIP.sel)}</th><th>Purchased by ${ti(TIP.pur)}</th><th>Overrides ${ti(TIP.ovr)}</th></tr></thead><tbody>
-    ${DEPTS.map(dp=>{ const x=d.depts[dp], n=TASKS.filter(t=>t.n.dept===dp).length, ov=overrides(t=>t.n.dept===dp,['sel','pur']);
+    table=`<table class="tt"><thead><tr><th>Department</th><th>Tasks</th><th>GL code ${ti(TIP.gl)}</th></tr></thead><tbody>
+    ${DEPTS.map(dp=>{ const x=d.depts[dp], n=TASKS.filter(t=>t.n.dept===dp).length;
       return `<tr><td class="nm">${esc(dp)}</td><td class="num">${n}</td>
-        <td><input class="mini-in" value="${esc(x.gl)}" aria-label="GL code for ${esc(dp)}" onchange="setDef('depts','${dp}','gl',this.value.trim())"></td>
-        <td>${sel('depts',dp,'sel',['Org','Contractor'])}</td><td>${sel('depts',dp,'pur',['Org','Contractor'])}</td>
-        <td class="num ovr${ov?' has':''}">${ov?`<button type="button" class="ovr-n" onclick="openOvr('depts','${dp}')">${ov}</button>`:ov}</td></tr>`; }).join('')}
+        <td><input class="mini-in" value="${esc(x.gl)}" aria-label="GL code for ${esc(dp)}" onchange="setDef('depts','${dp}','gl',this.value.trim())"></td></tr>`; }).join('')}
     </tbody></table>`;
   }
+  const inRv=rvOn(b);
   V.innerHTML=`<div class="ov">
-    <header class="art-sec-hdr"><div class="art-sec-hdr-l"><h2 class="art-sec-title">Trades & Departments</h2>
-      <p class="art-sec-desc">${by==='trade'?'Set who does each trade’s work, how it’s priced and how long it takes.':'Set who picks and buys the products in each Department, and its GL code.'} Every task follows these unless you change it in Pricing.</p></div></header>
-    <div class="sec-tools"><div class="pb-seg"><button class="${by==='trade'?'active':''}" onclick="L.tr='trade';renderBook()">By trade <i>${TRADES2.length}</i></button><button class="${by==='dept'?'active':''}" onclick="L.tr='dept';renderBook()">By Department <i>${DEPTS.length}</i></button></div>
+    <header class="art-sec-hdr"><div class="art-sec-hdr-l"><h2 class="art-sec-title">${inRv?(by==='trade'?'Trades':'Departments'):'Trades & Departments'}</h2>
+      <p class="art-sec-desc">Defaults for every task in a ${by==='trade'?'trade':'Department'}. You can change any single task in Pricing.</p></div></header>
+    <div class="sec-tools"${inRv?' style="display:none"':''}><div class="pb-seg"><button class="${by==='trade'?'active':''}" onclick="L.tr='trade';renderBook()">By trade <i>${TRADES2.length}</i></button><button class="${by==='dept'?'active':''}" onclick="L.tr='dept';renderBook()">By Department <i>${DEPTS.length}</i></button></div>
 </div>
     <div style="overflow:auto">${table}</div>
     ${by==='trade'?`<p class="tt-note">Pick each trade’s default contractor from the ones assigned to ${esc(b.market)}. Tasks with no trade fall back to General Contractor. Overrides counts the tasks set differently.</p>`:''}
@@ -61589,12 +61699,37 @@ function renderTrades(b,V){
 }
 function setDef(scope,name,k,v){
   const b=BOOKS.find(x=>x.id===L.book), old=bookData(b)[scope][name][k]; bookData(b)[scope][name][k]=v; markEdited(b); renderTrades(b,$('vBook'));
-  const fmtV=x=>x===true?'Yes':x===false?'No':k==='setup'?(SRC_LBL[x]||x):k==='dur'?durFmt(x):x, lbl={setup:'Price source',dur:'Duration',cost:'Cost',bidReq:'Bid required',perf:'Performed by',sel:'Selected by',pur:'Purchased by',gl:'GL code'}[k];
+  const fmtV=x=>x===true?'Yes':x===false?'No':k==='setup'?(SRC_LBL[x]||x):k==='dur'?durFmt(x):x, lbl={setup:'Price source',dur:'Duration',cost:'Bid on',bidReq:'Bid required',perf:'Performed by',sel:'Selected by',pur:'Purchased by',gl:'GL code'}[k];
   const inScope=TASKS.filter(t=>scope==='trades'?t.n.trade===name:t.n.dept===name);
   const lines=inScope.slice(0,4).map(t=>({dept:t.n.dept, code:tcode(t), name:`${t.verb} ${t.n.noun.toLowerCase()}`, txt:`${lbl} ${fmtV(old)} \u2192 ${fmtV(v)}`}));
   logChange(b, `Changed ${name} ${lbl.toLowerCase()} to ${fmtV(v)}`, `${inScope.length} tasks`, lines);
-  const what={setup:'setup',dur:'typical duration',cost:'cost (blended or split)',bidReq:'bid required',perf:'performed by',sel:'selected by',pur:'purchased by',gl:'GL code'}[k];
+  const what={setup:'setup',dur:'typical duration',cost:'bid on (blended or split)',bidReq:'bid required',perf:'performed by',sel:'selected by',pur:'purchased by',gl:'GL code'}[k];
   toast(`${name}: ${what} updated for every task that doesn't override it`);
+}
+/* Contractor dropdowns: "+ New contractor…" opens a small pop-up at the dropdown to type a name. */
+function coPick(x){ const opt=(v,l)=>`<option value="${esc(v)}"${x.res===v?' selected':''}>${esc(l)}</option>`;
+  return `<select class="pr-sel rt-sel" aria-label="Choose contractor" onchange="if(this.value==='__new'){const s=this;coAsk(s,'${x.t}',v=>{const it=decItems(BOOKS.find(b=>b.id===L.book).dec).find(y=>y.id==='${x.id}');if(!it.opts.includes(v))it.opts.push(v);decSet('${x.id}',v)},()=>{s.value='${x.res?esc(x.res):''}'})}else if(this.value!=='')decSet('${x.id}',this.value)"><option value=""${x.res?'':' selected'}>Choose contractor</option>${x.opts.map(o=>opt(o,o)).join('')}<option value="__new">+ New contractor…</option></select>`; }
+function coClose(){ const o=document.getElementById('coPop'); if(o){ o.remove(); document.removeEventListener('mousedown',coClose.off,true); } }
+function coAsk(sel,t,done,cancel){
+  coClose(); const b=BOOKS.find(x=>x.id===L.book);
+  const o=document.createElement('div'); o.id='coPop'; o.className='pub-pop co-pop'; o.setAttribute('role','dialog'); o.setAttribute('aria-label','New contractor');
+  o.innerHTML=`<b>New ${esc(t)} contractor</b><p>They’re added to ${esc(b&&b.market||'this market')}’s contractors and set as the default here.</p>
+    <input class="co-in" id="coIn" placeholder="Contractor name" aria-label="Contractor name" autocomplete="off">
+    <p class="co-err" id="coErr" hidden></p>
+    <div class="pub-a"><button type="button" class="btn-s" id="coNo">Cancel</button><button type="button" class="btn-s is-ink" id="coOk" disabled>Add contractor</button></div>`;
+  document.body.appendChild(o);
+  const r=sel.getBoundingClientRect(); o.style.left=Math.max(8,Math.min(r.left,innerWidth-o.offsetWidth-8))+'px';
+  if(r.bottom+o.offsetHeight+12>innerHeight) o.style.top=Math.max(8,r.top-o.offsetHeight-6)+'px'; else o.style.top=(r.bottom+6)+'px';
+  const inp=o.querySelector('#coIn'), ok=o.querySelector('#coOk'), err=o.querySelector('#coErr');
+  const no=()=>{ coClose(); cancel&&cancel(); };
+  const yes=()=>{ const v=inp.value.trim().replace(/\s+/g,' '); if(!v) return;
+    const list=CONTRACTORS[t]||(CONTRACTORS[t]=[]), same=list.find(c=>c.toLowerCase()===v.toLowerCase());
+    if(!same) list.push(v); coClose(); done(same||v); if(!same) toast(`Added ${v} to ${b&&b.market||'this market'}’s ${t} contractors`); };
+  inp.oninput=()=>{ const v=inp.value.trim(); ok.disabled=!v; const same=v&&(CONTRACTORS[t]||[]).find(c=>c.toLowerCase()===v.toLowerCase()); err.hidden=!same; if(same) err.textContent=`${same} is already a ${t} contractor. Adding picks them.`; };
+  inp.onkeydown=e=>{ if(e.key==='Enter') yes(); if(e.key==='Escape') no(); };
+  ok.onclick=yes; o.querySelector('#coNo').onclick=no;
+  coClose.off=e=>{ if(!o.contains(e.target)) no(); };
+  setTimeout(()=>{ document.addEventListener('mousedown',coClose.off,true); inp.focus(); },0);
 }
 function setCo(t,v){ const b=BOOKS.find(x=>x.id===L.book), tr=bookData(b).trades[t]; tr.cos=v?[v]:[]; markEdited(b); syncChk(b);
   logChange(b, v?`Set ${t} contractor to ${v}`:`Removed the ${t} contractor`, `${TASKS.filter(x=>x.n.trade===t).length} tasks`, []);
@@ -61826,7 +61961,7 @@ function needRows(b){
   const why=(x,k)=>({co:`${x.opts&&x.opts.length} contractors do this trade in ${esc(b.market)}. Who’s the default?`, prods:esc(x.why||''), bd:`Your files say “${esc(x.said||'')}”.`,
     bg:x.labor?'Labor only on your files. Set the allowance.':'No rate on your files. Set the allowance.', cf:'Your sources disagree on this rate.', rates:'Differs from Kai’s rate.', nt:`Used on ${esc(D.src)}. Not in the book yet.`, ns:x.near&&guess?guess(x.near,`nsMerge('${x.id}')`):'Not on Kai’s standard list.'})[k]||'';
   const ctl=(x,k)=>{ const t=x.key&&TK(x.key), u=t?t.n.unit:(x.unit||'');
-    if(k==='co') return pick(x.id, x.opts.map(o=>[o,o]), 'Choose contractor');
+    if(k==='co') return coPick(x);
     if(k==='prods') return pick(x.id, x.opts.map((o,j)=>[j,`${o.name} · ${fmt(o.price)} /${x.unit}`]), 'Choose product');
     if(k==='cf') return pick(x.id, x.opts.map((o,j)=>[j,`${fmt(o.price)} /${u} · ${o.lbl}`]), 'Choose rate');
     if(k==='rates') return pick(x.id, [['yours',`Keep ${fmt(x.yours)}`],['kai',`Kai’s ${fmt(x.kai)}`]], 'Choose rate');
@@ -61868,7 +62003,7 @@ function renderPricing(b,V){
   /* Lines from the partner's files Kai wasn't sure about. Reviewed here, in the table, after the book is made. */
   const RV=(typeof REV!=='undefined'&&REV[b.id])?REV[b.id]:null, look=RV?RV.lines.filter(l=>!l.res):[];
   if(P.show==='look') P.show='all';
-  if(P.show==='need' && !(b.dec&&!b.dec.done&&decOpen(b.dec))) P.show='all';
+  if(P.show==='need' && !(b.dec&&!b.dec.done&&decOpen(b.dec)) && !rvOn(b)) P.show='all';
   const counts={look:look.length, all:all.length, open:all.filter(x=>!x.e.answered).length, changed:all.filter(x=>x.e.answered&&x.e.changed).length, ns:ns.length, add:out.length};
   const list=P.show==='ns'?[]:(P.show==='add'?out:all).filter(({t,e})=>(P.show==='all'||P.show==='add'||(P.show==='open'&&!e.answered)||(P.show==='changed'&&e.answered&&e.changed))
     && (!q||(t.verb+' '+t.n.noun+' '+t.n.ptype).toLowerCase().includes(q)));
@@ -61906,15 +62041,15 @@ function renderPricing(b,V){
       <span class="lk-why" title="${esc(l.why||'')}">${LK[l.type]}</span><span class="num">${price}</span>
       <span class="lk-act">${act}<button type="button" class="lk-b is-quiet" onclick="revSkip('${id}','${l.id}')">Skip</button></span></div>`; };
   const lookTbl = P.show==='look' ? `<div class="pr lk"><div class="lk-hd"><span>Line in your file</span><span>Kai task</span><span>Why</span><span class="num">Price</span><span></span></div>${look.filter(l=>!q||(l.raw||l.srcs[0].raw).toLowerCase().includes(q)).map(lookRow).join('')}</div>` : '';
-  const NEED=needRows(b);
+  const NEED=needRows(b), RVN=rvOn(b)&&P.show==='need';
   V.innerHTML=`<div class="ov">
     <header class="art-sec-hdr"><div class="art-sec-hdr-l"><h2 class="art-sec-title">Pricing</h2>
-      <p class="art-sec-desc">${P.show==='need'?'What Kai needs you to decide. When Kai isn’t sure about a line from your files, merge it with a task on Kai’s standard list, keep it as your own task, or skip it.':P.show==='look'?'Lines from your files Kai wasn’t sure about. Use its guess, pick another task, keep the line as your own task, or skip it.':'Every Kai task, and how this book prices it. Tasks your files didn’t price have no price yet; a scope enters one on the task until you set it here.'}</p></div></header>
-    ${NEED.n?(P.show==='need'
+      <p class="art-sec-desc">${RVN?(NEED.n?`Showing the ${NEED.n} ${NEED.n===1?'thing that needs':'things that need'} your review.`:'Everything Kai asked about is decided.'):P.show==='need'?'What Kai needs you to decide. When Kai isn’t sure about a line from your files, merge it with a task on Kai’s standard list, keep it as your own task, or skip it.':P.show==='look'?'Lines from your files Kai wasn’t sure about. Use its guess, pick another task, keep the line as your own task, or skip it.':'Every Kai task, and how this book prices it. Tasks your files didn’t price have no price yet; a scope enters one on the task until you set it here.'}</p></div></header>
+    ${NEED.n&&!RVN?(P.show==='need'
       ?`<div class="pr-strip is-in"><span><b>Showing the ${NEED.n} ${NEED.n===1?'thing':'things'} that need you</b></span><button type="button" class="link" onclick="prSet('show','all')">Back to the full book</button></div>`
       :`<div class="pr-strip"><span><b>${NEED.n} ${NEED.n===1?'thing needs':'things need'} you</b> · ${NEED.parts.join(' · ')}</span><button type="button" class="btn-s is-ink" onclick="prSet('show','need')">Review them</button></div>`):''}
-    <div class="pr-box">
-    <div class="sec-tools pr-tools">
+    <div class="pr-box"${RVN&&!NEED.n?' style="display:none"':''}>
+    <div class="sec-tools pr-tools"${RVN?' style="display:none"':''}>
       ${P.show==='look'||P.show==='need'?'':`<div class="pr-rows" role="group" aria-label="Rows">${[['tasks','Tasks only'],['all','Tasks and line items']].map(([k,l])=>`<button type="button" class="${(P.rows||'tasks')===k?'on':''}" onclick="prSet('rows','${k}')">${l}</button>`).join('')}</div>`}
       <select class="pb-sel" aria-label="Show" onchange="prSet('show',this.value)">
         ${[...(NEED.n?[['need','Needs you',NEED.n]]:[]),['all','All tasks',counts.all],['open','No price',counts.open],['changed','Different from default',counts.changed],['ns','Your tasks (not Kai’s)',counts.ns]].filter(([k,,n])=>k==='all'||n).map(([k,l,n])=>`<option value="${k}"${P.show===k?' selected':''}>${l} · ${n}</option>`).join('')}</select>
@@ -62045,7 +62180,7 @@ function renderPrPanel(){
       ${rates}</div>
     <div class="side-sec"><span class="side-h">Roles ${ti(TIP.roles)}</span>
       <div class="pf-row" style="grid-template-columns:repeat(3,1fr)"><div class="pf"><span class="pf-l">Selected by</span>${rsel('sel')}</div><div class="pf"><span class="pf-l">Purchased by</span>${rsel('pur')}</div><div class="pf"><span class="pf-l">Performed by</span>${rsel('perf')}</div></div>
-      <span class="inh">${['sel','pur','perf'].some(k=>a.ov[k]!==undefined)?`Set here · <button class="link" type="button" onclick="prReset('sel');prReset('pur');prReset('perf')">Use defaults</button>`:`Selected and purchased from ${esc(n.dept)} · performed from ${esc(n.trade)}`}</span></div>
+      <span class="inh">${['sel','pur','perf'].some(k=>a.ov[k]!==undefined)?`Set here · <button class="link" type="button" onclick="prReset('sel');prReset('pur');prReset('perf')">Use defaults</button>`:`From ${esc(n.trade)}`}</span></div>
     <div class="side-sec"><span class="side-h">What the contractor sees ${ti(TIP.sees)}</span>${chips('sees',e.setup==='Budget'?SEES.map(x=>x==='Allowance amount'?'Material budget':x):SEES,e.sees)}
       <span class="inh">Goes to the contractor in the Scope of Work${e.setup==='Bid'?' and the bid request':''}.</span></div>
     <div class="side-sec"><span class="side-h">Directions · this option</span>
@@ -62084,7 +62219,7 @@ function nsResolve(how){
 function prLine(k,v){ const b=BOOKS.find(x=>x.id===L.book), a=bookData(b).tasks[L.pr.key]; a[k]=v; afterPr(); }
 function afterPr(){ const b=BOOKS.find(x=>x.id===L.book); const t=TASKS.find(x=>x.key===L.pr.key); if(t){ const l=bookLog(b), w=`Edited ${t.verb.toLowerCase()} ${t.n.noun.toLowerCase()}`; if(!(l[0]&&l[0].live&&l[0].what===w)) logChange(b,w,'1 task',[{dept:t.n.dept, code:tcode(t), name:`${t.verb} ${t.n.noun.toLowerCase()}`, txt:'Answer updated'}]); } markEdited(b); syncChk(b); renderPricing(b,$('vBook')); prOpen(L.pr.key); }
 function prOv(k,v){ const b=BOOKS.find(x=>x.id===L.book), t=TASKS.find(x=>x.key===L.pr.key), d=bookData(b), a=d.tasks[t.key];
-  const src = (k==='sel'||k==='pur') ? d.depts[t.n.dept] : d.trades[t.n.trade];
+  const src = d.trades[t.n.trade];
   if(src[k]===v) delete a.ov[k]; else a.ov[k]=v; afterPr(); }
 function prReset(k){ const b=BOOKS.find(x=>x.id===L.book); delete bookData(b).tasks[L.pr.key].ov[k]; afterPr(); }
 function prNum(k,v,isPct){ const b=BOOKS.find(x=>x.id===L.book), a=bookData(b).tasks[L.pr.key], n=parseFloat(String(v).replace(/[^0-9.\-]/g,'')); if(isNaN(n)) return;
@@ -62833,7 +62968,7 @@ const PRICEBOOKS = [
   {name:'Charlotte · Turn',        mkt:'clt', job:'Turn',        status:'pub'},
   {name:'Wilmington · Acquisition',mkt:'ilm', job:'Acquisition', status:'draft'},
 ];
-const ST_LABEL = {pub:'Published', prog:'Unpublished changes', draft:'Not published'};
+const ST_LABEL = {pub:'Published', prog:'Unpublished changes', draft:'Draft'};
 
 //  id     name              st    zips                               open closed avg    jobs                      gaps                      mgr                     users days
 const RAW = [
@@ -63430,6 +63565,7 @@ function kaiAddBook(o, quiet){
   if(!m.books[o.job]) m.books[o.job]=o.name; if(!m.jobs.includes(o.job)) m.jobs.push(o.job);
   if(!quiet) render(true);
 }
+function kaiPubBook(name){ const p=PRICEBOOKS.find(x=>x.name===name); if(p){ p.status='pub'; render(true); } }
 (DEMO.markets||[]).forEach(m=>kaiAddMarket(m,true)); (DEMO.books||[]).forEach(b=>kaiAddBook(b,true));
 render(true);
 /* Just added a market from Price books? Open on it. */
