@@ -57426,21 +57426,6 @@ body:has(.wz-step.is-on .nb-2col.is-wide) .wz-ft-in{max-width:1180px}
 .rq-3.is-guess .lk-b:last-child{grid-column:4}
 .rq-3 .rq-m span{overflow:hidden;text-overflow:ellipsis}.rq-3 .rq-m b{font-weight:600}
 .rq-3 .rq-f{padding:0!important}.rq-3 .rq-f svg{display:block!important}
-.np{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
-.np-s{justify-content:center;min-height:48px}
-.np-c{position:relative;display:flex;border:1px solid var(--stroke);background:var(--white);min-width:0}
-.np-c:hover{border-color:var(--ink)}
-.np-c.is-kai{border-color:#CFC48A}
-.np-o{flex:1;display:flex;align-items:center;gap:8px;min-width:0;padding:5px 6px;background:none;border:0;font:inherit;text-align:left;cursor:pointer}
-.np-im{flex:none;width:36px;height:36px;background-color:#F3EFE7}
-.np-t{display:flex;flex-direction:column;min-width:0;line-height:1.25}
-.np-t b{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.np-t i{font-style:normal;font-size:11px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.np-use{flex:none;align-self:stretch;padding:0 9px;border:0;border-left:1px solid var(--stroke);background:none;font:inherit;font-size:12px;cursor:pointer}
-.np-use:hover{background:var(--ink);color:#fff}
-.np-s{display:inline-flex;align-items:center;gap:6px;padding:0 10px;border:1px dashed var(--t3);background:none;font:inherit;font-size:12px;color:var(--t2);cursor:pointer;white-space:nowrap}
-.np-s:hover{border-color:var(--ink);color:var(--ink)}.np-s svg{width:13px;height:13px}
-.sk-use{margin-top:6px}
 .pr-kind{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A7A10}
 .pr-r.is-need{padding-top:7px;padding-bottom:7px;align-items:start}
 .pr-r.is-need>*{align-self:center}
@@ -58431,6 +58416,11 @@ body.dw-open .dw-scrim:not(.tm-scrim){opacity:0}
 .sh-sum b{font-family:var(--display);font-size:15px;font-weight:700;color:var(--ink)}
 .sh-sum span{font-size:13px;color:var(--t2);white-space:nowrap}
 .sh-list{flex:1}
+.sh-sum.is-ask{margin-top:0;border-top:0}
+.sh-more{padding:14px 16px;border-top:1px solid var(--sunken)}.sh-more .link{font-size:13px}
+.sh-q{width:100%;max-width:340px}
+.sh-none{grid-column:1/-1;padding:20px 0}
+body:has(#rvFt) .sh{height:calc(100vh - 142px)}
 .sh-focus{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid var(--stroke);font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .sh-focus .link{font-family:var(--body);font-size:12px;letter-spacing:0;text-transform:none;font-weight:500}
 /* Left list, after the index's group headers and task rows */
@@ -59747,17 +59737,18 @@ function wzMaking(){
 }
 /* The book exists now, as a draft: say so loudly, then hand over to the review. */
 function wzbDone(o){ const b=BOOKS.find(x=>x.id===L.book); if(!b||b.status!=='draft'){ o.classList.add('is-out'); setTimeout(()=>o.remove(),250); return; }
-  const left=rvLeft(b), c=b.chk||{trades:[0,0]}, noCo=c.trades[1]-c.trades[0], jobs=`${esc(b.label||b.job)} jobs${b.market&&b.market!=='No market yet'?' in '+esc(b.market):''}`;
+  const left=taskLeft(b), pl=prodLeft(b), c=b.chk||{trades:[0,0]}, noCo=c.trades[1]-c.trades[0], jobs=`${esc(b.label||b.job)} jobs${b.market&&b.market!=='No market yet'?' in '+esc(b.market):''}`;
   o.setAttribute('role','dialog'); o.setAttribute('aria-label','Price book created');
   o.innerHTML=`<div class="wzb-c wzb-done"><span class="wzb-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
     <span class="wzb-eb">Draft created · ${esc(b.draft||'v1')}</span>
     <h2>${esc(b.market)} · ${esc(title(b))} is ready to review</h2>
-    <p class="wzb-sub">It’s a <b>draft</b>, so no ${jobs} use it yet. Check four things, then publish it.</p>
+    <p class="wzb-sub">It’s a <b>draft</b>, so no ${jobs} use it yet. Check five things, then publish it.</p>
     <div class="wzb-steps">
       <div class="wzb-st"><i>01</i><b>Trades</b><span>${noCo?`Who does each trade. ${noCo} ${noCo===1?'has':'have'} no contractor yet.`:'Who does each trade, and how it’s priced.'}</span></div>
       <div class="wzb-st"><i>02</i><b>Departments</b><span>The GL code for each Department.</span></div>
       <div class="wzb-st"><i>03</i><b>Tasks${left?`<em>${left}</em>`:''}</b><span>${left?`Things Kai wasn’t sure about. Decide them before publishing.`:'Nothing. Kai was sure about everything.'}</span></div>
-      <div class="wzb-st"><i>04</i><b>Overview</b><span>A last look, then publish it for ${jobs}.</span></div></div>
+      <div class="wzb-st"><i>04</i><b>Shop${pl?`<em>${pl}</em>`:''}</b><span>${pl?'Products Kai wasn’t sure about. Choose one for each.':'Nothing to choose. You can browse the default products.'}</span></div>
+      <div class="wzb-st"><i>05</i><b>Overview</b><span>A last look, then publish it for ${jobs}.</span></div></div>
     <div class="wzb-acts"><button type="button" class="wzb-go" id="wzbGo">Start review <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
       <button type="button" class="wzb-later" id="wzbLater">Review later</button></div></div>`;
   const out=()=>{ o.classList.add('is-out'); setTimeout(()=>o.remove(),250); };
@@ -60045,32 +60036,39 @@ const XSV='<svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8"/></svg>';
 const LOCK='<svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>';
 
 /* Review before publishing: a new draft walks through Trades & Departments, then what Kai asked about, then the Overview. */
-const RV=[{k:'trades',by:'trade',lbl:'Trades'},{k:'trades',by:'dept',lbl:'Departments'},{k:'pricing',lbl:'Tasks'},{k:'overview',lbl:'Overview'}];
-const RV_NEED=2, RV_LAST=3;
+const RV=[{k:'trades',by:'trade',lbl:'Trades'},{k:'trades',by:'dept',lbl:'Departments'},{k:'pricing',lbl:'Tasks'},{k:'shop',lbl:'Shop'},{k:'overview',lbl:'Overview'}];
+const RV_NEED=2, RV_SHOP=3, RV_LAST=4;
 const rvOn = b => !!(L.rv && b && L.rv.id===b.id && b.status==='draft');
 const rvLeft = b => b.dec&&!b.dec.done ? decOpen(b.dec) : 0;
+/* What Kai asks is answered in two places: products in Shop, everything else in the Tasks table. */
+const askProds = b => b.dec ? b.dec.prods.filter(x=>x.key) : [];
+const prodLeft = b => askProds(b).filter(x=>shopState(b).tp[x.key]==null).length;
+const taskLeft = b => rvLeft(b) ? decOpen(b.dec)-b.dec.prods.filter(x=>x.res==null).length : 0;
+/* The step that has to be finished before step i opens. */
+const rvBlock = (b,i) => i>RV_NEED&&taskLeft(b) ? RV_NEED : i>RV_SHOP&&prodLeft(b) ? RV_SHOP : null;
 function rvStart(id){ const b=BOOKS.find(x=>x.id===id); if(!b) return; L.rv={id, i:0, max:0}; L.tr='trade'; openBook(id,'trades'); }
-function rvGo(i){ const b=BOOKS.find(x=>x.id===L.book); if(!rvOn(b)) return; i=Math.max(0,Math.min(RV.length-1,i)); if(i===RV_LAST&&rvLeft(b)) i=RV_NEED;
-  L.rv.i=i; L.rv.max=Math.max(L.rv.max,i); if(RV[i].by) L.tr=RV[i].by; if(i===RV_NEED) L.pr.show='need'; bookTab(RV[i].k,true); }
+function rvGo(i){ const b=BOOKS.find(x=>x.id===L.book); if(!rvOn(b)) return; i=Math.max(0,Math.min(RV.length-1,i)); { const w=rvBlock(b,i); if(w!=null) i=w; }
+  L.rv.i=i; L.rv.max=Math.max(L.rv.max,i); if(RV[i].by) L.tr=RV[i].by; if(i===RV_NEED) L.pr.show='need'; if(i===RV_SHOP) shopAskFirst(b); bookTab(RV[i].k,true); }
 addEventListener('resize',()=>{ const f=document.getElementById('rvFt'), w=document.querySelector('.work'); if(f&&w) f.style.left=w.getBoundingClientRect().left+'px'; });
 function rvExit(done){ L.rv=null; showView(); renderBook(); if(done) toast('Review done. Publish the book when you’re ready.'); }
-function rvBar(b){ const i=L.rv.i, left=rvLeft(b);
-  const sub=['Check who does each trade, who picks and buys, and how it’s priced','Check each Department’s GL code','Decide what Kai wasn’t sure about','Take a last look, then publish'][i];
+function rvBar(b){ const i=L.rv.i;
+  const sub=['Check who does each trade, who picks and buys, and how it’s priced','Check each Department’s GL code','Decide what Kai wasn’t sure about','Choose the products Kai wasn’t sure about','Take a last look, then publish'][i];
   return `<div class="rvw-bar"><span class="rvw-tag" title="Draft ${esc(b.draft||'v1')}: jobs can’t use it until you publish">Draft · ${esc(b.draft||'v1')}</span>
-      <div class="rvw-hd" title="Step ${i+1} of ${RV.length} · ${sub}"><b>Reviewing ${esc(b.market)} · ${esc(title(b))}</b></div><div class="wz-prog rvw-prog">${RV.map((st,k)=>{ const can=k!==i&&!(k===RV_LAST&&left)&&(k<=L.rv.max||k===i+1);
+      <div class="rvw-hd" title="Step ${i+1} of ${RV.length} · ${sub}"><b>Reviewing ${esc(b.market)} · ${esc(title(b))}</b></div><div class="wz-prog rvw-prog">${RV.map((st,k)=>{ const can=k!==i&&rvBlock(b,k)==null&&(k<=L.rv.max||k===i+1);
     return `<button type="button" class="wz-pi${k===i?' is-on':k<i||k<=L.rv.max?' is-done':''}" ${can?`onclick="rvGo(${k})"`:'disabled'}><i></i><span>${k+1} · ${st.lbl}</span></button>`; }).join('')}</div><button class="rvw-x" type="button" onclick="rvExit()">Exit review</button></div>`; }
 function rvFoot(b){ let f=document.getElementById('rvFt'); const on=L.view==='book'&&rvOn(b);
   if(!on){ if(f) f.remove(); return; }
   if(!f){ f=document.createElement('div'); f.id='rvFt'; f.className='wz-ft rvw-ft'; document.body.appendChild(f); }
   f.style.left=document.querySelector('.work').getBoundingClientRect().left+'px';
-  const i=L.rv.i, left=rvLeft(b), c=b.chk||{trades:[0,0]}, noCo=c.trades[1]-c.trades[0];
+  const i=L.rv.i, left=i===RV_NEED?taskLeft(b):i===RV_SHOP?prodLeft(b):0, c=b.chk||{trades:[0,0]}, noCo=c.trades[1]-c.trades[0];
   const note=[ noCo?`Check each trade’s contractor. ${noCo} ${noCo===1?'trade has':'trades have'} none yet; you can add them later.`:'Every trade has a contractor.',
     'Check each Department’s GL code. Items can use their own in Pricing.',
-    left?`Decide the ${left} ${left===1?'thing':'things'} Kai asked about to continue.`:'Everything Kai asked about is decided.',
+    left?`Decide the ${left} ${left===1?'thing':'things'} Kai asked about to continue.`:prodLeft(b)?'Every task is decided. Next, choose products in Shop.':'Everything Kai asked about is decided.',
+    left?`Choose ${left} more ${left===1?'product':'products'} to continue.`:'Every product Kai asked about is chosen.',
     'Looks right? Publish it so new jobs can start from it.' ][i];
-  f.innerHTML=`<div class="wz-ft-in"><span class="wz-need">${note}${i===RV_NEED&&left?` <button type="button" class="demo-fill" onclick="demoFill('${b.id}')" title="Demo only: answers everything with Kai’s picks">Fill in for demo</button>`:''}</span>
+  f.innerHTML=`<div class="wz-ft-in"><span class="wz-need">${note}${left?` <button type="button" class="demo-fill" onclick="${i===RV_SHOP?'demoShop':'demoFill'}('${b.id}')" title="Demo only: answers everything with Kai’s picks">Fill in for demo</button>`:''}</span>
     ${i?`<button class="dw-btn" type="button" onclick="rvGo(${i-1})">Back</button>`:''}
-    ${i<RV_LAST?`<button class="dw-btn is-primary" type="button" onclick="rvGo(${i+1})"${i===RV_NEED&&left?' disabled':''}>Continue</button>`:`<button class="tb-cta is-pub rvw-pub" type="button" onclick="pubAsk(BOOKS.find(x=>x.id==='${b.id}'),this)">Publish price book</button>`}</div>`; }
+    ${i<RV_LAST?`<button class="dw-btn is-primary" type="button" onclick="rvGo(${i+1})"${left?' disabled':''}>Continue</button>`:`<button class="tb-cta is-pub rvw-pub" type="button" onclick="pubAsk(BOOKS.find(x=>x.id==='${b.id}'),this)">Publish price book</button>`}</div>`; }
 function tabsHtml(list, cur, fn){
   return list.map(([k,l,off])=>`<span class="wmode-wrap${k===cur?' active':''}"><button class="wmode${k===cur?' active':''}${off?' is-off':''}" type="button" ${off?'':`onclick="${fn}('${k}')"`}>${l}${off?`<span class="wmode-tag">${off}</span>`:''}</button></span>`).join('');
 }
@@ -60092,7 +60090,7 @@ function showView(){
   document.body.classList.toggle('is-lib', lib);
   $('workTabs').innerHTML = lib ? ''
     : isMatching(b) ? tabsHtml([['review','Review'],['overview','Overview'],['trades','Trades & Departments','After review'],['pricing','Pricing','After review'],['shop','Shop','After review']], L.bookTab, 'bookTab')
-    : tabsHtml([['overview','Overview'],['trades','Trades & Departments'],['groups','Groups'],['pricing',b.dec&&!b.dec.done&&decOpen(b.dec)?`Pricing <i class="wmode-n">${decOpen(b.dec)}</i>`:'Pricing'],['shop','Shop']], L.bookTab==='decide'?'pricing':L.bookTab, 'bookTab');
+    : tabsHtml([['overview','Overview'],['trades','Trades & Departments'],['groups','Groups'],['pricing',taskLeft(b)?`Pricing <i class="wmode-n">${taskLeft(b)}</i>`:'Pricing'],['shop',rvLeft(b)&&prodLeft(b)?`Shop <i class="wmode-n">${prodLeft(b)}</i>`:'Shop']], L.bookTab==='decide'?'pricing':L.bookTab, 'bookTab');
   if(!lib&&rvOn(b)) $('workTabs').innerHTML=rvBar(b);
   rvFoot(b);
   $('tbBack').hidden = true;
@@ -60116,7 +60114,7 @@ function showView(){
 }
 const nextV = v => 'v'+((parseInt((v||'v0').slice(1))||0)+1);
 function libTab(k){ L.libTab=k; if(k==='template'){ L.tpl.id=null; closeSide(); } showView(); if(k==='template') renderTemplate(); else render(); }
-function bookTab(k,fromRv){ { const bb=BOOKS.find(x=>x.id===L.book); if(!fromRv&&rvOn(bb)){ let j=RV.findIndex(x=>x.k===k); if(k==='trades'&&L.rv.i===1) j=1; if(j<0||(j===RV_LAST&&rvLeft(bb))) L.rv=null; else { L.rv.i=j; L.rv.max=Math.max(L.rv.max,j); if(RV[j].by) L.tr=RV[j].by; } } }
+function bookTab(k,fromRv){ { const bb=BOOKS.find(x=>x.id===L.book); if(!fromRv&&rvOn(bb)){ let j=RV.findIndex(x=>x.k===k); if(k==='trades'&&L.rv.i===1) j=1; if(j<0||rvBlock(bb,j)!=null) L.rv=null; else { L.rv.i=j; L.rv.max=Math.max(L.rv.max,j); if(RV[j].by) L.tr=RV[j].by; } } }
   if(SC.on||L.pr.sku) closeSide(); if(L.grp&&k!=='groups'){ L.grp=null; closeSide(); } const moved=L.bookTab!==k; L.bookTab=k; showView(); renderBook(); if(moved) document.querySelector('.work-body').scrollTop=0; }
 function openBook(id, tab){ if(SC.on) closeSide(); if(!tab||tab==='review'){ const bb=BOOKS.find(x=>x.id===id); if(bb&&isMatching(bb)){ if(bb.reading) tab='review'; else { toDecide(bb); tab='decide'; } } } L.fromTpl = L.view==='library' && L.libTab==='template' ? L.tpl.id : (L.view==='book' ? L.fromTpl : null); L.view='book'; L.book=id; L.bookTab=tab||'overview'; L.pr.key=null; showView(); renderBook(); }
 function closeBook(){ L.rv=null; L.view='library'; L.libTab='books'; L.fromTpl=null; showView(); render(); }
@@ -60141,7 +60139,7 @@ function pubAsk(b,btn){
   const open=b.dec&&!b.dec.done?decOpen(b.dec):0, c=b.chk||{trades:[0,0]}, noCo=c.trades[1]-c.trades[0], jobs=`${esc(b.label||b.job)} jobs${b.market&&b.market!=='No market yet'?' in '+esc(b.market):''}`;
   const o=document.createElement('div'); o.id='pubPop'; o.className='pub-pop'; o.setAttribute('role','dialog'); o.setAttribute('aria-label','Publish price book');
   o.innerHTML = open ? `<b>Decide what Kai asked about first</b><p>${open} ${open===1?'thing still needs':'things still need'} you. Once they’re decided, you can publish.</p>
-      <div class="pub-a"><button type="button" class="btn-s" onclick="pubClose()">Not now</button><button type="button" class="btn-s is-ink" onclick="pubClose();L.pr.show='need';bookTab('pricing')">Show them</button></div>`
+      <div class="pub-a"><button type="button" class="btn-s" onclick="pubClose()">Not now</button><button type="button" class="btn-s is-ink" onclick="pubClose();${taskLeft(b)?`L.pr.show='need';bookTab('pricing')`:`shopAsk('${b.id}',true)`}">Show them</button></div>`
     : `<b>Publish ${esc(b.market)} · ${esc(title(b))}?</b><p>New ${jobs} will start from this book. You can keep editing it after; changes go into the next version.</p>
       ${noCo?`<p class="pub-w">${noCo} ${noCo===1?'trade has':'trades have'} no contractor yet. You can add them after publishing.</p>`:''}
       <div class="pub-a"><button type="button" class="btn-s" onclick="pubClose()">Cancel</button><button type="button" class="btn-s is-ink" onclick="pubClose();window.__forcePublish=true;publish(BOOKS.find(x=>x.id==='${b.id}'));window.__forcePublish=false">Publish</button></div>`;
@@ -60790,24 +60788,25 @@ function decSkip(){ const b=BOOKS.find(x=>x.id===L.book), D=b.dec, its=D[D.open]
 function decOk(){ const b=BOOKS.find(x=>x.id===L.book); b.dec.okOpen=!b.dec.okOpen; renderBook(); }
 function decOpenSec(k){ const b=BOOKS.find(x=>x.id===L.book); b.dec.open = k; b.dec.cur=null; renderBook(); if(b.dec.open && k!=='ok'){ const v=document.getElementById('vBook'); if(v) v.scrollTop=0; return; }
   const el=document.querySelector(`.rx-row[data-k="${k}"]`); if(el && b.dec.open) el.scrollIntoView({block:'start',behavior:'smooth'}); }
-function decSet(id,v){ const b=BOOKS.find(x=>x.id===L.book), D=b.dec, x=decItems(D).find(y=>y.id===id); x.res=v; markEditedQuiet(b);
+function decSet(id,v){ const b=BOOKS.find(x=>x.id===L.book), D=b.dec, x=decItems(D).find(y=>y.id===id); x.res=v; if(v!=null&&D.co.includes(x)){ bookData(b).trades[x.t].cos=[v]; syncChk(b); } markEditedQuiet(b);
   if(v!=null) decAdvance(D);
   showView(); renderBook();
   if(!decOpen(b.dec)) finishDecide(b.id, true); }
 /* Demo only: answer everything Kai asked about with sensible picks, so a demo can move on. */
 function demoFill(id){ const b=BOOKS.find(x=>x.id===id), D=b&&b.dec; if(!D||D.done) return; const d=bookData(b);
   const open=x=>x.res==null;
-  D.co.filter(open).forEach(x=>{ x.res=x.opts[0]; });
+  D.co.filter(open).forEach(x=>{ x.res=x.opts[0]; d.trades[x.t].cos=[x.res]; });
   D.rates.filter(open).forEach(x=>{ x.res='kai'; });
   (D.cf||[]).filter(open).forEach(x=>{ x.res=0; });
   (D.nt||[]).filter(open).forEach(x=>{ x.res='add'; });
-  D.prods.filter(open).forEach(x=>{ x.res=0; });
   (D.bd||[]).filter(open).forEach(x=>{ x.res='fixed'; });
   (D.bg||[]).filter(open).forEach(x=>{ const a=d.tasks[x.key]; x.val=x.val>0?x.val:(round2(((a&&a.labor)||0)+((a&&a.mat)||0))||250); x.res='allow'; });
   (D.mt||[]).filter(open).forEach(l=>{ const t=l.sug&&tk(...l.sug); l.res = t ? {how:'match', key:l.pick||t.key, price:l.type==='unit'?l.conv:l.price} : {how:'skip'}; });
   (D.rc||[]).filter(open).forEach(l=>{ const t=l.sug&&tk(...l.sug); l.res = t ? {how:'match', key:t.key, price:l.srcs[0].price, pick:0} : {how:'skip'}; });
   D.ns.filter(open).forEach(x=>{ x.res = x.near ? 'near' : 'skip'; });
-  markEditedQuiet(b); finishDecide(b.id, true); }
+  markEditedQuiet(b); syncChk(b); if(decOpen(D)){ showView(); renderBook(); } else finishDecide(b.id, true); }
+/* Demo only: take Kai's pick for every product it asked about. */
+function demoShop(id){ const b=BOOKS.find(x=>x.id===id); askProds(b).forEach(x=>{ if(shopState(b).tp[x.key]!=null) return; const t=TASKS.find(y=>y.key===x.key); shopPut(b,askTasks(t),prodOpts(b,t).find(o=>o.kai)); }); renderBook(); askSync(b); }
 function finishDecide(id, stay){
   const b=BOOKS.find(x=>x.id===id), D=b.dec, n=decOpen(D);
   if(n) return toast(`${n} ${n===1?'decision is':'decisions are'} left`);
@@ -60825,7 +60824,7 @@ function finishDecide(id, stay){
   D.done=true; syncChk(b);
   logChange(b, `Decided ${decItems(D).length} things Kai asked about`, `${TASKS.length} tasks`, []);
   if(rvOn(b)) L.pr.show='need'; else if(stay) L.pr.show='all';
-  L.bookTab=stay||rvOn(b)?'pricing':'overview'; showView(); renderBook();
+  L.bookTab=L.bookTab==='shop'?'shop':stay||rvOn(b)?'pricing':'overview'; showView(); renderBook();
   toast(rvOn(b) ? 'Everything Kai asked about is decided. Continue to the Overview.' : b.status==='draft' ? 'Everything that needed you is decided. Publish the book when you’re ready.' : stay ? 'Everything that needed you is decided. New scopes start from this book.' : D.kind==='update' ? `${b.draft} is ready. Publish it when you’re happy; open scopes keep ${b.live} until they choose.` : `${b.market} · ${b.label||b.job} is ready. New scopes start from it.`);
 }
 /* New book from files: read, then review. */
@@ -61332,10 +61331,11 @@ const SLOT = {
 function shopCounts(b,S){ const ts=shopNouns().flatMap(n=>nounTasks(n).filter(prodTask)); return {tasks:ts.length, set:ts.filter(t=>S.tp[t.key]!=null).length}; }
 
 function renderShop(b,V){
-  const S=shopState(b), n=nounById(S.focus), c=shopCounts(b,S), d=bookData(b), mf=isMF(b);
+  const S=shopState(b); if(askOn(b,S)){ const A=askProds(b), at=A.find(x=>TASKS.find(t=>t.key===x.key).n.i===S.focus); if(!at) askFocus(S,A.find(x=>S.tp[x.key]==null)||A[0]); }
+  const n=nounById(S.focus), c=shopCounts(b,S), d=bookData(b), mf=isMF(b);
   const ts=nounTasks(n), pts=ts.filter(prodTask);
   if(!pts.some(t=>t.key===S.sel)) S.sel=pts[0]&&pts[0].key;
-  const selT=TASKS.find(t=>t.key===S.sel), selP=selT?S.tp[selT.key]:null, opts=selT?prodOpts(b,selT):options(b,n), like=selT?pts.filter(t=>(t.verb==='Repair')===(selT.verb==='Repair')):pts;
+  const selT=TASKS.find(t=>t.key===S.sel), ask=askOn(b,S), asks=askProds(b), both=ask&&selT&&selT.verb!=='Repair'?askTasks(selT):null, selP=selT?S.tp[selT.key]:null, opts=selT?prodOpts(b,selT):options(b,n), like=selT?pts.filter(t=>(t.verb==='Repair')===(selT.verb==='Repair')):pts;
   /* ── left: one row per task that needs a product ── */
   const tRow=t=>{ const p=S.tp[t.key], has=p!=null, o=has?optOf(b,t,p):null;
     return `<button type="button" class="sh-row${t.key===S.sel?' is-focus':''}" onclick="shopTask('${b.id}','${t.key}')">
@@ -61343,13 +61343,16 @@ function renderShop(b,V){
       <span class="sh-row-m"><b>${esc(taskName(t))}</b><i>${has?esc(o.short)+' · '+esc(o.ptype):'No product yet'}</i></span>${SLOT[has?'set':'need']}</button>`; };
   const keyOf = S.view==='depts' ? x=>x.dept : x=>{ const tr=d.trades[x.trade]; return tr.perf==='Org'?'Your crew':(tr.cos[0]||'No contractor'); };
   const keys=[...new Set(shopNouns().map(keyOf))];
-  const list = keys.map(k=>{ const rows=shopNouns().filter(x=>keyOf(x)===k).flatMap(x=>nounTasks(x).filter(prodTask));
+  const aRow=x=>{ const t=TASKS.find(y=>y.key===x.key), p=S.tp[x.key], has=p!=null, o=has?optOf(b,t,p):null;
+    return `<button type="button" class="sh-row${t.n.i===S.focus?' is-focus':''}" onclick="shopTask('${b.id}','${t.key}')"><span class="sh-th${has?'':' is-empty'}" style="${has?optImg(o):''}"></span>
+      <span class="sh-row-m"><b>${esc(t.n.noun)}</b><i>${has?esc(o.short)+' · '+esc(o.ptype):'No product yet'}</i></span>${SLOT[has?'set':'need']}</button>`; };
+  const list = ask ? asks.map(aRow).join('') : keys.map(k=>{ const rows=shopNouns().filter(x=>keyOf(x)===k).flatMap(x=>nounTasks(x).filter(prodTask));
     const left=rows.filter(t=>S.tp[t.key]==null).length;
     return `<div class="sh-grp"><div class="sh-grp-h">${esc(k)}<i>${left?left+' to set':'Done'}</i></div>${rows.map(tRow).join('')}</div>`; }).join('');
   const left = `<aside class="sh-l">
-    <div class="pb-seg sh-seg"><button class="${S.view==='depts'?'active':''}" onclick="shopSet('${b.id}','view','depts')">Departments</button><button class="${S.view==='contractors'?'active':''}" onclick="shopSet('${b.id}','view','contractors')">Contractors</button></div>
-    <div class="sh-sum"><b>${mf?`Unit type ${S.unit}`:'Default products'}</b><span>${c.set} of ${c.tasks} tasks set</span></div>
-    <div class="sh-list">${list}</div></aside>`;
+    ${ask?'':`<div class="pb-seg sh-seg"><button class="${S.view==='depts'?'active':''}" onclick="shopSet('${b.id}','view','depts')">Departments</button><button class="${S.view==='contractors'?'active':''}" onclick="shopSet('${b.id}','view','contractors')">Contractors</button></div>`}
+    ${ask?`<div class="sh-sum is-ask"><b>Products to choose</b><span>${asks.length-prodLeft(b)} of ${asks.length} chosen</span></div>`:`<div class="sh-sum"><b>${mf?`Unit type ${S.unit}`:'Default products'}</b><span>${c.set} of ${c.tasks} tasks set</span></div>`}
+    <div class="sh-list">${list}${asks.length&&(rvOn(b)||prodLeft(b)&&rvLeft(b))?`<div class="sh-more"><button type="button" class="link" onclick="shopAsk('${b.id}',${!ask})">${ask?`Show all ${c.tasks} tasks`:`Show only the ${asks.length} Kai asked about`}</button></div>`:''}</div></aside>`;
   /* ── center: the item, its product options, and one row per task ── */
   const t0=selT||ts[0], e=eff(b,t0), allow=isAllow(e.setup)?e.allowance:null, tr=d.trades[n.trade], perfBy=e.perf==='Org'?'Org':(tr.cos[0]||'Contractor');
   const usedBy=o=>like.filter(t=>S.tp[t.key]===o.i).map(t=>t.verb);
@@ -61363,17 +61366,21 @@ function renderShop(b,V){
     <div class="sh-card-h"><div><span class="sh-eb">${esc(n.dept)} · ${esc(n.trade)}</span>
       <h3>${esc(n.noun)} <i>${pts.length} ${pts.length===1?'task needs':'tasks need'} a product</i></h3>
       <span class="sh-roles">Selected by <b>${esc(e.sel)}</b> · Purchased by <b>${esc(e.pur)}</b> · Performed by <b>${esc(perfBy)}</b></span></div></div>
-    <div class="sh-note">Pick a default product for each task. Picks become the <b>default</b> for every future scope that uses ${bookName(b)}.${selT?` Choosing a product below sets it for <b>${esc(taskName(selT))}</b>.`:''}</div>
-    <div class="sh-opts">${[...opts.filter(o=>o.i<4||o.i===selP),...(typeof selP==='string'?[ownSku(selP)]:[])].sort((x,y)=>(y.kai?1:0)-(x.kai?1:0)).map(o=>{ const on=selP===o.i, delta=allow!=null&&o.price!=null?o.price-allow:null, ub=usedBy(o);
+    <div class="sh-note">${both?`Your choice becomes the default for <b>${both.map(t=>esc(taskName(t))).join('</b> and <b>')}</b>.`:`Pick a default product for each task. Picks become the <b>default</b> for every future scope that uses ${bookName(b)}.${selT?` Choosing a product below sets it for <b>${esc(taskName(selT))}</b>.`:''}`}</div>
+    <label class="pb-search sh-q"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg><input type="text" id="shQ" aria-label="Search products or paste a SKU" placeholder="Search, or paste a SKU" value="${esc(S.q||'')}" oninput="shopQ('${b.id}',this.value)"></label>
+    <div class="sh-opts" id="shOpts">${(SHOP_OPTS=()=>{ const q=(S.q||'').trim().toLowerCase(), dq=digits(q), hit=o=>q.split(/\s+/).every(w=>(o.name+' '+o.ptype+' '+o.store).toLowerCase().includes(w))||(/\d/.test(dq)&&digits(o.sku).includes(dq));
+      const show=q?opts.filter(hit):[...opts.filter(o=>o.i<4||o.i===selP),...(typeof selP==='string'?[ownSku(selP)]:[])];
+      if(!show.length) return `<div class="sk-none sh-none"><b>No match for “${esc(S.q.trim())}”</b>${/\d{4,}/.test(dq)&&selT?`<span>Kai doesn’t know this SKU. You can still use it and enter the price yourself.</span><button type="button" class="btn-s is-ink" onclick="shopSku('${b.id}')">Use this SKU</button>`:'<span>Try a brand or a store, or paste the SKU.</span>'}</div>`;
+      return show.sort((x,y)=>(y.kai?1:0)-(x.kai?1:0)).map(o=>{ const on=selP===o.i, delta=allow!=null&&o.price!=null?o.price-allow:null, ub=usedBy(o);
       return `<div class="sh-opt${on?' is-on':''}">
         <div class="sh-img" style="${optImg(o)}"></div>
         <div class="sh-opt-b">${o.kai?'<span class="sh-kai">Kai pick</span>':''}<b>${esc(o.short)}</b><span class="sh-pn">${esc(o.ptype)}</span>
           <span class="sh-pr">${o.own?'No price from a store':fmt(o.price)+' · '}${delta!=null?`<i class="${delta>0?'is-over':''}">${fmt(Math.abs(round2(delta)))} ${delta>0?'over':'under'}</i>`:esc(o.store||'')}</span>
           <span class="sh-st">${o.own?'&nbsp;':o.stock?'In stock':'Ships in 1–2 weeks'}</span>
           <span class="sh-used">${ub.length?'Default for '+esc(ub.join(', ')):'&nbsp;'}</span></div>
-        ${!selT?'':on?`<span class="sh-def">${CHECK_SM} ${esc(selT.verb)}</span>`:`<button class="sh-setdef" type="button" onclick="shopTaskPick('${b.id}','${selT.key}',${o.i})">Use for ${esc(selT.verb)}</button>`}</div>`; }).join('')}</div>
+        ${!selT?'':on?`<span class="sh-def">${CHECK_SM} ${both?'Chosen':esc(selT.verb)}</span>`:`<button class="sh-setdef" type="button" onclick="${both?'shopAskPick':'shopTaskPick'}('${b.id}','${selT.key}',${o.i})">${both?'Use this':'Use for '+esc(selT.verb)}</button>`}</div>`; }).join(''); })()}</div>
     <div class="sh-tp"><div class="sh-tp-h"><span>Task</span><span>Default product</span><span>Price source</span><span class="num">Price</span></div>${taskRows}</div>
-    ${typeof selP==='number'&&like.length>1&&like.some(t=>S.tp[t.key]!==selP)?`<div class="sh-tp-all"><button class="btn-s" type="button" onclick="shopAll('${b.id}',${n.i},${selP})">Use ${esc(opts[selP].short)} for ${like.length===2?'both':'all '+like.length} ${esc(like.map(t=>t.verb).join(' and '))} tasks</button></div>`:''}
+    ${!both&&typeof selP==='number'&&like.length>1&&like.some(t=>S.tp[t.key]!==selP)?`<div class="sh-tp-all"><button class="btn-s" type="button" onclick="shopAll('${b.id}',${n.i},${selP})">Use ${esc(opts[selP].short)} for ${like.length===2?'both':'all '+like.length} ${esc(like.map(t=>t.verb).join(' and '))} tasks</button></div>`:''}
   </section>`;
   const sib = shopNouns().filter(x=>x.dept===n.dept && x.i!==n.i);
   const sibs = sib.map(x=>{ const xs=nounTasks(x).filter(prodTask), set=xs.filter(t=>S.tp[t.key]!=null).length, first=xs.find(t=>S.tp[t.key]!=null), ox=first?optOf(b,first,S.tp[first.key]):null;
@@ -61381,7 +61388,7 @@ function renderShop(b,V){
       <span class="sh-th${ox?'':' is-empty'}" style="${ox?optImg(ox):''}"></span>
       <span class="sh-mini-m"><span class="sh-eb">${esc(x.dept)} · ${esc(x.trade)}</span><b>${esc(x.noun)}</b> <i>${xs.length} ${xs.length===1?'task':'tasks'}</i></span>
       <span class="sh-mini-r">${set?`<span class="sh-picked">${CHECK_SM}${set} of ${xs.length} set</span>`:`<span class="sh-cnt">No product yet</span>`}</span></button>`; }).join('');
-  const center = `<main class="sh-c">${card}${sibs?`<div class="sh-sibs">${sibs}</div>`:''}</main>`;
+  const center = `<main class="sh-c">${card}${sibs&&!ask?`<div class="sh-sibs">${sibs}</div>`:''}</main>`;
   /* ── right: mood board only. A price book has no house, so no floor plan or measurements; each job's floor plan is different. ── */
   const right = `<aside class="sh-r">${moodHtml(b,S,n)}</aside>`;
   V.innerHTML = `<div class="sh">
@@ -61451,18 +61458,35 @@ function moodHtml(b,S,n){
         <span class="md-sub">${ns.length?esc(ns.map(x=>x.noun).slice(0,2).join(', '))+' · '+tasks+' tasks':'Not in this book'}</span>
         ${on&&opt?`<span class="md-match">${esc(opt.short)} matches</span>`:''}</button>`; }).join('')}</div></div>`;
 }
-function shopFocus(id,i){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), n=nounById(i); S.focus=i; const pts=nounTasks(n).filter(prodTask); S.sel=(pts.find(t=>S.tp[t.key]==null)||pts[0]||{}).key; renderBook(); }
-function shopTask(id,key){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), t=TASKS.find(x=>x.key===key); S.focus=t.n.i; S.sel=key; renderBook(); }
+/* The products Kai asked about, on the same Shop screen: the left list shows only those, and a pick covers Install new and Replace. */
+let SHOP_OPTS=()=>'';
+const askOn=(b,S)=>{ const A=askProds(b); return !!A.length && (rvOn(b) ? S.all!==true : S.all===false && !!rvLeft(b) && !!prodLeft(b)); };
+const askTasks=t=>nounTasks(t.n).filter(x=>prodTask(x)&&x.verb!=='Repair');
+function askFocus(S,x){ if(!x) return; S.q=''; S.sel=x.key; S.focus=TASKS.find(t=>t.key===x.key).n.i; }
+function shopAskFirst(b){ const S=shopState(b), A=askProds(b); if(!A.length) return; S.all=false; askFocus(S,A.find(x=>S.tp[x.key]==null)||A[0]); }
+function shopAsk(id,on){ const b=BOOKS.find(x=>x.id===id), S=shopState(b); if(on) shopAskFirst(b); else S.all=true; if(L.bookTab==='shop') renderBook(); else bookTab('shop'); }
+/* Keep Kai's product questions in step with what Shop holds, wherever the product was picked. */
+function askSync(b){ const D=b.dec; if(D&&!D.done){ const S=shopState(b); D.prods.forEach(x=>{ if(x.key) x.res=S.tp[x.key]!=null?'shop':null; }); if(!decOpen(D)) return finishDecide(b.id,true); }
+  if(L.bookTab==='shop'&&D) showBars(b); }
+function showBars(b){ const w=document.querySelector('.work-body'), sc=w.scrollTop; showView(); w.scrollTop=sc; }
+function shopPut(b,ts,o){ ts.forEach(t=>setProd(b,t,mainLine(b,t,true),o)); shopSync(b,ts[0].n); logChange(b,`Set ${o.short} as the default ${ts[0].n.noun.toLowerCase()}`, `${ts.length} ${ts.length===1?'task':'tasks'}`, []); }
+function shopAskPick(id,key,v){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), t=TASKS.find(x=>x.key===key), o=optOf(b,t,v), A=askProds(b), at=A.findIndex(x=>TASKS.find(y=>y.key===x.key).n.i===t.n.i);
+  shopPut(b,askTasks(t),o); S.q=''; const nx=[...A.slice(at+1),...A.slice(0,at)].find(x=>S.tp[x.key]==null); if(nx) askFocus(S,nx);
+  toast(`${o.short} is the default ${t.n.noun.toLowerCase()}.`); renderBook(); askSync(b); if(nx){ const c=document.querySelector('.sh-c'); if(c) c.scrollTop=0; } }
+function shopQ(id,v){ shopState(BOOKS.find(x=>x.id===id)).q=v; $('shOpts').innerHTML=SHOP_OPTS(); }
+function shopSku(id){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), v=$('shQ').value.trim().replace(/[<>"'`]/g,''), t=TASKS.find(x=>x.key===S.sel); if(!v||!t) return; S.q=''; askOn(b,S)&&t.verb!=='Repair' ? shopAskPick(id,S.sel,'sku:'+v) : shopTaskPick(id,S.sel,'sku:'+v); }
+function shopFocus(id,i){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), n=nounById(i); S.q=''; if(!askProds(b).some(x=>TASKS.find(t=>t.key===x.key).n.i===i)) S.all=true; S.focus=i; const pts=nounTasks(n).filter(prodTask); S.sel=(pts.find(t=>S.tp[t.key]==null)||pts[0]||{}).key; renderBook(); }
+function shopTask(id,key){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), t=TASKS.find(x=>x.key===key); S.focus=t.n.i; S.sel=key; S.q=''; renderBook(); }
 function shopSet(id,k,v){ const b=BOOKS.find(x=>x.id===id); shopState(b)[k]=v; renderBook(); }
 function shopSync(b,n){ const S=shopState(b), d=bookData(b); nounTasks(n).filter(prodTask).forEach(t=>{ d.tasks[t.key].product=S.tp[t.key]!=null; }); markEdited(b); syncChk(b); }
 function shopTaskPick(id,key,v){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), t=TASKS.find(x=>x.key===key), none=v===''||v==null, o=none?null:optOf(b,t,/^sku:/.test(v)?v:+v);
   setProd(b,t,mainLine(b,t,!none),o); S.focus=t.n.i; S.sel=key; shopSync(b,t.n);
   if(o){ logChange(b,`Set ${o.short} as the default for ${taskName(t)}`, '1 task', []); toast(`${o.short} is the default for ${taskName(t)}.`); }
-  renderBook(); }
+  S.q=''; renderBook(); askSync(b); }
 /* Repair takes parts, so it never shares a product with Install new and Replace. */
 function shopAll(id,i,o){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), n=nounById(i), rep=(TASKS.find(t=>t.key===S.sel)||{}).verb==='Repair', ts=nounTasks(n).filter(t=>prodTask(t)&&(t.verb==='Repair')===rep), opt=prodOpts(b,ts[0])[o];
   ts.forEach(t=>setProd(b,t,mainLine(b,t,true),opt)); shopSync(b,n); logChange(b,`Set ${opt.short} as the default ${n.noun.toLowerCase()}`, `${ts.length} tasks`, []);
-  renderBook(); toast(`${opt.short} is the default for ${ts.map(taskName).join(' and ')}.`); }
+  renderBook(); toast(`${opt.short} is the default for ${ts.map(taskName).join(' and ')}.`); askSync(b); }
 
 function renderBook(){
   const b=BOOKS.find(x=>x.id===L.book), V=$('vBook');
@@ -61936,17 +61960,6 @@ function liBlock(b,t,e){ if(e.setup==='None') return ''; const ls=liFor(b,t), u=
       <span></span><span></span><span></span><span>${durCtl(l.dur,`(v=>prLi('${k}',${i},'dur',v))`,'is-li',e.dur)}</span>
       <span class="m pli-c">${isAllow(e.setup)&&l.kind==='Material'?`<span class="pli-al${l.allow!=null?' is-own':''}"><i>allow.</i>${inp(i,'allow',l.allow!=null?l.allow.toFixed(2):'','is-num','Task')}</span>`:priced?inp(i,'cost',l.cost.toFixed(2),'is-num'):'<span class="muted">—</span>'}<button type="button" class="pli-x" aria-label="Remove ${esc(l.name)}" onclick="event.stopPropagation();prLiDel('${k}',${i})">${XS}</button></span></div>`).join('')}`:''}
     ${e.setup!=='None'?`<div class="pli-ft"><button type="button" class="link" onclick="event.stopPropagation();prLiAdd('${k}')">+ Add line item</button>${priced&&e.answered?`<span>Per ${esc(u)}: material ${fmt(e.mat||0)} · labor ${fmt(e.labor||0)}</span>`:''}</div>`:''}</div>`; }
-/* Product questions in review: photo cards. Clicking a card opens the Shop drawer with that
-   product's details; the drawer's search finds a different product or takes a SKU. */
-function npCards(x){ const MAGI='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>';
-  return `<span class="np">${x.opts.map((o,j)=>`<span class="np-c${j===0?' is-kai':''}"><button type="button" class="np-o" title="See details: ${esc(o.name)}" onclick="npOpen('${x.id}','${o.sku}')"><span class="np-im" style="${optImg(o)}"></span><span class="np-t"><b>${esc(o.short||o.name)}</b><i>${fmt(o.price)} /${esc(x.unit)}${j===0?' · Kai pick':''}</i></span></button><button type="button" class="np-use" aria-label="Use ${esc(o.name)}" onclick="decSet('${x.id}',${j})">Use</button></span>`).join('')}<button type="button" class="np-s" title="Search for another product or enter a SKU" onclick="npOpen('${x.id}',null,true)">${MAGI}<span>Search or SKU</span></button></span>`; }
-function npItem(id){ const b=BOOKS.find(x=>x.id===L.book); return b&&b.dec&&(b.dec.prods||[]).find(y=>y.id===id); }
-function npOpen(id,sku,search){ const b=BOOKS.find(x=>x.id===L.book), x=npItem(id), t=x&&TASKS.find(y=>y.key===x.key); if(!t) return;
-  mainLine(b,t,true); const i=liFor(b,t).findIndex(l=>l.main&&l.kind==='Material');
-  skuOpen(t.key,i,!!search); L.pr.sku.pv=sku||null; L.pr.sku.dec=id; renderSku(); if(search) setTimeout(()=>{ const q=$('skQ'); if(q) q.focus(); },50); }
-/* A product chosen in the drawer also answers the open product question for that task. */
-function npResolve(b,t,o){ const D=b.dec; if(!D||D.done||!o) return; const x=(D.prods||[]).find(y=>y.key===t.key&&y.res==null); if(!x) return;
-  const j=x.opts.findIndex(p=>p.sku===o.sku); decSet(x.id, j>=0?j:'shop'); }
 /* ── Shop side panel: find the product for one line item ──────────────
    Opens from the line's SKU cell. Picking fills in the SKU and the cost;
    the panel stays open for the next line. A known SKU can still be typed
@@ -61965,7 +61978,7 @@ function skuShow(){ const r=skuMark(); if(r) r.scrollIntoView({block:'nearest'})
 function skuOpen(key,i,focus){ L.pr.key=null; document.querySelectorAll('.pr-r.is-sel').forEach(x=>x.classList.remove('is-sel')); L.pr.sku={key,i,q:''}; renderSku(); openPane(); skuShow(); if(focus) $('skQ').focus(); }
 function renderSku(){ const c=skuAt(); if(!c) return; const {b,t,l,e}=c, m=l.main&&t.verb!=='Repair'?MOOD.find(x=>x.nouns.includes(t.n.noun)):null;
   const nt=l.main&&e.sel==='Contractor'?'Selected by is set to Contractor, so a product here is optional.':e.setup==='Bid'?'This task goes to bid, so the product tells contractors what to price.':isAllow(e.setup)&&e.answered?`The task’s allowance is ${fmt(l.allow!=null?l.allow:e.allowance)}. Picking a product doesn’t change it.`:'';
-  $('side').innerHTML=`<div class="side-hd"><div><div class="side-eb">${c.K.dec?'Choose a product':'Shop for a line item'}</div><div class="side-t">${esc(l.name)}</div><div class="side-s">${esc(taskName(t))}</div></div><button class="side-x" type="button" aria-label="Close" onclick="closeSide()">${XSV}</button></div>
+  $('side').innerHTML=`<div class="side-hd"><div><div class="side-eb">Shop for a line item</div><div class="side-t">${esc(l.name)}</div><div class="side-s">${esc(taskName(t))}</div></div><button class="side-x" type="button" aria-label="Close" onclick="closeSide()">${XSV}</button></div>
     <div class="side-b" id="skB"><div id="skHero"></div>
       <div class="sk-top"><label class="pb-search sk-q"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>
         <input type="text" id="skQ" aria-label="Search products or paste a SKU" placeholder="Search, or paste a SKU" value="${esc(c.K.q)}" oninput="L.pr.sku.q=this.value;skuList()"></label></div>
@@ -61973,15 +61986,15 @@ function renderSku(){ const c=skuAt(); if(!c) return; const {b,t,l,e}=c, m=l.mai
       <div id="skList"></div></div><div class="side-ft" id="skFt"></div>`;
   skuHero(); skuList(); }
 /* The product on this line now: its picture and what it is, above the search for a different one. */
-function skuHero(){ const c=skuAt(), H=$('skHero'); if(!c||!H) return; const cur=lineProd(c.b,c.t,c.l), pv=!cur&&c.K.pv?skuPool(c.b,c.t,c.l).all.find(p=>p.sku===c.K.pv):null, o=cur||pv, u=(o&&o.n||c.t.n).unit;
+function skuHero(){ const c=skuAt(), H=$('skHero'); if(!c||!H) return; const cur=lineProd(c.b,c.t,c.l), o=cur, u=(o&&o.n||c.t.n).unit;
   H.innerHTML=!o?'':`<div class="sk-h">${o.img?`<div class="sk-hi" role="img" aria-label="${esc(o.name)}" style="${optImg(o)}${/%3Crect%20width%3D%22240%22%20height%3D%22180%22%20fill%3D%22%23/.test(o.img())||!o.img().includes('%23bg%29')?'':';background-size:auto 100%,100% 100%;background-image:url(\''+o.img()+'\'),linear-gradient(#F9F6F0,#ECE6DA);background-repeat:no-repeat'}"></div>`:''}
     <div class="sk-hb"><div class="sk-ht"><b>${esc(o.name)}</b>${o.price!=null?`<span>${fmt(o.price)}<i> /${esc(u)}</i></span>`:''}</div>
       <p>${o.own?'Added by hand. Kai doesn’t know this SKU, so there’s no photo or description.':esc(o.desc)}</p>
       ${o.own?'':`<dl>${[['Size',o.size],['Finish',o.fin],['SKU',o.sku],['Store',`${o.store} · ${o.stock?'in stock':'ships in 1–2 weeks'}`]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`}
-      ${pv?`<button type="button" class="btn-s is-ink sk-use" onclick="skuPick('${pv.sku}')">Use this product</button>`:`<button type="button" class="link" onclick="skuPick(null)">Remove from this line</button>`}</div></div><div class="sk-ch">${pv?'Or choose another':'Change product'}</div>`; }
+      <button type="button" class="link" onclick="skuPick(null)">Remove from this line</button></div></div><div class="sk-ch">Change product</div>`; }
 function skuList(){ const c=skuAt(), box=$('skList'); if(!c||!box) return; const {K,b,t,l}=c, cur=lineProd(b,t,l), P=skuPool(b,t,l), q=K.q.trim().toLowerCase(), dq=digits(q), u=t.n.unit;
   const num=/\d{4,}/.test(dq), hit=o=>q.split(/\s+/).every(w=>(o.name+' '+o.ptype+' '+o.store).toLowerCase().includes(w))||(/\d/.test(dq)&&digits(o.sku).includes(dq));
-  const on=o=>!!cur&&cur.sku===o.sku, list=q?P.all.filter(hit):P.near.filter(o=>!on(o)&&!(!cur&&K.pv===o.sku)).sort((x,y)=>(y.kai?1:0)-(x.kai?1:0)), shown=list.slice(0,12);
+  const on=o=>!!cur&&cur.sku===o.sku, list=q?P.all.filter(hit):P.near.filter(o=>!on(o)).sort((x,y)=>(y.kai?1:0)-(x.kai?1:0)), shown=list.slice(0,12);
   const card=o=>`<div class="sk-o${on(o)?' is-on':''}"><span class="sk-im" style="${optImg(o)}"></span><div class="sk-b">${o.kai?'<span class="sh-kai">Kai pick</span>':''}<b>${esc(o.name)}</b>
       <span class="sk-pr">${o.price==null?'Price stays as you entered it':`${fmt(o.price)}<i> /${esc((o.n||t.n).unit||u)} · ${esc(o.store)}</i>`}</span><span class="sk-s">${o.own?'Added by hand':`${o.stock?'In stock':'Ships in 1–2 weeks'} · ${esc(o.sku)}`}</span></div>
       ${on(o)?`<span class="sk-on"><span>${CHECK_SM} In use</span><button type="button" class="link" onclick="skuPick(null)">Remove</button></span>`:`<button type="button" class="btn-s" aria-label="Use ${esc(o.name)}" onclick="skuPick('${o.sku}')">Use this</button>`}</div>`;
@@ -61993,7 +62006,7 @@ function skuList(){ const c=skuAt(), box=$('skList'); if(!c||!box) return; const
 function skuNext({K,b}){ const rows=[...document.querySelectorAll('.pli-r[data-li]')].map(r=>r.dataset.li), at=rows.indexOf(K.key+'|'+K.i);
   for(const r of [...rows.slice(at+1),...rows.slice(0,Math.max(0,at))]){ const j=r.lastIndexOf('|'), t=TASKS.find(x=>x.key===r.slice(0,j)), i=+r.slice(j+1), l=liFor(b,t)[i];
     if(l&&l.kind==='Material'&&!lineProd(b,t,l)&&!(l.main&&eff(b,t).sel==='Contractor')) return {t,i,l}; } return null; }
-function skuPut(b,t,l,o){ const a=bookData(b).tasks[t.key]; setProd(b,t,l,o); if(o&&!o.own&&l.name==='New line item') l.name=o.ptype; if(L.pr.sku) L.pr.sku.pv=null; if(l.main) npResolve(b,t,o);
+function skuPut(b,t,l,o){ const a=bookData(b).tasks[t.key]; setProd(b,t,l,o); if(o&&!o.own&&l.name==='New line item') l.name=o.ptype; if(l.main) askSync(b);
   logChange(b, o?`Set ${o.name} on ${taskName(t)}`:`Removed the product from ${l.name} on ${taskName(t)}`, '1 line item', []); liRefresh(b);
   if(L.pr.sku){ L.pr.sku.q=''; renderSku(); skuShow(); }
   const e=eff(b,t); toast(!o?`Product removed from ${l.name}. Its price stays.`:o.own?`SKU ${o.sku} added to ${l.name}. Check its price.`:a.answered&&!isAllow(e.setup)&&e.setup!=='Bid'?`${o.short} added. ${taskName(t)} is now ${fmt(e.rate)}.`:`${o.short} added to ${l.name}.`); }
@@ -62008,14 +62021,13 @@ function needRows(b){
   const opt=(v,l)=>`<option value="${esc(String(v))}">${esc(l)}</option>`;
   const pick=(id,choices,ph)=>`<select class="pr-sel rt-sel" aria-label="${esc(ph)}" onchange="if(this.value!=='')decSet('${id}',/^\d+$/.test(this.value)?+this.value:this.value)"><option value="" selected>${esc(ph)}</option>${choices.map(([v,l])=>opt(v,l)).join('')}</select>`;
   let three, guess;
-  const KIND={co:'Contractor',prods:'Product',bd:'Price source',bg:'Allowance',cf:'Price',rates:'Price',nt:'New task',ns:'Task'};
+  const KIND={co:'Contractor',bd:'Price source',bg:'Allowance',cf:'Price',rates:'Price',nt:'New task',ns:'Task'};
   const lbl=x=>x.t||x.noun||(x.key&&taskName(TK(x.key)))||(x.said&&'“'+x.said+'”')||'';
-  const sub=(x,k)=>{ const t=x.key&&TK(x.key); return k==='co'?`${TASKS.filter(t=>t.n.trade===x.t&&bookData(b).tasks[t.key].inBook).length} tasks`:k==='prods'?(x.ptype===x.noun?'':esc(x.ptype)):t?esc(t.n.trade):''; };
-  const why=(x,k)=>({co:`${x.opts&&x.opts.length} contractors do this trade in ${esc(b.market)}. Who’s the default?`, prods:esc(x.why||''), bd:`Your files say “${esc(x.said||'')}”.`,
+  const sub=(x,k)=>{ const t=x.key&&TK(x.key); return k==='co'?`${TASKS.filter(t=>t.n.trade===x.t&&bookData(b).tasks[t.key].inBook).length} tasks`:t?esc(t.n.trade):''; };
+  const why=(x,k)=>({co:`${x.opts&&x.opts.length} contractors do this trade in ${esc(b.market)}. Who’s the default?`, bd:`Your files say “${esc(x.said||'')}”.`,
     bg:x.labor?'Labor only on your files. Set the allowance.':'No price on your files. Set the allowance.', cf:'Your sources disagree on this price.', rates:'Differs from Kai’s price.', nt:`Used on ${esc(D.src)}. Not in the book yet.`, ns:x.near&&guess?guess(x.near,`nsMerge('${x.id}')`):'Not on Kai’s standard list.'})[k]||'';
   const ctl=(x,k)=>{ const t=x.key&&TK(x.key), u=t?t.n.unit:(x.unit||'');
     if(k==='co') return coPick(x);
-    if(k==='prods') return npCards(x);
     if(k==='cf') return pick(x.id, x.opts.map((o,j)=>[j,`${fmt(o.price)} /${u} · ${o.lbl}`]), 'Choose price');
     if(k==='rates') return pick(x.id, [['yours',`Keep ${fmt(x.yours)}`],['kai',`Kai’s ${fmt(x.kai)}`]], 'Choose price');
     if(k==='bd') return pick(x.id, [['bid',`Bid · ${x.gc}`],['fixed','Fixed price']], 'Choose price source');
@@ -62037,12 +62049,12 @@ function needRows(b){
       : l.type==='unit' ? `<span class="rq-3"><button type="button" class="lk-b" onclick="revUnit(${A})">Use ${fmt(l.conv)} /${esc(l.to)}</button>${skip}</span>`
       : three(known?`revLookMatch(${A})`:'', `revMerge(${A})`, `revNS(${A})`, `revSkip(${A})`, known);
     return `<div class="pr-r is-need" data-l="${l.id}"><span class="pr-n"><span class="pr-nn"><b title="From ${esc(F.name)}">“${esc(l.type==='conflict'?l.srcs[0].raw:l.raw)}”</b><i>${price} · from your file</i></span></span><span class="pr-kind">${l.type==='conflict'?'Price':l.type==='unit'?'Unit':'Task'}</span><span class="pr-ctl">${act}</span></div>`; };
-  const order=['co','prods','bd','bg','cf','rates','nt','ns'];
+  const order=['co','bd','bg','cf','rates','nt','ns'];
   const items=order.flatMap(k=>(Array.isArray(D[k])?D[k]:[]).filter(x=>x.res==null).map(x=>row(x,k)));
   const lines=RV?RV.lines.filter(l=>!l.res).map(line):[];
   const n=items.length+lines.length;
   const by={}; order.forEach(k=>{ const c=(Array.isArray(D[k])?D[k]:[]).filter(x=>x.res==null).length; if(c) by[k]=c; });
-  const NM={co:['contractor','contractors'],prods:['product','products'],bd:['price source','price sources'],bg:['budget','budgets'],cf:['rate','rates'],rates:['rate','rates'],nt:['new task','new tasks'],ns:['non-standard task','non-standard tasks']};
+  const NM={co:['contractor','contractors'],bd:['price source','price sources'],bg:['budget','budgets'],cf:['rate','rates'],rates:['rate','rates'],nt:['new task','new tasks'],ns:['non-standard task','non-standard tasks']};
   const parts=Object.entries(by).map(([k,c])=>`${c} ${NM[k][c===1?0:1]}`); if(lines.length) parts.push(`${lines.length} ${lines.length===1?'line':'lines'} from your files`);
   return {n, parts, html:n?`${items.join('')}${lines.join('')}`:''};
 }
@@ -62054,7 +62066,7 @@ function renderPricing(b,V){
   /* Lines from the partner's files Kai wasn't sure about. Reviewed here, in the table, after the book is made. */
   const RV=(typeof REV!=='undefined'&&REV[b.id])?REV[b.id]:null, look=RV?RV.lines.filter(l=>!l.res):[];
   if(P.show==='look') P.show='all';
-  if(P.show==='need' && !(b.dec&&!b.dec.done&&decOpen(b.dec)) && !rvOn(b)) P.show='all';
+  if(P.show==='need' && !taskLeft(b) && !rvOn(b)) P.show='all';
   const counts={look:look.length, all:all.length, open:all.filter(x=>!x.e.answered).length, changed:all.filter(x=>x.e.answered&&x.e.changed).length, ns:ns.length, add:out.length};
   const list=P.show==='ns'?[]:(P.show==='add'?out:all).filter(({t,e})=>(P.show==='all'||P.show==='add'||(P.show==='open'&&!e.answered)||(P.show==='changed'&&e.answered&&e.changed))
     && (!q||(t.verb+' '+t.n.noun+' '+t.n.ptype).toLowerCase().includes(q)));
@@ -62095,7 +62107,7 @@ function renderPricing(b,V){
   const NEED=needRows(b), RVN=rvOn(b)&&P.show==='need';
   V.innerHTML=`<div class="ov">
     <header class="art-sec-hdr"><div class="art-sec-hdr-l"><h2 class="art-sec-title">${RVN?'Tasks':'Pricing'}</h2>
-      <p class="art-sec-desc">${RVN?(NEED.n?`Showing the ${NEED.n} ${NEED.n===1?'thing that needs':'things that need'} your review.`:'Everything Kai asked about is decided.'):P.show==='need'?'What Kai needs you to decide. When Kai isn’t sure about a line from your files, merge it with a task on Kai’s standard list, keep it as your own task, or skip it.':P.show==='look'?'Lines from your files Kai wasn’t sure about. Use its guess, pick another task, keep the line as your own task, or skip it.':'Every Kai task, and how this book prices it. Tasks your files didn’t price have no price yet; a scope enters one on the task until you set it here.'}</p></div></header>
+      <p class="art-sec-desc">${RVN?(NEED.n?`Showing the ${NEED.n} ${NEED.n===1?'thing that needs':'things that need'} your review.`:prodLeft(b)?'Every task is decided.':'Everything Kai asked about is decided.'):P.show==='need'?'What Kai needs you to decide. When Kai isn’t sure about a line from your files, merge it with a task on Kai’s standard list, keep it as your own task, or skip it.':P.show==='look'?'Lines from your files Kai wasn’t sure about. Use its guess, pick another task, keep the line as your own task, or skip it.':'Every Kai task, and how this book prices it. Tasks your files didn’t price have no price yet; a scope enters one on the task until you set it here.'}</p></div></header>
     ${NEED.n&&!RVN?(P.show==='need'
       ?`<div class="pr-strip is-in"><span><b>Showing the ${NEED.n} ${NEED.n===1?'thing':'things'} that need you</b></span><button type="button" class="link" onclick="prSet('show','all')">Back to the full book</button></div>`
       :`<div class="pr-strip"><span><b>${NEED.n} ${NEED.n===1?'thing needs':'things need'} you</b> · ${NEED.parts.join(' · ')}</span><button type="button" class="btn-s is-ink" onclick="prSet('show','need')">Review them</button></div>`):''}
