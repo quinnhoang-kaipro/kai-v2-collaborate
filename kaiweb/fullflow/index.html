@@ -57416,6 +57416,9 @@ body:has(.wz-step.is-on .nb-2col.is-wide) .wz-ft-in{max-width:1180px}
 .pr-split .pr-in input{width:64px}
 .pr-r.is-need{background:#FFFCE3;box-shadow:inset 3px 0 0 #E2D93A;cursor:default}
 .pr-r.is-need:hover{background:#FFF9D2}
+.pr-r.is-need.is-ans,.pr-r.is-need.is-ans:hover{background:var(--white);box-shadow:none}
+.is-ans .pr-kind{color:var(--t2)!important}.is-ans .pr-kind svg{color:var(--success);margin-right:5px;vertical-align:-1px}
+.pr-ctl .link.is-picked{color:var(--ink);font-weight:600;text-decoration:none}.link.is-picked svg{color:var(--success);vertical-align:-1px}
 .pr-g.is-need{background:#FFF6B8;color:var(--ink)}
 .pr-nn{display:flex;flex-direction:column;gap:1px;min-width:0}.pr-nn b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pr-nn i{font-style:normal;font-size:11.5px;color:var(--t3)}
 .pr-hd.pr-hd-need{height:34px}
@@ -58408,6 +58411,7 @@ body.dw-open .dw-scrim:not(.tm-scrim){opacity:0}
 .sh-unit .mini-sel{height:32px;font-family:var(--body);font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink)}
 .sh-top-n{font-size:12.5px;color:var(--t3)}
 .sh-cols{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr) 400px}
+@media (min-width:721px){ .sh-cols.no-r{grid-template-columns:300px minmax(0,1fr)} }
 .sh-l,.sh-c,.sh-r{min-height:0;overflow-y:auto}
 .sh-l{border-right:1px solid var(--stroke);background:var(--white);display:flex;flex-direction:column}
 .sh-seg{margin:14px 16px 0;align-self:flex-start;flex:none}
@@ -60050,7 +60054,7 @@ function rvStart(id){ const b=BOOKS.find(x=>x.id===id); if(!b) return; L.rv={id,
 function rvGo(i){ const b=BOOKS.find(x=>x.id===L.book); if(!rvOn(b)) return; i=Math.max(0,Math.min(RV.length-1,i)); { const w=rvBlock(b,i); if(w!=null) i=w; }
   L.rv.i=i; L.rv.max=Math.max(L.rv.max,i); if(RV[i].by) L.tr=RV[i].by; if(i===RV_NEED) L.pr.show='need'; if(i===RV_SHOP) shopAskFirst(b); bookTab(RV[i].k,true); }
 addEventListener('resize',()=>{ const f=document.getElementById('rvFt'), w=document.querySelector('.work'); if(f&&w) f.style.left=w.getBoundingClientRect().left+'px'; });
-function rvExit(done){ L.rv=null; showView(); renderBook(); if(done) toast('Review done. Publish the book when you’re ready.'); }
+function rvExit(done){ L.rv=null; rvSettle(BOOKS.find(x=>x.id===L.book)); showView(); renderBook(); if(done) toast('Review done. Publish the book when you’re ready.'); }
 function rvBar(b){ const i=L.rv.i;
   const sub=['Check who does each trade, who picks and buys, and how it’s priced','Check each Department’s GL code','Decide what Kai wasn’t sure about','Choose the products Kai wasn’t sure about','Take a last look, then publish'][i];
   return `<div class="rvw-bar"><span class="rvw-tag" title="Draft ${esc(b.draft||'v1')}: jobs can’t use it until you publish">Draft · ${esc(b.draft||'v1')}</span>
@@ -60115,9 +60119,10 @@ function showView(){
 const nextV = v => 'v'+((parseInt((v||'v0').slice(1))||0)+1);
 function libTab(k){ L.libTab=k; if(k==='template'){ L.tpl.id=null; closeSide(); } showView(); if(k==='template') renderTemplate(); else render(); }
 function bookTab(k,fromRv){ { const bb=BOOKS.find(x=>x.id===L.book); if(!fromRv&&rvOn(bb)){ let j=RV.findIndex(x=>x.k===k); if(k==='trades'&&L.rv.i===1) j=1; if(j<0||rvBlock(bb,j)!=null) L.rv=null; else { L.rv.i=j; L.rv.max=Math.max(L.rv.max,j); if(RV[j].by) L.tr=RV[j].by; } } }
+  rvSettle(BOOKS.find(x=>x.id===L.book));
   if(SC.on||L.pr.sku) closeSide(); if(L.grp&&k!=='groups'){ L.grp=null; closeSide(); } const moved=L.bookTab!==k; L.bookTab=k; showView(); renderBook(); if(moved) document.querySelector('.work-body').scrollTop=0; }
 function openBook(id, tab){ if(SC.on) closeSide(); if(!tab||tab==='review'){ const bb=BOOKS.find(x=>x.id===id); if(bb&&isMatching(bb)){ if(bb.reading) tab='review'; else { toDecide(bb); tab='decide'; } } } L.fromTpl = L.view==='library' && L.libTab==='template' ? L.tpl.id : (L.view==='book' ? L.fromTpl : null); L.view='book'; L.book=id; L.bookTab=tab||'overview'; L.pr.key=null; showView(); renderBook(); }
-function closeBook(){ L.rv=null; L.view='library'; L.libTab='books'; L.fromTpl=null; showView(); render(); }
+function closeBook(){ L.rv=null; rvSettle(BOOKS.find(x=>x.id===L.book)); L.view='library'; L.libTab='books'; L.fromTpl=null; showView(); render(); }
 function backToTpl(id){ L.fromTpl=null; openTpl(id); }
 function navTo(k){ L.fromTpl=null; if(k==='template') openTpl(null); else closeBook(); }
 function goBack(){ const t=L.fromTpl&&tplById(L.fromTpl); if(t) backToTpl(t.id); else closeBook(); }
@@ -60558,7 +60563,7 @@ function renderReading(b,V){
 }
 function revTab(id,k){ revData(BOOKS.find(b=>b.id===id)).tab=k; renderBook(); }
 function revAfter(id,msg){ const b=BOOKS.find(x=>x.id===id);
-  if(b.dec&&b.dec.rev){ const D=b.dec; markEditedQuiet(b); decAdvance(D); showView(); renderBook(); if(msg) toast(msg);
+  if(b.dec&&b.dec.rev){ const D=b.dec; markEditedQuiet(b); decAdvance(D); showBars(b); renderBook(); if(msg) toast(msg);
     if(!decOpen(D)) finishDecide(b.id, true); return; }
   syncMatch(b); markEditedQuiet(b); showView(); renderBook(); if(msg) toast(msg);
   const R=revData(b), c=revCounts(R); if(!c.open) toast('Every line is decided. Finish review to set up the book.'); }
@@ -60790,7 +60795,7 @@ function decOpenSec(k){ const b=BOOKS.find(x=>x.id===L.book); b.dec.open = k; b.
   const el=document.querySelector(`.rx-row[data-k="${k}"]`); if(el && b.dec.open) el.scrollIntoView({block:'start',behavior:'smooth'}); }
 function decSet(id,v){ const b=BOOKS.find(x=>x.id===L.book), D=b.dec, x=decItems(D).find(y=>y.id===id); x.res=v; if(v!=null&&D.co.includes(x)){ bookData(b).trades[x.t].cos=[v]; syncChk(b); } markEditedQuiet(b);
   if(v!=null) decAdvance(D);
-  showView(); renderBook();
+  const at=document.activeElement&&document.activeElement.id; showBars(b); renderBook(); if(at&&$(at)) $(at).focus({preventScroll:true});
   if(!decOpen(b.dec)) finishDecide(b.id, true); }
 /* Demo only: answer everything Kai asked about with sensible picks, so a demo can move on. */
 function demoFill(id){ const b=BOOKS.find(x=>x.id===id), D=b&&b.dec; if(!D||D.done) return; const d=bookData(b);
@@ -60800,20 +60805,23 @@ function demoFill(id){ const b=BOOKS.find(x=>x.id===id), D=b&&b.dec; if(!D||D.do
   (D.cf||[]).filter(open).forEach(x=>{ x.res=0; });
   (D.nt||[]).filter(open).forEach(x=>{ x.res='add'; });
   (D.bd||[]).filter(open).forEach(x=>{ x.res='fixed'; });
-  (D.bg||[]).filter(open).forEach(x=>{ const a=d.tasks[x.key]; x.val=x.val>0?x.val:(round2(((a&&a.labor)||0)+((a&&a.mat)||0))||250); x.res='allow'; });
+  (D.bg||[]).filter(open).forEach(x=>{ const a=d.tasks[x.key]; x.val=x.val>0?x.val:(round2(((a&&a.labor)||0)+((a&&a.mat)||0))||250); x.saved=x.val; x.res='allow'; });
   (D.mt||[]).filter(open).forEach(l=>{ const t=l.sug&&tk(...l.sug); l.res = t ? {how:'match', key:l.pick||t.key, price:l.type==='unit'?l.conv:l.price} : {how:'skip'}; });
   (D.rc||[]).filter(open).forEach(l=>{ const t=l.sug&&tk(...l.sug); l.res = t ? {how:'match', key:t.key, price:l.srcs[0].price, pick:0} : {how:'skip'}; });
   D.ns.filter(open).forEach(x=>{ x.res = x.near ? 'near' : 'skip'; });
-  markEditedQuiet(b); syncChk(b); if(decOpen(D)){ showView(); renderBook(); } else finishDecide(b.id, true); }
+  markEditedQuiet(b); syncChk(b); if(decOpen(D)){ showBars(b); renderBook(); } else finishDecide(b.id, true); }
 /* Demo only: take Kai's pick for every product it asked about. */
 function demoShop(id){ const b=BOOKS.find(x=>x.id===id); askProds(b).forEach(x=>{ if(shopState(b).tp[x.key]!=null) return; const t=TASKS.find(y=>y.key===x.key); shopPut(b,askTasks(t),prodOpts(b,t).find(o=>o.kai)); }); renderBook(); askSync(b); }
-function finishDecide(id, stay){
+/* In review the answers stay changeable on the Tasks and Shop steps; they're applied on reaching the Overview, or on leaving. */
+function rvSettle(b){ const D=b&&b.dec; if(D&&!D.done&&decItems(D).length&&!decOpen(D)&&(!rvOn(b)||L.rv.i===RV_LAST)) finishDecide(b.id,true,true); }
+function finishDecide(id, stay, keep){
   const b=BOOKS.find(x=>x.id===id), D=b.dec, n=decOpen(D);
   if(n) return toast(`${n} ${n===1?'decision is':'decisions are'} left`);
+  if(rvOn(b)&&L.rv.i!==RV_LAST){ showBars(b); renderBook(); return; }
   const d=bookData(b);
   if(D.rev){ const R=revData(b), ns=R.lines.filter(l=>l.res&&l.res.how==='ns').map((l,i)=>{ const F=R.files[l.f]||{name:'Partner file'}; return {key:'ns:r'+i, noun:l.raw.replace(/[–-].*$/,'').trim(), verb:'Install new', dept:'Exterior', trade:'Demo & Clean-out', unit:l.unit, labor:round2(l.price*.6), mat:round2(l.price*.4), from:F.name, said:`“${l.raw}”`, near:'No close match', kept:true}; });
     NONSTD[b.id]=(NONSTD[b.id]||[]).concat(ns); ns.forEach(x=>{ if(!d.nonstd.some(y=>y.key===x.key)) d.nonstd.push(x); }); }
-  if(D.kind!=='update') TRADES2.forEach(t=>{ const c=D.co.find(x=>x.t===t); d.trades[t].cos = c?[c.res]:[CONTRACTORS[t][0]]; });
+  if(D.kind!=='update') TRADES2.forEach(t=>{ const c=D.co.find(x=>x.t===t); if(!d.trades[t].cos.length) d.trades[t].cos = c?[c.res]:[CONTRACTORS[t][0]]; });
   (D.cf||[]).forEach(x=>{ const a=d.tasks[x.key]; a.answered=true; a.missing=null; a.labor=x.opts[x.res].price; });
   (D.nt||[]).filter(x=>x.res==='add').forEach(x=>{ const a=d.tasks[x.key]; a.inBook=true; a.answered=true; a.missing=null; a.labor=x.price; });
   D.rates.forEach(x=>{ const a=d.tasks[x.key]; a.answered=true; a.labor = x.res==='yours'?x.yours:x.kai; });
@@ -60824,8 +60832,8 @@ function finishDecide(id, stay){
   D.done=true; syncChk(b);
   logChange(b, `Decided ${decItems(D).length} things Kai asked about`, `${TASKS.length} tasks`, []);
   if(rvOn(b)) L.pr.show='need'; else if(stay) L.pr.show='all';
-  L.bookTab=L.bookTab==='shop'?'shop':stay||rvOn(b)?'pricing':'overview'; showView(); renderBook();
-  toast(rvOn(b) ? 'Everything Kai asked about is decided. Continue to the Overview.' : b.status==='draft' ? 'Everything that needed you is decided. Publish the book when you’re ready.' : stay ? 'Everything that needed you is decided. New scopes start from this book.' : D.kind==='update' ? `${b.draft} is ready. Publish it when you’re happy; open scopes keep ${b.live} until they choose.` : `${b.market} · ${b.label||b.job} is ready. New scopes start from it.`);
+  if(!keep) L.bookTab=L.bookTab==='shop'?'shop':stay||rvOn(b)?'pricing':'overview'; showView(); renderBook();
+  if(!rvOn(b)) toast(b.status==='draft' ? 'Everything that needed you is decided. Publish the book when you’re ready.' : stay ? 'Everything that needed you is decided. New scopes start from this book.' : D.kind==='update' ? `${b.draft} is ready. Publish it when you’re happy; open scopes keep ${b.live} until they choose.` : `${b.market} · ${b.label||b.job} is ready. New scopes start from it.`);
 }
 /* New book from files: read, then review. */
 function startReading(b){ b.reading=true; revData(b); syncMatch(b); setTimeout(()=>{ const R=revData(b); toDecide(b); if(L.view==='book'&&L.book===b.id){ L.bookTab='decide'; showView(); renderBook(); } toast(`${R.ok.length} lines matched to Kai tasks. ${decOpen(b.dec)} things need you.`); },2800); }
@@ -60849,7 +60857,9 @@ function revAcceptGuess(id){ const R=revData(BOOKS.find(b=>b.id===id)); let n=0;
 /* A budget typed on a Review row. */
 function bgItem(id){ const b=BOOKS.find(x=>x.id===L.book); return (b.dec.bg||[]).find(x=>x.id===id); }
 function bgVal(id,v){ const x=bgItem(id), n=parseFloat(String(v).replace(/[^0-9.]/g,'')); x.val = isNaN(n)?null:n; }
-function bgSet(id){ const x=bgItem(id); if(!(x.val>0)) return toast('Enter the allowance first'); decSet(id,'allow'); }
+/* Leaving the box saves it, after the click or Tab that left it has landed. */
+function bgBlur(id){ const x=bgItem(id); if(x.val>0&&!(x.res==='allow'&&x.saved===x.val)) setTimeout(()=>bgSet(id),0); }
+function bgSet(id){ const x=bgItem(id); if(!(x.val>0)) return toast('Enter the allowance first'); x.saved=x.val; decSet(id,'allow'); }
 /* Card navigation: after a decision, move to the next open one; a finished section goes back to Review. */
 /* Review is a table now: nothing to page to after a decision. */
 function decAdvance(D){ return;
@@ -61390,10 +61400,10 @@ function renderShop(b,V){
       <span class="sh-mini-r">${set?`<span class="sh-picked">${CHECK_SM}${set} of ${xs.length} set</span>`:`<span class="sh-cnt">No product yet</span>`}</span></button>`; }).join('');
   const center = `<main class="sh-c">${card}${sibs&&!ask?`<div class="sh-sibs">${sibs}</div>`:''}</main>`;
   /* ── right: mood board only. A price book has no house, so no floor plan or measurements; each job's floor plan is different. ── */
-  const right = `<aside class="sh-r">${moodHtml(b,S,n)}</aside>`;
+  const right = rvOn(b) ? '' : `<aside class="sh-r">${moodHtml(b,S,n)}</aside>`;   // no mood board in the review, for now
   V.innerHTML = `<div class="sh">
     ${mf?`<div class="sh-top"><label class="sh-unit">Unit type <select class="mini-sel" onchange="shopSet('${b.id}','unit',this.value)">${Object.entries(UNIT_TYPES).map(([k,u])=>`<option value="${k}"${k===S.unit?' selected':''}>${u.label} · ${u.units} units</option>`).join('')}</select></label></div>`:''}
-    <div class="sh-cols">${left}${center}${right}</div></div>`;
+    <div class="sh-cols${right?'':' no-r'}">${left}${center}${right}</div></div>`;
 }
 const CHECK_SM='<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5 5 9l4.5-6"/></svg>';
 /* A simple product picture: the item's mood colours, a little different per option. */
@@ -61797,7 +61807,7 @@ function coAsk(sel,t,done,cancel){
   coClose.off=e=>{ if(!o.contains(e.target)) no(); };
   setTimeout(()=>{ document.addEventListener('mousedown',coClose.off,true); inp.focus(); },0);
 }
-function setCo(t,v){ const b=BOOKS.find(x=>x.id===L.book), tr=bookData(b).trades[t]; tr.cos=v?[v]:[]; markEdited(b); syncChk(b);
+function setCo(t,v){ const b=BOOKS.find(x=>x.id===L.book), tr=bookData(b).trades[t]; tr.cos=v?[v]:[]; { const x=b.dec&&!b.dec.done&&b.dec.co.find(y=>y.t===t); if(x){ x.res=v||null; if(v&&!x.opts.includes(v)) x.opts.push(v); } } markEdited(b); syncChk(b);
   logChange(b, v?`Set ${t} contractor to ${v}`:`Removed the ${t} contractor`, `${TASKS.filter(x=>x.n.trade===t).length} tasks`, []);
   renderTrades(b,$('vBook')); toast(v?`${v} now gets ${t} work from this price book`:`${t} has no contractor in this price book`); }
 function setTrade(t,k,v){ setDef('trades',t,k,v); }
@@ -62015,11 +62025,12 @@ function skuPick(sku){ const c=skuAt(); if(!c) return; skuPut(c.b,c.t,c.l,sku==n
 function skuType(key,i,v){ const b=BOOKS.find(x=>x.id===L.book), t=TASKS.find(x=>x.key===key), l=liFor(b,t)[i]; v=String(v).trim().replace(/[<>"'`]/g,''); if(!v) return;
   skuPut(b,t,l,skuPool(b,t,l).all.find(o=>digits(o.sku)===digits(v))||ownSku('sku:'+v)); }
 /* Decisions Kai needs from the admin, as rows of the Pricing table itself: same columns, highlighted, on top. */
-function needRows(b){
-  const D=b.dec; if(!D||D.done) return {html:'', n:0};
+/* all: also list the ones already answered, with their answer filled in (the review's Tasks step). */
+function needRows(b, all){
+  const D=b.dec; if(!D||(D.done&&!all)) return {html:'', n:0, total:0};
   const TK=k=>TASKS.find(t=>t.key===k), RV=(typeof REV!=='undefined'&&REV[b.id])?REV[b.id]:null;
-  const opt=(v,l)=>`<option value="${esc(String(v))}">${esc(l)}</option>`;
-  const pick=(id,choices,ph)=>`<select class="pr-sel rt-sel" aria-label="${esc(ph)}" onchange="if(this.value!=='')decSet('${id}',/^\d+$/.test(this.value)?+this.value:this.value)"><option value="" selected>${esc(ph)}</option>${choices.map(([v,l])=>opt(v,l)).join('')}</select>`;
+  const opt=(v,l,on)=>`<option value="${esc(String(v))}"${on?' selected':''}>${esc(l)}</option>`;
+  const pick=(x,choices,ph)=>`<select class="pr-sel rt-sel" aria-label="${esc(ph)}" onchange="if(this.value!=='')decSet('${x.id}',/^\d+$/.test(this.value)?+this.value:this.value)"><option value=""${x.res==null?' selected':' disabled'}>${esc(ph)}</option>${choices.map(([v,l])=>opt(v,l,x.res!=null&&String(x.res)===String(v))).join('')}</select>`;
   let three, guess;
   const KIND={co:'Contractor',bd:'Price source',bg:'Allowance',cf:'Price',rates:'Price',nt:'New task',ns:'Task'};
   const lbl=x=>x.t||x.noun||(x.key&&taskName(TK(x.key)))||(x.said&&'“'+x.said+'”')||'';
@@ -62028,35 +62039,37 @@ function needRows(b){
     bg:x.labor?'Labor only on your files. Set the allowance.':'No price on your files. Set the allowance.', cf:'Your sources disagree on this price.', rates:'Differs from Kai’s price.', nt:`Used on ${esc(D.src)}. Not in the book yet.`, ns:x.near&&guess?guess(x.near,`nsMerge('${x.id}')`):'Not on Kai’s standard list.'})[k]||'';
   const ctl=(x,k)=>{ const t=x.key&&TK(x.key), u=t?t.n.unit:(x.unit||'');
     if(k==='co') return coPick(x);
-    if(k==='cf') return pick(x.id, x.opts.map((o,j)=>[j,`${fmt(o.price)} /${u} · ${o.lbl}`]), 'Choose price');
-    if(k==='rates') return pick(x.id, [['yours',`Keep ${fmt(x.yours)}`],['kai',`Kai’s ${fmt(x.kai)}`]], 'Choose price');
-    if(k==='bd') return pick(x.id, [['bid',`Bid · ${x.gc}`],['fixed','Fixed price']], 'Choose price source');
-    if(k==='nt') return pick(x.id, [['add',`Add at ${fmt(x.price)} /${u}`],['skip','Leave out']], 'Choose');
-    if(k==='ns') return three(x.near?`decSet('${x.id}','near')`:'', `nsMerge('${x.id}')`, `decSet('${x.id}','ns')`, `decSet('${x.id}','skip')`, x.near);
-    if(k==='bg') return `<span class="rt-bg"><span class="dc-amt">$<input id="bg-${x.id}" inputmode="decimal" placeholder="Allowance" value="${x.val!=null?x.val:''}" oninput="bgVal('${x.id}',this.value)" onkeydown="if(event.key==='Enter')bgSet('${x.id}')" onblur="if(this.value)bgSet('${x.id}')"> /${esc(u)}</span><button class="link" type="button" onclick="decSet('${x.id}','job')">Price on each job</button></span>`;
+    if(k==='cf') return pick(x, x.opts.map((o,j)=>[j,`${fmt(o.price)} /${u} · ${o.lbl}`]), 'Choose price');
+    if(k==='rates') return pick(x, [['yours',`Keep ${fmt(x.yours)}`],['kai',`Kai’s ${fmt(x.kai)}`]], 'Choose price');
+    if(k==='bd') return pick(x, [['bid',`Bid · ${x.gc}`],['fixed','Fixed price']], 'Choose price source');
+    if(k==='nt') return pick(x, [['add',`Add at ${fmt(x.price)} /${u}`],['skip','Leave out']], 'Choose');
+    if(k==='ns') return three(x.near?`decSet('${x.id}','near')`:'', `nsMerge('${x.id}')`, `decSet('${x.id}','ns')`, `decSet('${x.id}','skip')`, x.near, {near:'merge',ns:'keep',skip:'skip'}[x.res]);
+    if(k==='bg') return `<span class="rt-bg"><span class="dc-amt">$<input id="bg-${x.id}" inputmode="decimal" placeholder="Allowance" value="${x.val!=null&&x.res!=='job'?x.val:''}" oninput="bgVal('${x.id}',this.value)" onkeydown="if(event.key==='Enter')bgSet('${x.id}')" onblur="if(this.value)bgBlur('${x.id}')"> /${esc(u)}</span><button class="link${x.res==='job'?' is-picked':''}" type="button" onmousedown="event.preventDefault()" onclick="decSet('${x.id}','job')">${x.res==='job'?CHECK_SM+' Priced on each job':'Price on each job'}</button></span>`;
     return ''; };
-  const row=(x,k)=>`<div class="pr-r is-need" data-need="${x.id}"><span class="pr-n"><span class="pr-nn"><b>${esc(lbl(x))}</b>${sub(x,k)?`<i>${sub(x,k)}</i>`:''}</span></span><span class="pr-kind">${KIND[k]||''}</span><span class="pr-ctl">${ctl(x,k)}</span></div>`;
+  const kind=(l,ok)=>`<span class="pr-kind">${ok?CHECK_SM:''}${l}</span>`, lock=D.done?' inert':'';
+  const row=(x,k)=>`<div class="pr-r is-need${x.res!=null?' is-ans':''}"${lock} data-need="${x.id}"><span class="pr-n"><span class="pr-nn"><b>${esc(lbl(x))}</b>${sub(x,k)?`<i>${sub(x,k)}</i>`:''}</span></span>${kind(KIND[k]||'',x.res!=null)}<span class="pr-ctl">${ctl(x,k)}</span></div>`;
   /* Lines from the partner's files: the task, why Kai asks, and what to do with it. */
   /* A line Kai can't place has three ways out, side by side: merge it with a task on Kai's list, keep it as the org's own, or skip it. */
   const MAG='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>';
-  three=(merge,search,keep,skip,name)=>`<span class="rq-3${merge&&name?' is-guess':''}">${merge&&name?`<button type="button" class="lk-b rq-m" title="Merge with ${esc(name)}" onclick="${merge}"><span>Merge with <b>${esc(name)}</b></span></button><button type="button" class="lk-b rq-f" title="Find another task" aria-label="Find another task" onclick="${search}">${MAG}</button>`:merge?`<button type="button" class="lk-b" title="Use this line as that task" onclick="${merge}">Merge</button>`:`<button type="button" class="lk-b" title="Find it on Kai’s standard list" onclick="${search}">${MAG}Merge with a task</button>`}<button type="button" class="lk-b" title="Add it to this book as your own task" onclick="${keep}">Keep as is</button><button type="button" class="lk-b" title="Leave it out of this book" onclick="${skip}">Skip</button></span>`;
+  const ink=on=>on?' is-ink':'';
+  three=(merge,search,keep,skip,name,res)=>`<span class="rq-3${merge&&name?' is-guess':''}">${merge&&name?`<button type="button" class="lk-b rq-m${ink(res==='merge')}" title="Merge with ${esc(name)}" onclick="${merge}"><span>${res==='merge'?'Merged':'Merge'} with <b>${esc(name)}</b></span></button><button type="button" class="lk-b rq-f" title="Find another task" aria-label="Find another task" onclick="${search}">${MAG}</button>`:merge?`<button type="button" class="lk-b" title="Use this line as that task" onclick="${merge}">Merge</button>`:`<button type="button" class="lk-b" title="Find it on Kai’s standard list" onclick="${search}">${MAG}Merge with a task</button>`}<button type="button" class="lk-b${ink(res==='keep')}" title="Add it to this book as your own task" onclick="${keep}">Keep as is</button><button type="button" class="lk-b${ink(res==='skip')}" title="Leave it out of this book" onclick="${skip}">Skip</button></span>`;
   guess=(name,search)=>`<span class="rq-g">Looks like <b>${esc(name)}</b>. <button type="button" class="link" onclick="${search}">Find another task</button></span>`;
-  const line=l=>{ const id=b.id, F=RV.files[l.f!=null?l.f:(l.srcs?l.srcs[0].f:0)]||{name:''}, A=`'${id}','${l.id}'`, known=l.sug&&tk(...l.sug)?taskName(tk(...l.sug)):'';
+  const line=l=>{ const id=b.id, F=RV.files[l.f!=null?l.f:(l.srcs?l.srcs[0].f:0)]||{name:''}, A=`'${id}','${l.id}'`, how=l.res&&l.res.how, kt=how==='match'&&TK(l.res.key)||l.pick&&TK(l.pick)||l.sug&&tk(...l.sug), known=kt?taskName(kt):'';
     const price = l.type==='conflict' ? l.srcs.map(x=>fmt(x.price)).join(' or ') : l.type==='unit' ? `${fmt(l.price)} /${l.unit} → ${fmt(l.conv)} /${l.to}` : `${fmt(l.price)} /${l.unit}`;
     const why = l.type==='conflict' ? `Your files disagree on the price of <b>${esc(known)}</b>.` : l.type==='unit' ? `<b>${esc(known)}</b> is priced per ${esc(l.to)}, not ${esc(l.unit)}.` : known ? guess(known,`revMerge(${A})`) : 'Not on Kai’s standard list.';
-    const skip=`<button type="button" class="lk-b" title="Leave it out of this book" onclick="revSkip(${A})">Skip</button>`;
-    const act = l.type==='conflict' ? `<span class="rq-3">${l.srcs.map((x,j)=>`<button type="button" class="lk-b" onclick="revPickI(${A},${j})">Use ${fmt(x.price)}</button>`).join('')}${skip}</span>`
-      : l.type==='unit' ? `<span class="rq-3"><button type="button" class="lk-b" onclick="revUnit(${A})">Use ${fmt(l.conv)} /${esc(l.to)}</button>${skip}</span>`
-      : three(known?`revLookMatch(${A})`:'', `revMerge(${A})`, `revNS(${A})`, `revSkip(${A})`, known);
-    return `<div class="pr-r is-need" data-l="${l.id}"><span class="pr-n"><span class="pr-nn"><b title="From ${esc(F.name)}">“${esc(l.type==='conflict'?l.srcs[0].raw:l.raw)}”</b><i>${price} · from your file</i></span></span><span class="pr-kind">${l.type==='conflict'?'Price':l.type==='unit'?'Unit':'Task'}</span><span class="pr-ctl">${act}</span></div>`; };
+    const skip=`<button type="button" class="lk-b${ink(how==='skip')}" title="Leave it out of this book" onclick="revSkip(${A})">Skip</button>`;
+    const act = l.type==='conflict' ? `<span class="rq-3">${l.srcs.map((x,j)=>`<button type="button" class="lk-b${ink(how==='match'&&(l.res.pick!=null?l.res.pick===j:l.res.price===x.price))}" onclick="revPickI(${A},${j})">Use ${fmt(x.price)}</button>`).join('')}${skip}</span>`
+      : l.type==='unit' ? `<span class="rq-3"><button type="button" class="lk-b${ink(how==='match')}" onclick="revUnit(${A})">Use ${fmt(l.conv)} /${esc(l.to)}</button>${skip}</span>`
+      : three(known?`revLookMatch(${A})`:'', `revMerge(${A})`, `revNS(${A})`, `revSkip(${A})`, known, {match:'merge',ns:'keep',skip:'skip'}[how]);
+    return `<div class="pr-r is-need${l.res?' is-ans':''}"${lock} data-l="${l.id}"><span class="pr-n"><span class="pr-nn"><b title="From ${esc(F.name)}">“${esc(l.type==='conflict'?l.srcs[0].raw:l.raw)}”</b><i>${price} · from your file</i></span></span>${kind(l.type==='conflict'?'Price':l.type==='unit'?'Unit':'Task',!!l.res)}<span class="pr-ctl">${act}</span></div>`; };
   const order=['co','bd','bg','cf','rates','nt','ns'];
-  const items=order.flatMap(k=>(Array.isArray(D[k])?D[k]:[]).filter(x=>x.res==null).map(x=>row(x,k)));
-  const lines=RV?RV.lines.filter(l=>!l.res).map(line):[];
-  const n=items.length+lines.length;
+  const items=order.flatMap(k=>(Array.isArray(D[k])?D[k]:[]).filter(x=>all||x.res==null).map(x=>row(x,k)));
+  const lines=RV?RV.lines.filter(l=>all||!l.res).map(line):[];
+  const total=items.length+lines.length, n=order.reduce((k,o)=>k+(Array.isArray(D[o])?D[o]:[]).filter(x=>x.res==null).length,0)+(RV?RV.lines.filter(l=>!l.res).length:0);
   const by={}; order.forEach(k=>{ const c=(Array.isArray(D[k])?D[k]:[]).filter(x=>x.res==null).length; if(c) by[k]=c; });
   const NM={co:['contractor','contractors'],bd:['price source','price sources'],bg:['budget','budgets'],cf:['rate','rates'],rates:['rate','rates'],nt:['new task','new tasks'],ns:['non-standard task','non-standard tasks']};
   const parts=Object.entries(by).map(([k,c])=>`${c} ${NM[k][c===1?0:1]}`); if(lines.length) parts.push(`${lines.length} ${lines.length===1?'line':'lines'} from your files`);
-  return {n, parts, html:n?`${items.join('')}${lines.join('')}`:''};
+  return {n, total, parts, html:total?`${items.join('')}${lines.join('')}`:''};
 }
 function renderPricing(b,V){
   const P=L.pr, d=bookData(b), q=P.q.trim().toLowerCase();
@@ -62104,14 +62117,14 @@ function renderPricing(b,V){
       <span class="lk-why" title="${esc(l.why||'')}">${LK[l.type]}</span><span class="num">${price}</span>
       <span class="lk-act">${act}<button type="button" class="lk-b is-quiet" onclick="revSkip('${id}','${l.id}')">Skip</button></span></div>`; };
   const lookTbl = P.show==='look' ? `<div class="pr lk"><div class="lk-hd"><span>Line in your file</span><span>Kai task</span><span>Why</span><span class="num">Price</span><span></span></div>${look.filter(l=>!q||(l.raw||l.srcs[0].raw).toLowerCase().includes(q)).map(lookRow).join('')}</div>` : '';
-  const NEED=needRows(b), RVN=rvOn(b)&&P.show==='need';
+  const RVN=rvOn(b)&&P.show==='need', NEED=needRows(b,RVN);
   V.innerHTML=`<div class="ov">
     <header class="art-sec-hdr"><div class="art-sec-hdr-l"><h2 class="art-sec-title">${RVN?'Tasks':'Pricing'}</h2>
-      <p class="art-sec-desc">${RVN?(NEED.n?`Showing the ${NEED.n} ${NEED.n===1?'thing that needs':'things that need'} your review.`:prodLeft(b)?'Every task is decided.':'Everything Kai asked about is decided.'):P.show==='need'?'What Kai needs you to decide. When Kai isn’t sure about a line from your files, merge it with a task on Kai’s standard list, keep it as your own task, or skip it.':P.show==='look'?'Lines from your files Kai wasn’t sure about. Use its guess, pick another task, keep the line as your own task, or skip it.':'Every Kai task, and how this book prices it. Tasks your files didn’t price have no price yet; a scope enters one on the task until you set it here.'}</p></div></header>
+      <p class="art-sec-desc">${RVN?(!NEED.total?'Kai was sure about every task.':NEED.n===NEED.total?`Showing the ${NEED.n} ${NEED.n===1?'thing that needs':'things that need'} your review.`:NEED.n?`${NEED.n} of ${NEED.total} still ${NEED.n===1?'needs':'need'} your review.`:b.dec.done?'Everything is filled in. Change any of it in Pricing.':'Everything is filled in. You can still change any answer.'):P.show==='need'?'What Kai needs you to decide. When Kai isn’t sure about a line from your files, merge it with a task on Kai’s standard list, keep it as your own task, or skip it.':P.show==='look'?'Lines from your files Kai wasn’t sure about. Use its guess, pick another task, keep the line as your own task, or skip it.':'Every Kai task, and how this book prices it. Tasks your files didn’t price have no price yet; a scope enters one on the task until you set it here.'}</p></div></header>
     ${NEED.n&&!RVN?(P.show==='need'
       ?`<div class="pr-strip is-in"><span><b>Showing the ${NEED.n} ${NEED.n===1?'thing':'things'} that need you</b></span><button type="button" class="link" onclick="prSet('show','all')">Back to the full book</button></div>`
       :`<div class="pr-strip"><span><b>${NEED.n} ${NEED.n===1?'thing needs':'things need'} you</b> · ${NEED.parts.join(' · ')}</span><button type="button" class="btn-s is-ink" onclick="prSet('show','need')">Review them</button></div>`):''}
-    <div class="pr-box"${RVN&&!NEED.n?' style="display:none"':''}>
+    <div class="pr-box"${RVN&&!NEED.total?' style="display:none"':''}>
     <div class="sec-tools pr-tools"${RVN?' style="display:none"':''}>
       ${P.show==='look'||P.show==='need'?'':`<div class="pr-rows" role="group" aria-label="Rows">${[['tasks','Tasks only'],['all','Tasks and line items']].map(([k,l])=>`<button type="button" class="${(P.rows||'tasks')===k?'on':''}" onclick="prSet('rows','${k}')">${l}</button>`).join('')}</div>`}
       <select class="pb-sel" aria-label="Show" onchange="prSet('show',this.value)">
@@ -62123,7 +62136,7 @@ function renderPricing(b,V){
         <input type="text" id="prQ" placeholder="Search a task" value="${esc(P.q)}" oninput="L.pr.q=this.value;prKeep()"></label>
       <span class="pb-tools-sp"></span>
     </div>
-    ${P.show==='look'?lookTbl:`<div class="pr" id="prT">${P.show!=='need'&&groups.length>1?`<nav class="pr-jb" aria-label="Jump to a group">${groups.map(([g,xs],gi)=>`<button type="button" data-g="${gi}" onclick="prJump(${gi})">${esc(g)}<i>${xs.length}</i></button>`).join('')}</nav>`:''}${P.show==='need'?'<div class="pr-hd pr-hd-need"><span>Task</span><span>Missing</span><span>Your answer</span></div>':`<div class="pr-hd${prTasksOnly()?'':' is-2'}">${PR_COLS.map((c,j)=>{ const i=j+1, one=prTasksOnly(), lab=j===0?(one?'Task':'Task<i>Line item</i>'):j===PR_COLS.length-1?'Price':`${c.h}${c.s&&!one?`<i>${c.s}</i>`:''}`;
+    ${P.show==='look'?lookTbl:`<div class="pr" id="prT">${P.show!=='need'&&groups.length>1?`<nav class="pr-jb" aria-label="Jump to a group">${groups.map(([g,xs],gi)=>`<button type="button" data-g="${gi}" onclick="prJump(${gi})">${esc(g)}<i>${xs.length}</i></button>`).join('')}</nav>`:''}${P.show==='need'?'<div class="pr-hd pr-hd-need"><span>Task</span><span>'+(RVN&&!NEED.n?'Field':'Missing')+'</span><span>Your answer</span></div>':`<div class="pr-hd${prTasksOnly()?'':' is-2'}">${PR_COLS.map((c,j)=>{ const i=j+1, one=prTasksOnly(), lab=j===0?(one?'Task':'Task<i>Line item</i>'):j===PR_COLS.length-1?'Price':`${c.h}${c.s&&!one?`<i>${c.s}</i>`:''}`;
         let k=i-1, gap=[]; while(k>=1&&P.hide.has(k)){ gap.unshift(k); k--; }
         return `<span class="pr-hc${j===PR_COLS.length-1?' m':''}">${gap.length?`<button type="button" class="pr-hgap" title="Show ${gap.map(g=>PR_COLS[g-1].n).join(', ')}" aria-label="Show hidden columns" onclick="prShowCols([${gap}])">‹›</button>`:''}${lab}<button type="button" class="pr-hx" aria-label="${esc(c.n)} column options" onclick="prHm(event,${i})"><svg viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3"/></svg></button></span>`; }).join('')}</div>`}
       ${P.show==='need'?NEED.html:`
