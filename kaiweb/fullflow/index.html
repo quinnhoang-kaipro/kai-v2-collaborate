@@ -64484,10 +64484,10 @@ const SCREENS = [
     what:'Kai reads the <b>market (ZIP codes) and job type</b> from the sources and the admin checks them. Each price book is for one market and job type.',
     src:['Design reference §4'] },
   { t:'Price book created', go: async w => { await wizard(w); w.eval("L.pr.show='all'"); await tab(w, 'pricing'); },
-    what:'Kai opens the <b>new price book itself</b>, so the admin sees their prices right away. A yellow strip above the table counts <b>what needs a decision</b>: contractors, products, budgets and file lines Kai wasn’t sure about.',
+    what:'The book exists as a <b>draft, so no job uses it yet</b>. The admin reviews it in five steps: Trades, Departments, Tasks, Shop and Overview. The counts show <b>what Kai wasn’t sure about</b>.',
     src:['Design reference §5 · match, then fill in the org’s answers', 'Dec 9 · spreadsheet-like editor'] },
   { t:'Tasks to review', go: async w => { await wizard(w); w.eval("L.pr.show='need'"); await tab(w, 'pricing'); },
-    what:'<b>Review them</b> filters the same table to the decisions. Each is decided in its row, with the same columns as the rest of the book. Back to the full book returns to every task.',
+    what:'Step 3 of the review lists <b>only what Kai needs answered</b>: contractors, price sources, allowances and lines from the org’s files. Answered rows stay in the table and can be changed. Products are chosen next, in Shop.',
     src:['Dec 9 · spreadsheet-like editor', '~Filter view · prototype proposal'] },
   { t:'Overview', go: async w => { await wizard(w); await tab(w, 'overview'); },
     what:'The book at a glance: <b>where it came from, what’s missing and who uses it</b>. Scopes keep the version they started from; a job’s prices freeze once its scope is approved.',
@@ -64561,7 +64561,7 @@ function snap(d){
   return '<!DOCTYPE html>' + h.replace(/<head([^>]*)>/i, `<head$1>${head}`).replace(/<\/body>/i, tail + '</body>');
 }
 /* Static pictures in img/screens/, retaken by hand when the prototype changes (see SHOTS_DATE). */
-const SHOTS_DATE = 'Dec 14, 2026';
+const SHOTS_DATE = 'Dec 22, 2026';
 const SECTIONS = [{k:'create', t:'Create the book', step:'Demo step 1', from:0, to:5}, {k:'book', t:'The new book', step:'Demo step 2', from:5, to:SCREENS.length}];
 root.querySelectorAll('.as-sz button').forEach(b => b.onclick = () => { SZ = b.dataset.sz; root.querySelectorAll('.as-sz button').forEach(x => x.classList.toggle('is-on', x === b)); size(); });
 function build(){
