@@ -59352,7 +59352,7 @@ if(FLOW==='G') SCANS.splice(0,SCANS.length,...ORL);
 if(FLOW==='H') SCANS.splice(0,SCANS.length,...(DEMO.mode==='first'?[SCANS[1]]:[SCANS[2],ORL[0]]));
 const SUPPLIERS=[['Home Depot',1],['Lowe’s',0],['Ferguson',0]];   /* from the org's company setup; 1 = preferred */
 const COPY=[
-  ['rates',    ()=>'Rates: labor and material per unit',        ()=>'Rates'],
+  ['rates',    ()=>'Prices: labor and material per unit',        ()=>'Prices'],
   ['setup',    ()=>'Setup: fixed, allowance or bid',  ()=>'Setup'],
   ['roles',    ()=>'Selected by, Purchased by, Performed by',   ()=>'Selected · Purchased · Performed by'],
   ['products', ()=>'Products chosen',                            ()=>'Products'],
@@ -59679,7 +59679,7 @@ function wzMatch(){
   const ex=(ls,f)=>ls.slice(0,2).map(f).join('');
   const grp=[
     ['look','Kai isn’t sure of the task', by('look'), l=>`<li><span class="raw">“${esc(l.raw)}”</span><span class="to">→ ${nm(l)}?</span></li>`],
-    ['conflict','Your files disagree on a rate', by('conflict'), l=>`<li><span class="raw">${nm(l)}</span><span class="to">${l.srcs.map(s=>fmt(s.price)).join(' or ')} /${l.unit}</span></li>`],
+    ['conflict','Your files disagree on a price', by('conflict'), l=>`<li><span class="raw">${nm(l)}</span><span class="to">${l.srcs.map(s=>fmt(s.price)).join(' or ')} /${l.unit}</span></li>`],
     ['unit','Priced in a different unit', by('unit'), l=>`<li><span class="raw">“${esc(l.raw)}”</span><span class="to">→ ${nm(l)}, per ${l.to}</span></li>`],
     ['none','No Kai task matches', by('none'), l=>`<li><span class="raw">“${esc(l.raw)}”</span><span class="to">Keep as non-standard, or skip</span></li>`]
   ].filter(x=>x[2].length);
@@ -59957,7 +59957,7 @@ const DEPT_DEF = {
   'Lighting & Fans':['5500','Org','Contractor'], 'Paint & Walls':['5600','Org','Contractor'], 'Doors & Windows':['5700','Org','Org'],
   'Systems':['5800','Contractor','Contractor'], 'Exterior':['5900','Org','Contractor'], 'Cleaning':['6000','Org','Contractor'] };
 const ASK_FOR = ['Price','Lead time','Exclusions'];
-const SEES = ['Rate','Allowance amount','Scope & specs','Photos','Product'];
+const SEES = ['Price','Allowance amount','Scope & specs','Photos','Product'];
 /* Tasks a scope named that didn't match the Template — the escape hatch, flagged for review. */
 const NONSTD = { 'atl-turn':[
   {key:'ns:0', noun:'Mailbox', verb:'Replace', dept:'Exterior', trade:'Carpentry', unit:'EA', labor:45, mat:60, from:'412 Oak St · Oct 30', said:'"swap out the mailbox post"', near:'Replace · Fence'},
@@ -60009,7 +60009,7 @@ function eff(b, t){
   const g=(k,src)=>a.ov[k]!==undefined?a.ov[k]:src[k];
   const setup=g('setup',tr), cost=g('cost',tr);
   const tgt = a.labor!=null ? round2((a.labor+(a.mat||0))*.95) : null;
-  const sees = a.sees || (setup==='Bid' ? ['Scope & specs','Photos'] : isAllow(setup) ? [setup==='Budget'?'Material budget':'Allowance amount','Scope & specs','Photos','Product'] : ['Rate','Scope & specs','Photos','Product']);
+  const sees = a.sees || (setup==='Bid' ? ['Scope & specs','Photos'] : isAllow(setup) ? [setup==='Budget'?'Material budget':'Allowance amount','Scope & specs','Photos','Product'] : ['Price','Scope & specs','Photos','Product']);
   return { answered:a.answered, setup, cost, bidReq:g('bidReq',tr), sel:g('sel',tr), pur:g('pur',tr), perf:g('perf',tr), dur:a.hasDur?g('dur',tr):null,
            labor:a.labor, mat:a.mat, rate:round2((a.labor||0)+(a.mat||0)),
            allowance:a.allowance!=null?a.allowance:a.mat, lo:a.lo!=null?a.lo:-10, hi:a.hi!=null?a.hi:15,
@@ -60156,7 +60156,7 @@ function confirm2(b,n){ return window.__forcePublish || (toast(`${n} setup items
    Price books copy a template when they're created; later template edits
    only reach new price books. */
 /* Info tips: a small (i) beside a label explains what it does. */
-const TIP={"tasks": "Each task is an action on this item, like Replace refrigerator. Leave one out and it isn’t offered when someone scopes this item.", "details": "Where this item sits and who does it by default. Changes reach new price books built on this template, not ones already built.", "dept": "How products are grouped and shopped across the house, like Appliances. Price books set the GL code and who picks and buys by Department.", "trade": "Who does the work by default, like Plumbing. Price books assign contractors and set pricing by trade.", "unit": "How the item is counted and priced: EA each, SF square feet, LF linear feet, SY square yards, SQ roofing squares.", "ptype": "The kind of product this needs, like LVP or ceiling fan. Never a brand or SKU. Shop matches products to tasks by it.", "measure": "Where the quantity comes from on a scope’s Measurements tab. It follows the unit.", "rooms": "Groups where this item is offered when someone scopes. Solid groups are on; click one to remove it, or click a dashed group to add it. Its settings are the same in every group.", "budget": "Kai’s starting budget from market data, used until a price book sets its own rate. Pick a market to compare.", "across": "How each price book on this template prices the chosen task. Click a price book to change its answer.", "name": "What people call it on site, like Mailbox. Tasks are named from it, like Replace mailbox.", "usedby": "Price books built from this template. They copied it when they were created, so later edits here don’t change them.", "setup": "How a task is priced: Fixed, Allowance or Bid.\nAllowance: an amount to stay within; in Shop, Kai recommends products that fit it.\nBid: the contractor returns a price.\nDocument tasks need no price.", "bidreq": "Whether tasks in this trade require a bid prior to scope approval.", "cost": "What contractors bid on, for trades that go to bid.\nBlended: one price for labor and material.\nSplit: labor and material priced separately.", "perf": "Who does the work: your own crew (Org) or a contractor.", "dur": "How long tasks in this trade take, in hours, days or weeks. A task can be set differently in Pricing.", "ovr": "Tasks set differently in Pricing. They don’t follow these defaults.", "cos": "The default contractor for this trade. The list shows contractors assigned to this market. If none is picked, the General Contractor is used.", "gl": "The accounting code for purchases in this Department. Each item can use its own.", "sel": "Who picks the product: your org or the contractor.", "pur": "Who buys the product: your org or the contractor.", "roles": "Selected by: picks the product.\nPurchased by: buys it.\nPerformed by: does the work.\nEach is Org or Contractor.", "sees": "What shows on the Scope of Work and the bid request for this task.", "shelf": "The products and labor that make up this task. Picks here become the defaults for new scopes.", "timing": "How long this task takes, in hours, days or weeks. Set by trade; a task can be set differently.", "thresh": "How far a job’s price can go below or above this before someone has to approve it.", "tpl": "The items, tasks and groups this price book starts from. Kai suggests one that fits the property type, job type or market."};
+const TIP={"tasks": "Each task is an action on this item, like Replace refrigerator. Leave one out and it isn’t offered when someone scopes this item.", "details": "Where this item sits and who does it by default. Changes reach new price books built on this template, not ones already built.", "dept": "How products are grouped and shopped across the house, like Appliances. Price books set the GL code and who picks and buys by Department.", "trade": "Who does the work by default, like Plumbing. Price books assign contractors and set pricing by trade.", "unit": "How the item is counted and priced: EA each, SF square feet, LF linear feet, SY square yards, SQ roofing squares.", "ptype": "The kind of product this needs, like LVP or ceiling fan. Never a brand or SKU. Shop matches products to tasks by it.", "measure": "Where the quantity comes from on a scope’s Measurements tab. It follows the unit.", "rooms": "Groups where this item is offered when someone scopes. Solid groups are on; click one to remove it, or click a dashed group to add it. Its settings are the same in every group.", "budget": "Kai’s starting budget from market data, used until a price book sets its own price. Pick a market to compare.", "across": "How each price book on this template prices the chosen task. Click a price book to change its answer.", "name": "What people call it on site, like Mailbox. Tasks are named from it, like Replace mailbox.", "usedby": "Price books built from this template. They copied it when they were created, so later edits here don’t change them.", "setup": "How a task is priced: Fixed, Allowance or Bid.\nAllowance: an amount to stay within; in Shop, Kai recommends products that fit it.\nBid: the contractor returns a price.\nDocument tasks need no price.", "bidreq": "Whether tasks in this trade require a bid prior to scope approval.", "cost": "What contractors bid on, for trades that go to bid.\nBlended: one price for labor and material.\nSplit: labor and material priced separately.", "perf": "Who does the work: your own crew (Org) or a contractor.", "dur": "How long tasks in this trade take, in hours, days or weeks. A task can be set differently in Pricing.", "ovr": "Tasks set differently in Pricing. They don’t follow these defaults.", "cos": "The default contractor for this trade. The list shows contractors assigned to this market. If none is picked, the General Contractor is used.", "gl": "The accounting code for purchases in this Department. Each item can use its own.", "sel": "Who picks the product: your org or the contractor.", "pur": "Who buys the product: your org or the contractor.", "roles": "Selected by: picks the product.\nPurchased by: buys it.\nPerformed by: does the work.\nEach is Org or Contractor.", "sees": "What shows on the Scope of Work and the bid request for this task.", "shelf": "The products and labor that make up this task. Picks here become the defaults for new scopes.", "timing": "How long this task takes, in hours, days or weeks. Set by trade; a task can be set differently.", "thresh": "How far a job’s price can go below or above this before someone has to approve it.", "tpl": "The items, tasks and groups this price book starts from. Kai suggests one that fits the property type, job type or market."};
 const ti = t => `<span class="itip" tabindex="0" role="img" aria-label="${esc(t)}" data-tip="${esc(t)}"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".7" fill="currentColor" stroke="none"/></svg></span>`;
 const TPL = {};
 function tplData(id){
@@ -60211,7 +60211,7 @@ function renderTplDetail(){
   const AX = T.axis==='trade' ? {list:TRADES2, of:n=>n.trade, name:'Trades', pick:T.trade} : {list:DEPTS, of:n=>n.dept, name:'Departments', pick:T.dept};
   const shown=NS.filter(match);
   let body, tools;
-  // Templates hold structure only: items, tasks, rooms, default trade and Department. Setup, cost and roles live in price books.
+  // Templates hold structure only: items, tasks, rooms, default trade and Department. Setup, prices and roles live in price books.
     tools = `<div class="pb-view" id="tplView" aria-label="View">
         <button class="${T.mode==='grid'?'active':''}" title="Grid" aria-label="Grid" onclick="tplSet('mode','grid')"><svg viewBox="0 0 14 14"><rect x="1.5" y="1.5" width="4.5" height="4.5"/><rect x="8" y="1.5" width="4.5" height="4.5"/><rect x="1.5" y="8" width="4.5" height="4.5"/><rect x="8" y="8" width="4.5" height="4.5"/></svg></button>
         <button class="${T.mode==='list'?'active':''}" title="List" aria-label="List" onclick="tplSet('mode','list')"><svg viewBox="0 0 14 14"><path d="M1.5 3.5h11M1.5 7h11M1.5 10.5h11"/></svg></button>
@@ -60308,11 +60308,11 @@ function renderNounPanel(){
     const rows=live.map(b=>{ const e=eff(b,t);
       if(!e.answered) return `<div class="cmp-r is-none"><span class="cmp-nm">${bookName(b)}</span><span><span class="setup is-kai">No price</span></span><span class="cmp-v">${(()=>{ return '—'; const k=0; return ' /'+n.unit; })()}</span></div>`;
       return `<div class="cmp-r">${bookRef(b, `${bookName(b)}`, `openBook('${b.id}','pricing');setTimeout(()=>prOpen('${t.key}'),50)`)}<span>${setupTag(e)}</span><span class="cmp-v">${rateText(e,n)}</span></div>`; }).join('');
-    across = live.length ? `<div class="cmp"><div class="cmp-r is-hd"><span>Price book</span><span>Price source</span><span>Rate</span></div>${rows}</div>
+    across = live.length ? `<div class="cmp"><div class="cmp-r is-hd"><span>Price book</span><span>Price source</span><span>Price</span></div>${rows}</div>
       <span class="inh">Click a book to change its answer. Books that haven't answered get Kai's recommendation.</span>` : (()=>{ const wait=tplBooks(id).filter(isMatching);
-        return wait.length ? `<div class="cmp"><div class="cmp-r is-hd"><span>Price book</span><span>Price source</span><span>Rate</span></div>${wait.map(b=>`<div class="cmp-r is-none">${bookRef(b, `${bookName(b)}`, `openBook('${b.id}')`)}<span><span class="setup is-kai">Matching</span></span><span class="cmp-v">—</span></div>`).join('')}</div>
+        return wait.length ? `<div class="cmp"><div class="cmp-r is-hd"><span>Price book</span><span>Price source</span><span>Price</span></div>${wait.map(b=>`<div class="cmp-r is-none">${bookRef(b, `${bookName(b)}`, `openBook('${b.id}')`)}<span><span class="setup is-kai">Matching</span></span><span class="cmp-v">—</span></div>`).join('')}</div>
           <span class="inh">${wait.length===1?'This price book is':'These price books are'} still matching ${wait.length===1?'its':'their'} files to the template, so there are no prices to compare yet.</span>`
-        : `<span class="inh">No price books use the ${esc(tplName(tp))} yet. Once one does, you'll see its setup, rate and days for each task here, side by side.</span>`; })(); }
+        : `<span class="inh">No price books use the ${esc(tplName(tp))} yet. Once one does, you'll see its setup, price and days for each task here, side by side.</span>`; })(); }
   $('side').innerHTML = `<div class="side-hd"><div><div class="side-eb">${esc(tp.name)} · ${esc(n.dept)}</div><div class="side-t">${esc(n.noun)}</div>
       <div class="side-s">${n.verbs.length} ${n.verbs.length===1?'task':'tasks'} · ${esc(n.trade)} · ${n.unit}</div></div><button class="side-x" type="button" aria-label="Close" onclick="closeSide()">${XSV}</button></div>
     <div class="side-b">
@@ -60504,9 +60504,9 @@ function renderReview(b,V){
           <button class="btn-s rv-ns" type="button" onclick="revNS('${b.id}','${l.id}')">Add as non-standard task</button>
           <span class="rv-qs"><button class="rv-q" type="button" onclick="revSkip('${b.id}','${l.id}')">Skip</button></span></div>`;
     } else if(l.type==='conflict'){ const t=tk(...l.sug);
-      body=`<div class="rv-src"><span class="rv-raw">${l.srcs.length} files price <b>${esc(taskName(t))}</b> differently</span><span class="rv-meta">Pick the rate this price book should use.</span></div><div class="rv-arrow">→</div>
+      body=`<div class="rv-src"><span class="rv-raw">${l.srcs.length} files price <b>${esc(taskName(t))}</b> differently</span><span class="rv-meta">Pick the price this book should use.</span></div><div class="rv-arrow">→</div>
         <div class="rv-kai rv-pick">${l.srcs.map((s,i)=>`<label class="rv-opt"><input type="radio" name="pk-${l.id}" value="${i}"${i===0?' checked':''}><span><b>${fmt(s.price)} /${l.unit}</b><i>“${esc(s.raw)}” · ${esc(F(s.f).name)}</i></span></label>`).join('')}</div>
-        <div class="rv-acts"><button class="btn-s is-ink" type="button" onclick="revPick('${b.id}','${l.id}')">Use this rate</button></div>`;
+        <div class="rv-acts"><button class="btn-s is-ink" type="button" onclick="revPick('${b.id}','${l.id}')">Use this price</button></div>`;
     } else if(l.type==='unit'){ const t=tk(...l.sug);
       body=`${src(l)}<div class="rv-arrow">→</div>
         <div class="rv-kai"><span class="rv-k">Kai’s match <span class="rv-conf is-unit">Different unit</span></span><span class="rv-task">${esc(taskName(t))}</span>
@@ -60527,7 +60527,7 @@ function renderReview(b,V){
     const q=R.q.trim().toLowerCase(), shown=R.ok.filter(x=>!q||(x.raw+' '+taskName(TASKS.find(t=>t.key===x.key))).toLowerCase().includes(q));
     list=`<div class="rv-tools"><label class="pb-search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>
       <input type="text" id="rvQ" placeholder="Search matched lines" value="${esc(R.q)}" oninput="REV['${b.id}'].q=this.value;renderReviewKeep()"></label><span class="tt-note" style="margin:0">Kai was sure about these. Spot-check any you like.</span></div>
-      <div class="rv-ok"><div class="rv-ok-h"><span>What the file says</span><span>Matched to</span><span>Rate</span><span>From</span><span></span></div>
+      <div class="rv-ok"><div class="rv-ok-h"><span>What the file says</span><span>Matched to</span><span>Price</span><span>From</span><span></span></div>
       ${shown.slice(0,60).map(x=>{ const t=TASKS.find(y=>y.key===x.key); return `<div class="rv-ok-r"><span>“${esc(x.raw)}”</span><span>${esc(taskName(t))}<i>${esc(t.n.dept)}</i></span><span>${fmt(x.price)} /${x.unit}</span><span class="muted">${esc(F(x.f).name)}</span>
         <span><select class="mini-sel" aria-label="Change match" onchange="revRematch('${b.id}','${x.id}',this.value)"><option value="">Change…</option>${taskOpt('')}</select></span></div>`; }).join('')}
       ${shown.length>60?`<div class="rv-more">Showing 60 of ${shown.length}. Search to find a line.</div>`:''}</div>`;
@@ -60644,9 +60644,9 @@ function renderDecide(b,V){
     :`<div class="dc-r"><span class="dc-n">${esc(x.t)}<i>${TASKS.filter(t=>t.n.trade===x.t && bookData(b).tasks[t.key].inBook).length} tasks in this book</i></span><span class="dc-q">${x.opts.length} contractors in ${esc(b.market)} do this trade. Who’s the default?</span>
       <span class="dc-a">${x.opts.map(o=>`<button class="btn-s" type="button" onclick="decSet('${x.id}','${esc(o)}')">${esc(o)}</button>`).join('')}</span></div>`;
   const rateRow=x=>{ const t=TASKS.find(y=>y.key===x.key), u=t.n.unit, pct=Math.round((x.yours/x.kai-1)*100);
-    return x.res?doneRow(x.id,esc(taskName(t)),x.res==='yours'?`Your rate, ${fmt(x.yours)} /${u}`:`Kai’s rate, ${fmt(x.kai)} /${u}`)
+    return x.res?doneRow(x.id,esc(taskName(t)),x.res==='yours'?`Your price, ${fmt(x.yours)} /${u}`:`Kai’s price, ${fmt(x.kai)} /${u}`)
     :`<div class="dc-r"><span class="dc-n">${esc(taskName(t))}<i>${esc(t.n.trade)} · labor</i></span>
-      <span class="dc-q">${esc(D.src)} has <b>${fmt(x.yours)} /${u}</b>. Kai’s rate in ${esc(b.market)} is ${fmt(x.kai)}, so yours is <b class="${pct>0?'dc-up':'dc-dn'}">${pct>0?'+':''}${pct}%</b>.</span>
+      <span class="dc-q">${esc(D.src)} has <b>${fmt(x.yours)} /${u}</b>. Kai’s price in ${esc(b.market)} is ${fmt(x.kai)}, so yours is <b class="${pct>0?'dc-up':'dc-dn'}">${pct>0?'+':''}${pct}%</b>.</span>
       <span class="dc-a"><button class="btn-s is-ink" type="button" onclick="decSet('${x.id}','yours')">Keep ${fmt(x.yours)}</button><button class="btn-s" type="button" onclick="decSet('${x.id}','kai')">Use Kai’s ${fmt(x.kai)}</button></span></div>`; };
   const prodRow=x=>x.res!=null?doneRow(x.id,esc(x.noun),`${esc(x.opts[x.res].name)} · ${fmt(x.opts[x.res].price)}`)
     :`<div class="dc-r is-prod"><span class="dc-n">${esc(x.noun)}<i>${esc(x.ptype)}</i></span><span class="dc-q">${esc(x.why)} Pick the default. Prices from ${esc(b.sup||'Home Depot')}.</span>
@@ -60656,7 +60656,7 @@ function renderDecide(b,V){
       <span class="dc-a"><button class="btn-s is-ink" type="button" onclick="decSet('${x.id}','near')">Use ${esc(x.near)}</button><button class="btn-s" type="button" onclick="decSet('${x.id}','ns')">Add as non-standard task</button><button class="rv-q" type="button" onclick="decSet('${x.id}','skip')">Leave out</button></span></div>`;
   const cfRow=x=>{ const t=TASKS.find(y=>y.key===x.key), u=t.n.unit, ps=x.opts.map(o=>o.price), lo=Math.min(...ps), hi=Math.max(...ps);
     return x.res!=null?doneRow(x.id,esc(taskName(t)),`${fmt(x.opts[x.res].price)} /${u} · from ${esc(x.opts[x.res].lbl)}`)
-    :`<div class="dc-r is-prod"><span class="dc-n">${esc(taskName(t))}<i>${esc(t.n.trade)} · labor</i></span><span class="dc-q">${x.upd?'The scope’s price is different from the book’s.':x.multi?`Priced ${fmt(lo)}–${fmt(hi)} /${u} across ${x.opts.length} jobs. Most recent first.`:'Your sources don’t agree on this rate.'} Pick one.</span>
+    :`<div class="dc-r is-prod"><span class="dc-n">${esc(taskName(t))}<i>${esc(t.n.trade)} · labor</i></span><span class="dc-q">${x.upd?'The scope’s price is different from the book’s.':x.multi?`Priced ${fmt(lo)}–${fmt(hi)} /${u} across ${x.opts.length} jobs. Most recent first.`:'Your sources don’t agree on this price.'} Pick one.</span>
       <div class="dc-opts">${x.opts.map((o,j)=>`<button type="button" class="dc-opt" onclick="decSet('${x.id}',${j})"><span class="dc-rk">${j+1}</span><span class="dc-on"><b>${esc(o.lbl)}</b><i>${esc(o.note||'')}${x.multi&&j===0?' · Most recent':''}</i></span><span class="dc-op">${fmt(o.price)} <i>/${esc(u)}</i></span></button>`).join('')}</div></div>`; };
   const ntRow=x=>{ const t=TASKS.find(y=>y.key===x.key), u=t.n.unit;
     return x.res?doneRow(x.id,esc(taskName(t)),x.res==='add'?`Added at ${fmt(x.price)} /${u}`:'Left out of the book')
@@ -60685,10 +60685,10 @@ function renderDecide(b,V){
       <span class="dc-a"><button class="btn-s is-ink" type="button" onclick="revNS('${b.id}','${l.id}')">Add as non-standard</button><button class="btn-s" type="button" onclick="pickMatchFor('${b.id}','${l.id}')">Match to a task</button><button class="rv-q" type="button" onclick="revSkip('${b.id}','${l.id}')">Leave out</button></span></div>`; };
   const rcRow=l=>{ const t=tk(...l.sug), u=l.unit;
     if(l.res) return revDone(l, esc(taskName(t)), `${fmt(l.res.price)} /${esc(u)} · from ${esc(FL(l.srcs[l.res.pick||0].f).name)}`);
-    return `<div class="dc-r is-prod" id="row-${l.id}"><span class="dc-n">${esc(taskName(t))}<i>${esc(t.n.trade)}</i></span><span class="dc-q">${l.srcs.length} of your files price this differently. Pick the rate this book should use.</span>
+    return `<div class="dc-r is-prod" id="row-${l.id}"><span class="dc-n">${esc(taskName(t))}<i>${esc(t.n.trade)}</i></span><span class="dc-q">${l.srcs.length} of your files price this differently. Pick the price this book should use.</span>
       <div class="dc-opts">${l.srcs.map((x,j)=>`<button type="button" class="dc-opt" onclick="revPickI('${b.id}','${l.id}',${j})"><span class="dc-rk">${j+1}</span><span class="dc-on"><b>${esc(FL(x.f).name)}</b><i>“${esc(x.raw)}”</i></span><span class="dc-op">${fmt(x.price)} <i>/${esc(u)}</i></span></button>`).join('')}</div></div>`; };
   const bdRow=x=>{ const t=TASKS.find(y=>y.key===x.key);
-    return x.res?doneRow(x.id,esc(taskName(t)),x.res==='bid'?`Bid · ${esc(x.gc)} gets the request on each job`:'Fixed price · set the rate in Pricing')
+    return x.res?doneRow(x.id,esc(taskName(t)),x.res==='bid'?`Bid · ${esc(x.gc)} gets the request on each job`:'Fixed price · set the price in Pricing')
     :`<div class="dc-r"><span class="dc-n">${esc(taskName(t))}<i>${esc(t.n.trade)}</i></span><span class="dc-q">Your files say “${esc(x.said)}”. Bid sends each job’s task to ${esc(x.gc)} for a price before the scope is approved.</span>
       <span class="dc-a"><button class="btn-s is-ink" type="button" onclick="decSet('${x.id}','bid')">Bid · ${esc(x.gc)}</button><button class="btn-s" type="button" onclick="decSet('${x.id}','fixed')">Fixed price</button></span></div>`; };
   const bgRow=x=>{ const t=TASKS.find(y=>y.key===x.key), u=t.n.unit;
@@ -60704,13 +60704,13 @@ function renderDecide(b,V){
       t:n=>upd?`${n} ${n===1?'price differs':'prices differ'} from the book`:`${n} ${n===1?'price differs':'prices differ'} between your sources`, d:x=>names(x,y=>taskName(TASKS.find(t=>t.key===y.key)))+'.', ok:'Prices picked'},
     {k:'co', items:D.co, act:'Choose', row:coRow,
       t:n=>`${n} of ${used} trades need a default contractor`, d:x=>`${names(x,y=>y.t)}. More than one contractor does these in ${esc(b.market)}. Kai assigned the other ${D.auto}.`, ok:`All ${used} trades have a default contractor`},
-    {k:'rates', items:D.rates, act:'Review', row:rateRow, t:n=>`${n} rates differ from Kai’s`, d:x=>names(x,y=>taskName(TASKS.find(t=>t.key===y.key)))+'.', ok:'Rates decided'},
+    {k:'rates', items:D.rates, act:'Review', row:rateRow, t:n=>`${n} prices differ from Kai’s`, d:x=>names(x,y=>taskName(TASKS.find(t=>t.key===y.key)))+'.', ok:'Prices decided'},
     {k:'prods', items:D.prods, act:'Choose', row:prodRow,
       t:n=>`${n} ${n===1?'product needs':'products need'} a pick`, d:x=>`${names(x,y=>y.noun)}. Kai wasn’t sure which fits best.`, ok:'Products picked'},
     {k:'bd', items:D.bd||[], act:'Choose', row:bdRow,
-      t:n=>`${n} ${n===1?'task is':'tasks are'} priced per job`, d:x=>`${names(x,y=>taskName(TASKS.find(t=>t.key===y.key)))}. Your files don’t give a rate. Get a bid on each job, or set one.`, ok:'Price sources set'},
+      t:n=>`${n} ${n===1?'task is':'tasks are'} priced per job`, d:x=>`${names(x,y=>taskName(TASKS.find(t=>t.key===y.key)))}. Your files don’t give a price. Get a bid on each job, or set one.`, ok:'Price sources set'},
     {k:'bg', items:D.bg||[], act:'Set', row:bgRow,
-      t:n=>`${n} ${n===1?'task needs':'tasks need'} a budget`, d:x=>`${names(x,y=>taskName(TASKS.find(t=>t.key===y.key)))}. No rate on your files, or labor only. Kai doesn’t have prices.`, ok:'Budgets set'},
+      t:n=>`${n} ${n===1?'task needs':'tasks need'} a budget`, d:x=>`${names(x,y=>taskName(TASKS.find(t=>t.key===y.key)))}. No price on your files, or labor only. Kai doesn’t have prices.`, ok:'Budgets set'},
     {k:'mt', items:D.mt||[], act:'Match', row:mtRow,
       t:n=>`${n} ${n===1?'line':'lines'} from your files ${n===1?'needs':'need'} a task`,
       d:x=>{ const g=guessN(x), o=x.length-g; return `${names(x,y=>'“'+esc(y.raw)+'”')}. ${g?`Kai has a guess for ${g}`:''}${g&&o?'; ':''}${o?`${o} ${o===1?'isn’t':'aren’t'} a Kai task`:''}.`; },
@@ -60733,7 +60733,7 @@ function renderDecide(b,V){
   const info=upd?'':`<div class="rx-row is-info"><span class="rx-b">i</span><div class="rx-m"><b>${inB.length} Kai tasks in the book</b><span>${D.priced!=null?`${D.priced} priced from ${esc(D.src||'your files')}. The rest have no price until you set one in Pricing. `:''}Product prices from ${esc(b.sup||'Home Depot')}.</span></div></div>`;
   const okOpen=!!D.okOpen;
   const okInfo=R?`<div class="rx-row is-info${okOpen?' is-open':''}" data-k="ok"><span class="rx-b">i</span><div class="rx-m"><b>${R.ok.length} lines matched to Kai tasks</b><span>Kai was sure about these. Spot-check any you like.</span></div><button class="btn-s rx-go" type="button" onclick="decOk()">${okOpen?'Close':'View'}</button></div>
-    ${okOpen?`<div class="rx-body"><div class="rv-ok"><div class="rv-ok-h"><span>What the file says</span><span>Matched to</span><span>Rate</span><span>From</span><span></span></div>
+    ${okOpen?`<div class="rx-body"><div class="rv-ok"><div class="rv-ok-h"><span>What the file says</span><span>Matched to</span><span>Price</span><span>From</span><span></span></div>
       ${R.ok.slice(0,40).map(x=>{ const t=TASKS.find(y=>y.key===x.key); return `<div class="rv-ok-r"><span>“${esc(x.raw)}”</span><span>${esc(taskName(t))}<i>${esc(t.n.dept)}</i></span><span>${fmt(x.price)} /${x.unit}</span><span class="muted">${esc(FL(x.f).name)}</span>
         <span><button class="link" type="button" onclick="pickRematch('${b.id}','${x.id}')">Search tasks</button></span></div>`; }).join('')}
       ${R.ok.length>40?`<div class="rv-more">Showing 40 of ${R.ok.length}. All of them are on the Pricing tab once review is done.</div>`:''}</div></div>`:''}`:'';
@@ -60747,12 +60747,12 @@ function renderDecide(b,V){
   const sub=(x,k)=>{ const t=x.key&&TK(x.key);
     return k==='co'?`${TASKS.filter(t=>t.n.trade===x.t&&bookData(b).tasks[t.key].inBook).length} tasks`:k==='prods'?(x.ptype===x.noun?'':esc(x.ptype)):t?esc(t.n.trade):''; };
   const why=(x,k)=>({co:`${x.opts&&x.opts.length} contractors do this trade in ${esc(b.market)}`, prods:esc(x.why||''), bd:`Your files say “${esc(x.said||'')}”`,
-    bg:x.labor?'Labor only on your files':'No rate on your files', cf:'Your sources disagree', rates:'Differs from Kai’s rate', nt:`Used on ${esc(D.src)}`, ns:`Closest Kai task: ${esc(x.near||'')}`})[k]||'';
+    bg:x.labor?'Labor only on your files':'No price on your files', cf:'Your sources disagree', rates:'Differs from Kai’s price', nt:`Used on ${esc(D.src)}`, ns:`Closest Kai task: ${esc(x.near||'')}`})[k]||'';
   const ctl=(x,k)=>{ const t=x.key&&TK(x.key), u=t?t.n.unit:(x.unit||'');
     if(k==='co') return coPick(x);
     if(k==='prods') return pick(x.id, x.opts.map((o,j)=>[j,`${o.name} · ${fmt(o.price)} /${x.unit}`]), 'Choose product');
-    if(k==='cf') return pick(x.id, x.opts.map((o,j)=>[j,`${fmt(o.price)} /${u} · ${o.lbl}`]), 'Choose rate');
-    if(k==='rates') return pick(x.id, [['yours',`Keep ${fmt(x.yours)}`],['kai',`Kai’s ${fmt(x.kai)}`]], 'Choose rate');
+    if(k==='cf') return pick(x.id, x.opts.map((o,j)=>[j,`${fmt(o.price)} /${u} · ${o.lbl}`]), 'Choose price');
+    if(k==='rates') return pick(x.id, [['yours',`Keep ${fmt(x.yours)}`],['kai',`Kai’s ${fmt(x.kai)}`]], 'Choose price');
     if(k==='bd') return pick(x.id, [['bid',`Bid · ${x.gc}`],['fixed','Fixed price']], 'Choose price source');
     if(k==='nt') return pick(x.id, [['add',`Add at ${fmt(x.price)} /${u}`],['skip','Leave out']], 'Choose');
     if(k==='ns') return pick(x.id, [['near',`Use ${x.near}`],['ns','Keep as your task'],['skip','Leave out']], 'Choose');
@@ -60760,7 +60760,7 @@ function renderDecide(b,V){
     return ''; };
   const res=(x,k)=>{ const t=x.key&&TK(x.key), u=t?t.n.unit:(x.unit||'');
     return ({co:()=>esc(x.res), prods:()=>x.res==='shop'?'Chosen in Shop':`${esc(x.opts[x.res].name)} · ${fmt(x.opts[x.res].price)}`, cf:()=>`${fmt(x.opts[x.res].price)} /${u} · ${esc(x.opts[x.res].lbl)}`,
-      rates:()=>x.res==='yours'?`Your rate, ${fmt(x.yours)}`:`Kai’s rate, ${fmt(x.kai)}`, bd:()=>x.res==='bid'?`Bid · ${esc(x.gc)}`:'Fixed price',
+      rates:()=>x.res==='yours'?`Your price, ${fmt(x.yours)}`:`Kai’s price, ${fmt(x.kai)}`, bd:()=>x.res==='bid'?`Bid · ${esc(x.gc)}`:'Fixed price',
       nt:()=>x.res==='add'?`Added at ${fmt(x.price)} /${u}`:'Left out', ns:()=>x.res==='near'?`Matched to ${esc(x.near)}`:x.res==='ns'?'Kept as your task':'Left out',
       bg:()=>x.res==='allow'?`Allowance ${fmt(x.val)} /${esc(u)}`:'Priced on each job'})[k](); };
   const CKs='<svg viewBox="0 0 12 12"><path d="M2.5 6.5 5 9l4.5-6"/></svg>';
@@ -60780,7 +60780,7 @@ function renderDecide(b,V){
     <div class="pr rt"><div class="rt-hd"><span>Item</span><span>Why Kai asks</span><span>Decision</span></div>${body}</div>
     ${later}</div>`;
 }
-const DEC_NM={co:'Contractors',prods:'Products',bd:'Price sources',bg:'Budgets',mt:'Task matches',rc:'Price conflicts',ns:'Non-standard',rates:'Rates',cf:'Price conflicts',nt:'New tasks'};
+const DEC_NM={co:'Contractors',prods:'Products',bd:'Price sources',bg:'Budgets',mt:'Task matches',rc:'Price conflicts',ns:'Non-standard',rates:'Prices',cf:'Price conflicts',nt:'New tasks'};
 /* Skip: the next open decision in this section, then the next section. */
 function decSkip(){ const b=BOOKS.find(x=>x.id===L.book), D=b.dec, its=D[D.open]||[], n=its.length;
   for(let k=1;k<n;k++){ const i=(D.cur+k)%n; if(its[i].res==null){ D.cur=i; return renderBook(); } }
@@ -61372,7 +61372,7 @@ function renderShop(b,V){
           <span class="sh-st">${o.own?'&nbsp;':o.stock?'In stock':'Ships in 1–2 weeks'}</span>
           <span class="sh-used">${ub.length?'Default for '+esc(ub.join(', ')):'&nbsp;'}</span></div>
         ${!selT?'':on?`<span class="sh-def">${CHECK_SM} ${esc(selT.verb)}</span>`:`<button class="sh-setdef" type="button" onclick="shopTaskPick('${b.id}','${selT.key}',${o.i})">Use for ${esc(selT.verb)}</button>`}</div>`; }).join('')}</div>
-    <div class="sh-tp"><div class="sh-tp-h"><span>Task</span><span>Default product</span><span>Price source</span><span class="num">Rate</span></div>${taskRows}</div>
+    <div class="sh-tp"><div class="sh-tp-h"><span>Task</span><span>Default product</span><span>Price source</span><span class="num">Price</span></div>${taskRows}</div>
     ${typeof selP==='number'&&like.length>1&&like.some(t=>S.tp[t.key]!==selP)?`<div class="sh-tp-all"><button class="btn-s" type="button" onclick="shopAll('${b.id}',${n.i},${selP})">Use ${esc(opts[selP].short)} for ${like.length===2?'both':'all '+like.length} ${esc(like.map(t=>t.verb).join(' and '))} tasks</button></div>`:''}
   </section>`;
   const sib = shopNouns().filter(x=>x.dept===n.dept && x.i!==n.i);
@@ -61491,13 +61491,13 @@ const SEED_LOG = {
     {from:'Nov 14', to:'Nov 15', yr:'2026', who:'Q. Hoang', mark:'ink', what:'Set bid ceilings on Countertops', ver:'v3', verSt:'Unpublished', n:5,
      note:'Ceilings at 20% over target so Stone Bros’ fab quotes don’t need a call every time.',
      lines:[{dept:'Kitchen', code:'CTP-RPL', name:'Replace countertop', txt:'Ceiling — → $95.82 /SF'},{dept:'Kitchen', code:'CTP-INS', name:'Install new countertop', txt:'Ceiling — → $94.88 /SF'}]},
-    {from:'Nov 12', yr:'2026', who:'Q. Hoang', mark:'open', what:'Started v3 from v2', ver:'v3', verSt:'Unpublished', n:null, note:'Spring rates and the flooring change.', lines:[]},
+    {from:'Nov 12', yr:'2026', who:'Q. Hoang', mark:'open', what:'Started v3 from v2', ver:'v3', verSt:'Unpublished', n:null, note:'Spring prices and the flooring change.', lines:[]},
     {from:'Aug 03', yr:'2026', who:'M. Abbott', mark:'done', what:'Published v2', ver:'v2', verSt:'Published', n:212, note:'34 scopes have started from it since.', lines:[]},
   ],
   'tpa-turn':[
-    {from:'Nov 11', yr:'2026', who:'Q. Hoang', mark:'ink', what:'Changed Paint labor rate to $2.15/SF', ver:'v2', verSt:'Published', n:6, note:'', lines:[{dept:'Paint & Walls', code:'PNT-INS', name:'Install new interior paint', txt:'Labor $1.90 → $2.15 /SF'}]},
+    {from:'Nov 11', yr:'2026', who:'Q. Hoang', mark:'ink', what:'Changed Paint labor price to $2.15/SF', ver:'v2', verSt:'Published', n:6, note:'', lines:[{dept:'Paint & Walls', code:'PNT-INS', name:'Install new interior paint', txt:'Labor $1.90 → $2.15 /SF'}]},
     {from:'Oct 02', yr:'2026', who:'Q. Hoang', mark:'done', what:'Published v2', ver:'v2', verSt:'Published', n:212, note:'', lines:[]},
-    {from:'Jul 21', yr:'2026', who:'Q. Hoang', mark:'open', what:'Cloned from Atlanta · Turn v2', ver:'v1', verSt:'Draft', n:212, note:'Same trades, Tampa rates.', lines:[]},
+    {from:'Jul 21', yr:'2026', who:'Q. Hoang', mark:'open', what:'Cloned from Atlanta · Turn v2', ver:'v1', verSt:'Draft', n:212, note:'Same trades, Tampa prices.', lines:[]},
   ],
 };
 const MONTHS3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -61645,7 +61645,7 @@ function renderBookOverview(b,V){
       :`<svg class="ck-ic" viewBox="0 0 18 18"><circle cx="9" cy="9" r="3"/></svg>`; };
   const items=[
     {k:'Trades', v:S.used.length-S.gaps.length, of:S.used.length, unit:'trades in this book have a contractor', note:S.gaps.length>3?`${S.gaps.length} trades still need one`:S.gaps.length?`${esc(S.gaps.join(', '))} ${S.gaps.length===1?'has':'have'} no contractor`:'', go:"bookTab('trades')", cta:'Assign'},
-    {k:'Pricing', v:S.inB.length-S.unp, of:S.inB.length, unit:'tasks have your rate', note:S.unp?`${S.unp} still need a price`:'', go:"L.pr.show='open';bookTab('pricing')", cta:'Price'},
+    {k:'Pricing', v:S.inB.length-S.unp, of:S.inB.length, unit:'tasks have your price', note:S.unp?`${S.unp} still need a price`:'', go:"L.pr.show='open';bookTab('pricing')", cta:'Price'},
     {k:'Shop', opt:b.id==='kai-base', v:b.id==='kai-base'?0:shopCounts(b,shopState(b)).set, of:shopCounts(b,shopState(b)).tasks, unit:'tasks have a default product', note:b.id==='kai-base'?'Optional. Kai picks products for each scope; set defaults here only for products you always use.':'Kai picks a product on each scope for the rest.', go:"bookTab('shop')", cta:'Open Shop'},
     {k:'Non-standard', opt:!ns&&b.id==='kai-base', v:(ns||b.id==='kai-base')?0:1, of:1, unit:'', note:ns?`${ns} ${ns===1?'task isn’t':'tasks aren’t'} a Kai task yet`:b.id==='kai-base'?'Optional. Upload your price sheets to find tasks Kai doesn’t have.':(S.d.nonstd.length?`${S.d.nonstd.length} of your own tasks, kept in review`:'Every task is a Kai task'), go:b.id==='kai-base'?'openKaiEdit()':"L.pr.show='ns';bookTab('pricing')", cta:b.id==='kai-base'?'Upload files':'Resolve', warn:!!ns, count:ns},
   ];
@@ -61926,10 +61926,10 @@ function prLiAdd(key){ const b=BOOKS.find(x=>x.id===L.book), t=TASKS.find(x=>x.k
 function prLiDel(key,i){ const b=BOOKS.find(x=>x.id===L.book), t=TASKS.find(x=>x.key===key), ls=liFor(b,t); if(ls[i].main) setProd(b,t,ls[i],null); if(L.pr.sku&&L.pr.sku.key===key) closeSide(); ls.splice(i,1); liSum(b,key); liRefresh(b); }
 function liBlock(b,t,e){ if(e.setup==='None') return ''; const ls=liFor(b,t), u=t.n.unit, k=t.key, stop='onclick="event.stopPropagation()"';
   const priced=e.setup!=='None'&&e.setup!=='Bid';
-  const note=e.setup==='None'?'Document captures photos and notes. It has no line items.':e.setup==='Bid'?'Bid: the contractor prices this task on each job. Line items list what the bid covers.':!e.answered?'No price yet. Enter costs on the line items to price this task.':isAllow(e.setup)?`Material lines share the task’s ${fmt(e.allowance)} allowance unless you give one its own.`:'';
+  const note=e.setup==='None'?'Document captures photos and notes. It has no line items.':e.setup==='Bid'?'Bid: the contractor prices this task on each job. Line items list what the bid covers.':!e.answered?'No price yet. Enter prices on the line items to price this task.':isAllow(e.setup)?`Material lines share the task’s ${fmt(e.allowance)} allowance unless you give one its own.`:'';
   const inp=(i,f,v,cls,ph)=>`<input class="li-in${cls?' '+cls:''}" value="${v==null?'':esc(String(v))}" placeholder="${ph||''}" ${stop} onchange="prLi('${k}',${i},'${f}',this.value)">`;
   return `<div class="pli">${note?`<div class="pli-note">${note}</div>`:''}
-    ${ls.length?`<div class="pli-hd"><span>Line item</span><span>Type</span><span>Unit</span><span>SKU</span><span>Default qty</span><span></span><span class="m">Cost</span></div>
+    ${ls.length?`<div class="pli-hd"><span>Line item</span><span>Type</span><span>Unit</span><span>SKU</span><span>Default qty</span><span></span><span class="m">Price</span></div>
     ${ls.map((l,i)=>`<div class="pli-r${L.pr.sku&&L.pr.sku.key===k&&L.pr.sku.i===i?' is-shop':''}" data-li="${k}|${i}"><span>${inp(i,'name',l.name)}</span>
       <span><select class="pr-sel pli-k" ${stop} onchange="prLi('${k}',${i},'kind',this.value)">${['Material','Labor'].map(o=>`<option${l.kind===o?' selected':''}>${o}</option>`).join('')}</select></span>
       <span></span><span>${inp(i,'qty',l.qty,'is-num pli-qty')}</span><span>${l.kind==='Material'?skuCell(b,t,e,l,i):''}</span>
@@ -61983,10 +61983,10 @@ function skuList(){ const c=skuAt(), box=$('skList'); if(!c||!box) return; const
   const num=/\d{4,}/.test(dq), hit=o=>q.split(/\s+/).every(w=>(o.name+' '+o.ptype+' '+o.store).toLowerCase().includes(w))||(/\d/.test(dq)&&digits(o.sku).includes(dq));
   const on=o=>!!cur&&cur.sku===o.sku, list=q?P.all.filter(hit):P.near.filter(o=>!on(o)&&!(!cur&&K.pv===o.sku)).sort((x,y)=>(y.kai?1:0)-(x.kai?1:0)), shown=list.slice(0,12);
   const card=o=>`<div class="sk-o${on(o)?' is-on':''}"><span class="sk-im" style="${optImg(o)}"></span><div class="sk-b">${o.kai?'<span class="sh-kai">Kai pick</span>':''}<b>${esc(o.name)}</b>
-      <span class="sk-pr">${o.price==null?'Cost stays as you entered it':`${fmt(o.price)}<i> /${esc((o.n||t.n).unit||u)} · ${esc(o.store)}</i>`}</span><span class="sk-s">${o.own?'Added by hand':`${o.stock?'In stock':'Ships in 1–2 weeks'} · ${esc(o.sku)}`}</span></div>
+      <span class="sk-pr">${o.price==null?'Price stays as you entered it':`${fmt(o.price)}<i> /${esc((o.n||t.n).unit||u)} · ${esc(o.store)}</i>`}</span><span class="sk-s">${o.own?'Added by hand':`${o.stock?'In stock':'Ships in 1–2 weeks'} · ${esc(o.sku)}`}</span></div>
       ${on(o)?`<span class="sk-on"><span>${CHECK_SM} In use</span><button type="button" class="link" onclick="skuPick(null)">Remove</button></span>`:`<button type="button" class="btn-s" aria-label="Use ${esc(o.name)}" onclick="skuPick('${o.sku}')">Use this</button>`}</div>`;
   box.innerHTML=`${shown.map(card).join('')}${list.length>shown.length?`<div class="sk-more">Showing 12 of ${list.length}. Keep typing to narrow it down.</div>`:''}
-    ${q&&!list.length?`<div class="sk-none"><b>No match for “${esc(K.q.trim())}”</b>${num?`<span>Kai doesn’t know this SKU. You can still use it and enter the cost yourself.</span><button type="button" class="btn-s is-ink" onclick="skuType('${K.key}',${K.i},$('skQ').value)">Use this SKU</button>`:'<span>Try a brand or a store, or paste the SKU.</span>'}</div>`:''}`;
+    ${q&&!list.length?`<div class="sk-none"><b>No match for “${esc(K.q.trim())}”</b>${num?`<span>Kai doesn’t know this SKU. You can still use it and enter the price yourself.</span><button type="button" class="btn-s is-ink" onclick="skuType('${K.key}',${K.i},$('skQ').value)">Use this SKU</button>`:'<span>Try a brand or a store, or paste the SKU.</span>'}</div>`:''}`;
   const nx=skuNext(c), note=l.main?'Also sets this task’s default in Shop.':'';
   $('skFt').innerHTML=`<span class="sk-fn">${note}</span><span class="sp"></span>${nx?`<button type="button" class="btn-s${cur?' is-ink':''}" title="${esc(nx.l.name)}, ${esc(taskName(nx.t))}" onclick="skuOpen('${nx.t.key}',${nx.i})">Next: ${esc(nx.l.name)}</button>`:''}`; }
 /* The next material line with no product, in the order the table shows them. */
@@ -61996,7 +61996,7 @@ function skuNext({K,b}){ const rows=[...document.querySelectorAll('.pli-r[data-l
 function skuPut(b,t,l,o){ const a=bookData(b).tasks[t.key]; setProd(b,t,l,o); if(o&&!o.own&&l.name==='New line item') l.name=o.ptype; if(L.pr.sku) L.pr.sku.pv=null; if(l.main) npResolve(b,t,o);
   logChange(b, o?`Set ${o.name} on ${taskName(t)}`:`Removed the product from ${l.name} on ${taskName(t)}`, '1 line item', []); liRefresh(b);
   if(L.pr.sku){ L.pr.sku.q=''; renderSku(); skuShow(); }
-  const e=eff(b,t); toast(!o?`Product removed from ${l.name}. Its cost stays.`:o.own?`SKU ${o.sku} added to ${l.name}. Check its cost.`:a.answered&&!isAllow(e.setup)&&e.setup!=='Bid'?`${o.short} added. ${taskName(t)} is now ${fmt(e.rate)}.`:`${o.short} added to ${l.name}.`); }
+  const e=eff(b,t); toast(!o?`Product removed from ${l.name}. Its price stays.`:o.own?`SKU ${o.sku} added to ${l.name}. Check its price.`:a.answered&&!isAllow(e.setup)&&e.setup!=='Bid'?`${o.short} added. ${taskName(t)} is now ${fmt(e.rate)}.`:`${o.short} added to ${l.name}.`); }
 function skuPick(sku){ const c=skuAt(); if(!c) return; skuPut(c.b,c.t,c.l,sku==null?null:skuPool(c.b,c.t,c.l).all.find(o=>o.sku===sku)); }
 /* A typed SKU: use the product if Kai knows it, else keep the number as entered. */
 function skuType(key,i,v){ const b=BOOKS.find(x=>x.id===L.book), t=TASKS.find(x=>x.key===key), l=liFor(b,t)[i]; v=String(v).trim().replace(/[<>"'`]/g,''); if(!v) return;
@@ -62008,16 +62008,16 @@ function needRows(b){
   const opt=(v,l)=>`<option value="${esc(String(v))}">${esc(l)}</option>`;
   const pick=(id,choices,ph)=>`<select class="pr-sel rt-sel" aria-label="${esc(ph)}" onchange="if(this.value!=='')decSet('${id}',/^\d+$/.test(this.value)?+this.value:this.value)"><option value="" selected>${esc(ph)}</option>${choices.map(([v,l])=>opt(v,l)).join('')}</select>`;
   let three, guess;
-  const KIND={co:'Contractor',prods:'Product',bd:'Price source',bg:'Allowance',cf:'Rate',rates:'Rate',nt:'New task',ns:'Task'};
+  const KIND={co:'Contractor',prods:'Product',bd:'Price source',bg:'Allowance',cf:'Price',rates:'Price',nt:'New task',ns:'Task'};
   const lbl=x=>x.t||x.noun||(x.key&&taskName(TK(x.key)))||(x.said&&'“'+x.said+'”')||'';
   const sub=(x,k)=>{ const t=x.key&&TK(x.key); return k==='co'?`${TASKS.filter(t=>t.n.trade===x.t&&bookData(b).tasks[t.key].inBook).length} tasks`:k==='prods'?(x.ptype===x.noun?'':esc(x.ptype)):t?esc(t.n.trade):''; };
   const why=(x,k)=>({co:`${x.opts&&x.opts.length} contractors do this trade in ${esc(b.market)}. Who’s the default?`, prods:esc(x.why||''), bd:`Your files say “${esc(x.said||'')}”.`,
-    bg:x.labor?'Labor only on your files. Set the allowance.':'No rate on your files. Set the allowance.', cf:'Your sources disagree on this rate.', rates:'Differs from Kai’s rate.', nt:`Used on ${esc(D.src)}. Not in the book yet.`, ns:x.near&&guess?guess(x.near,`nsMerge('${x.id}')`):'Not on Kai’s standard list.'})[k]||'';
+    bg:x.labor?'Labor only on your files. Set the allowance.':'No price on your files. Set the allowance.', cf:'Your sources disagree on this price.', rates:'Differs from Kai’s price.', nt:`Used on ${esc(D.src)}. Not in the book yet.`, ns:x.near&&guess?guess(x.near,`nsMerge('${x.id}')`):'Not on Kai’s standard list.'})[k]||'';
   const ctl=(x,k)=>{ const t=x.key&&TK(x.key), u=t?t.n.unit:(x.unit||'');
     if(k==='co') return coPick(x);
     if(k==='prods') return npCards(x);
-    if(k==='cf') return pick(x.id, x.opts.map((o,j)=>[j,`${fmt(o.price)} /${u} · ${o.lbl}`]), 'Choose rate');
-    if(k==='rates') return pick(x.id, [['yours',`Keep ${fmt(x.yours)}`],['kai',`Kai’s ${fmt(x.kai)}`]], 'Choose rate');
+    if(k==='cf') return pick(x.id, x.opts.map((o,j)=>[j,`${fmt(o.price)} /${u} · ${o.lbl}`]), 'Choose price');
+    if(k==='rates') return pick(x.id, [['yours',`Keep ${fmt(x.yours)}`],['kai',`Kai’s ${fmt(x.kai)}`]], 'Choose price');
     if(k==='bd') return pick(x.id, [['bid',`Bid · ${x.gc}`],['fixed','Fixed price']], 'Choose price source');
     if(k==='nt') return pick(x.id, [['add',`Add at ${fmt(x.price)} /${u}`],['skip','Leave out']], 'Choose');
     if(k==='ns') return three(x.near?`decSet('${x.id}','near')`:'', `nsMerge('${x.id}')`, `decSet('${x.id}','ns')`, `decSet('${x.id}','skip')`, x.near);
@@ -62111,7 +62111,7 @@ function renderPricing(b,V){
         <input type="text" id="prQ" placeholder="Search a task" value="${esc(P.q)}" oninput="L.pr.q=this.value;prKeep()"></label>
       <span class="pb-tools-sp"></span>
     </div>
-    ${P.show==='look'?lookTbl:`<div class="pr" id="prT">${P.show!=='need'&&groups.length>1?`<nav class="pr-jb" aria-label="Jump to a group">${groups.map(([g,xs],gi)=>`<button type="button" data-g="${gi}" onclick="prJump(${gi})">${esc(g)}<i>${xs.length}</i></button>`).join('')}</nav>`:''}${P.show==='need'?'<div class="pr-hd pr-hd-need"><span>Task</span><span>Missing</span><span>Your answer</span></div>':`<div class="pr-hd${prTasksOnly()?'':' is-2'}">${PR_COLS.map((c,j)=>{ const i=j+1, one=prTasksOnly(), lab=j===0?(one?'Task':'Task<i>Line item</i>'):j===PR_COLS.length-1?(one?'Price':'Price<i>Cost</i>'):`${c.h}${c.s&&!one?`<i>${c.s}</i>`:''}`;
+    ${P.show==='look'?lookTbl:`<div class="pr" id="prT">${P.show!=='need'&&groups.length>1?`<nav class="pr-jb" aria-label="Jump to a group">${groups.map(([g,xs],gi)=>`<button type="button" data-g="${gi}" onclick="prJump(${gi})">${esc(g)}<i>${xs.length}</i></button>`).join('')}</nav>`:''}${P.show==='need'?'<div class="pr-hd pr-hd-need"><span>Task</span><span>Missing</span><span>Your answer</span></div>':`<div class="pr-hd${prTasksOnly()?'':' is-2'}">${PR_COLS.map((c,j)=>{ const i=j+1, one=prTasksOnly(), lab=j===0?(one?'Task':'Task<i>Line item</i>'):j===PR_COLS.length-1?'Price':`${c.h}${c.s&&!one?`<i>${c.s}</i>`:''}`;
         let k=i-1, gap=[]; while(k>=1&&P.hide.has(k)){ gap.unshift(k); k--; }
         return `<span class="pr-hc${j===PR_COLS.length-1?' m':''}">${gap.length?`<button type="button" class="pr-hgap" title="Show ${gap.map(g=>PR_COLS[g-1].n).join(', ')}" aria-label="Show hidden columns" onclick="prShowCols([${gap}])">‹›</button>`:''}${lab}<button type="button" class="pr-hx" aria-label="${esc(c.n)} column options" onclick="prHm(event,${i})"><svg viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3"/></svg></button></span>`; }).join('')}</div>`}
       ${P.show==='need'?NEED.html:`
@@ -62121,12 +62121,12 @@ function renderPricing(b,V){
   prTb(); prCols(); prJbSync();
 }
 /* Columns, like a spreadsheet: any but Task and Price can be hidden. The table also drops some on its own as it narrows. */
-const PR_COLS=[{n:'Task',min:150,w:'minmax(150px,1.6fr)'},{n:'Cost type',h:'Cost type',min:96,w:'96px'},{n:'Unit',h:'Unit',min:40,w:'40px'},{n:'Default qty',h:'Default qty',min:84,w:'84px'},
+const PR_COLS=[{n:'Task',min:150,w:'minmax(150px,1.6fr)'},{n:'Type',h:'Type',min:96,w:'96px'},{n:'Unit',h:'Unit',min:40,w:'40px'},{n:'Default qty',h:'Default qty',min:84,w:'84px'},
   {n:'Price source · SKU',h:'Price source',s:'SKU',min:132,w:'132px'},{n:'Selected by',h:'Selected by',min:112,w:'minmax(112px,.75fr)'},{n:'Purchased by',h:'Purchased by',min:112,w:'minmax(112px,.75fr)'},
-  {n:'Performed by',h:'Performed by',min:112,w:'minmax(112px,.75fr)'},{n:'Duration',h:'Duration',min:132,w:'132px'},{n:'Price · Cost',min:128,w:'minmax(128px,1fr)'}];
+  {n:'Performed by',h:'Performed by',min:112,w:'minmax(112px,.75fr)'},{n:'Duration',h:'Duration',min:132,w:'132px'},{n:'Price',min:128,w:'minmax(128px,1fr)'}];
 /* When the table is too narrow for every column, these go first. */
 const PR_DROP=[4,9,3,2,7,6,8,5];
-/* Cost type and Default qty belong to line items, so Tasks only leaves them out. */
+/* Type and Default qty belong to line items, so Tasks only leaves them out. */
 const prTasksOnly=()=>L.pr.rows==='tasks'&&L.pr.show!=='need';
 function prHide(i,on){ const H=L.pr.hide; on?H.add(i):H.delete(i); renderPricing(BOOKS.find(x=>x.id===L.book),$('vBook')); }
 function prShowCols(xs){ xs.forEach(i=>L.pr.hide.delete(i)); renderPricing(BOOKS.find(x=>x.id===L.book),$('vBook')); }
@@ -62204,7 +62204,7 @@ function renderPrPanel(){
   const chips=(k,all,on)=>`<div class="copy-chips">${all.map(x=>{ const o=on.includes(x); return `<button type="button" class="cchip${o?' on':''}" onclick="prToggle('${k}','${x}')">${x}${o?CX:CP}</button>`; }).join('')}</div>`;
   let rates='';
   if(e.setup==='Fixed') rates = e.cost==='Blended'
-    ? `<div class="pf"><span class="pf-l">Blended rate</span>${money('rate',e.rate)}</div>`
+    ? `<div class="pf"><span class="pf-l">Blended price</span>${money('rate',e.rate)}</div>`
     : `<div class="pf-row"><div class="pf"><span class="pf-l">Labor</span>${money('labor',a.labor)}</div><div class="pf"><span class="pf-l">Material</span>${money('mat',a.mat)}</div></div>`;
   if(e.setup==='Budget') rates=`<div class="pf-row"><div class="pf"><span class="pf-l">Material budget (fixed)</span>${money('allowance',e.allowance)}</div><div class="pf"><span class="pf-l">Labor (fixed)</span>${money('labor',a.labor)}</div></div>
     <span class="inh">The contractor buys within this budget. It’s a fixed amount, so their actual costs stay private. In Shop, Kai recommends products that fit.</span>`;
@@ -62263,7 +62263,7 @@ function renderNsPanel(b,d){
 }
 function nsResolve(how){
   const b=BOOKS.find(x=>x.id===L.book), d=bookData(b), i=d.nonstd.findIndex(y=>y.key===L.pr.key), x=d.nonstd[i];
-  if(how==='match'){ d.nonstd.splice(i,1); toast(`Matched to ${x.near}. Its rate now lives on that task.`); }
+  if(how==='match'){ d.nonstd.splice(i,1); toast(`Matched to ${x.near}. Its price now lives on that task.`); }
   else { x.kept=true; d.nonstd.splice(i,1); toast(`${x.verb} ${x.noun.toLowerCase()} kept as non-standard in this book`); }
   logChange(b, how==='match'?`${x.verb} ${x.noun.toLowerCase()} matched to ${x.near}`:`${x.verb} ${x.noun.toLowerCase()} kept as non-standard`); markEdited(b); closeSide(); renderPricing(b,$('vBook'));
 }
@@ -62282,7 +62282,7 @@ function prNote(scope,k,v){ const b=BOOKS.find(x=>x.id===L.book), d=bookData(b),
   (scope==='noun'?d.nouns[t.n.i]:d.tasks[t.key])[k]=v; markEdited(b); toast('Directions saved'); }
 function prNoun(k,v){ const b=BOOKS.find(x=>x.id===L.book), d=bookData(b), t=TASKS.find(x=>x.key===L.pr.key); d.nouns[t.n.i][k]=v||null; afterPr(); }
 function prDur(v){ const b=BOOKS.find(x=>x.id===L.book), a=bookData(b).tasks[L.pr.key]; a.hasDur=!!v; if(v) a.ov.dur=v; else delete a.ov.dur; afterPr(); }
-function prAnswer(){ const b=BOOKS.find(x=>x.id===L.book), a=bookData(b).tasks[L.pr.key]; a.answered=true; a.missing=null; if(a.labor===undefined) a.labor=null; if(a.mat===undefined) a.mat=null; afterPr(); toast('Choose a price source and enter the rate.'); }
+function prAnswer(){ const b=BOOKS.find(x=>x.id===L.book), a=bookData(b).tasks[L.pr.key]; a.answered=true; a.missing=null; if(a.labor===undefined) a.labor=null; if(a.mat===undefined) a.mat=null; afterPr(); toast('Choose a price source and enter the price.'); }
 /* An edit made right in a Pricing row. */
 function prRow(key,k,v){ L.pr.key=key; const b=BOOKS.find(x=>x.id===L.book), a=bookData(b).tasks[key];
   if(k==='setup' && !v) return;
