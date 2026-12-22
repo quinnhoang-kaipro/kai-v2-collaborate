@@ -57534,18 +57534,6 @@ body:has(.wz-step.is-on .nb-2col.is-wide) .wz-ft-in{max-width:1180px}
 .tb-crumb-v{align-self:center;margin-left:10px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap}
 .sh-r-t{font-family:var(--display);font-size:15px;font-weight:700;color:var(--ink)}
 .sh-used{font-size:11.5px;color:var(--t3);margin-top:4px;min-height:15px}
-.sh-tp{display:flex;flex-direction:column;border-top:1px solid var(--stroke)}
-.sh-tp-h,.sh-tp-r{display:grid;grid-template-columns:minmax(160px,1.3fr) minmax(170px,1.2fr) minmax(110px,.8fr) minmax(100px,.7fr);gap:12px;align-items:center;padding:0 10px}
-.sh-tp-h{height:32px;font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--stroke)}
-.sh-tp-r{min-height:44px;border-bottom:1px solid var(--sunken);font-size:13px;cursor:pointer}
-.sh-tp-r:hover{background:var(--app-bg)}
-.sh-tp-r.is-on{background:#FFFCE3;box-shadow:inset 3px 0 0 var(--ink)}
-.sh-tp-r.is-none{cursor:default;color:var(--t2)}.sh-tp-r.is-none:hover{background:none}
-.sh-tp-n{font-family:var(--display);font-weight:700;color:var(--ink)}
-.sh-tp-r .num i{font-style:normal;color:var(--t3);font-size:11.5px}
-.sh-tp .num{text-align:right}
-.sh-tp-sel{width:100%}
-.sh-tp-all{display:flex;justify-content:flex-end}
 .dur-c.is-li{height:28px}
 .dur-c.is-blank>*{opacity:0}
 .pli-r:hover .dur-c.is-blank>*,.dur-c.is-blank:focus-within>*{opacity:1}
@@ -58463,12 +58451,9 @@ body:has(#rvFt) .sh{height:calc(100vh - 142px)}
 .sh-roles{display:block;font-size:13px;color:var(--t3);margin-top:5px}.sh-roles b{font-weight:500;color:var(--ink)}
 .sh-rate{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:13px;color:var(--t2)}
 .sh-rate b{font-family:var(--display);font-size:17px;font-weight:700;color:var(--ink)}
-.sh-note{padding:10px 12px;border:1px dashed var(--stroke);font-size:13px;color:var(--t2);background:var(--app-bg)}
-.sh-note b{font-weight:500;color:var(--ink)}
 .sh-card{container-type:inline-size}
 .sh-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .sh-opt-b b,.sh-pr{overflow-wrap:anywhere}
-.sh-setdef,.sh-def{margin:0 10px 10px;font-size:9px;letter-spacing:.06em}
 .sh-opt-b{padding:9px 10px 8px}
 @container (max-width:560px){ .sh-opts{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .sh-opt{display:flex;flex-direction:column;border:1px solid var(--stroke);background:var(--white)}
@@ -58480,9 +58465,24 @@ body:has(#rvFt) .sh{height:calc(100vh - 142px)}
 .sh-pn{font-size:12px;color:var(--t3)}
 .sh-pr{font-size:13px;color:var(--ink);margin-top:4px}.sh-pr i{font-style:normal;color:var(--success)}.sh-pr i.is-over{color:var(--error)}
 .sh-st{font-size:12px;color:var(--t3)}
-.sh-setdef{margin:0 12px 12px;height:30px;background:var(--white);border:1px solid var(--stroke);font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);cursor:pointer}
-.sh-setdef:hover{border-color:var(--ink)}
-.sh-def{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 12px 12px;height:30px;background:var(--ink);color:var(--white);font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+/* Split button: the main part covers every matching task, the arrow opens the task checkboxes. */
+.sh-use{display:flex;margin:0 10px 10px;min-height:32px;border:1px solid var(--stroke);background:var(--white);color:var(--ink)}
+.sh-use:hover{border-color:var(--ink)}
+.sh-use button,.sh-use>span{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:inherit}
+.sh-use button{background:none;border:0;cursor:pointer}
+.sh-setdef,.sh-def{flex:1;min-width:0;padding:4px 6px;display:flex;align-items:center;justify-content:center;gap:5px;text-align:center}
+.sh-use .sh-ar{flex:0 0 32px;display:grid;place-items:center;border-left:1px solid var(--stroke)}
+.sh-use button:hover{background:var(--sunken)}
+.sh-use.is-def{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.sh-use.is-def .sh-ar{border-left-color:rgba(255,255,255,.3)}.sh-use.is-def button:hover{background:#333}
+@container (max-width:760px){ .sh-w{display:none} }
+.sh-menu{position:fixed;z-index:900;width:300px;max-width:calc(100vw - 16px);background:var(--white);border:1px solid var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.16);padding:6px 0}
+.sh-menu-t{padding:8px 14px;font-size:12.5px;color:var(--t3)}.sh-menu-t b{font-weight:500;color:var(--ink)}
+.sh-menu label{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 14px;cursor:pointer;font-size:13.5px;color:var(--ink)}
+.sh-menu label:hover{background:var(--app-bg)}
+.sh-menu input{width:16px;height:16px;margin:0;accent-color:var(--ink)}
+.sh-menu label i{display:block;font-style:normal;font-size:12px;color:var(--t3)}
+.sh-menu label em{font-style:normal;font-size:13px;color:var(--t2);white-space:nowrap}
 .sh-fit{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;border-top:1px solid var(--stroke)}
 .sh-fit.is-empty{font-size:13px;color:var(--t3)}
 .sh-fit-l{display:flex;flex-direction:column;gap:6px}
@@ -60046,7 +60046,8 @@ const rvOn = b => !!(L.rv && b && L.rv.id===b.id && b.status==='draft');
 const rvLeft = b => b.dec&&!b.dec.done ? decOpen(b.dec) : 0;
 /* What Kai asks is answered in two places: products in Shop, everything else in the Tasks table. */
 const askProds = b => b.dec ? b.dec.prods.filter(x=>x.key) : [];
-const prodLeft = b => askProds(b).filter(x=>shopState(b).tp[x.key]==null).length;
+const prodSet = (b,x) => { const S=shopState(b); return S.tp[x.key]!=null && askTasks(TASKS.find(t=>t.key===x.key)).every(t=>S.tp[t.key]!=null); };
+const prodLeft = b => askProds(b).filter(x=>!prodSet(b,x)).length;
 const taskLeft = b => rvLeft(b) ? decOpen(b.dec)-b.dec.prods.filter(x=>x.res==null).length : 0;
 /* The step that has to be finished before step i opens. */
 const rvBlock = (b,i) => i>RV_NEED&&taskLeft(b) ? RV_NEED : i>RV_SHOP&&prodLeft(b) ? RV_SHOP : null;
@@ -60811,7 +60812,7 @@ function demoFill(id){ const b=BOOKS.find(x=>x.id===id), D=b&&b.dec; if(!D||D.do
   D.ns.filter(open).forEach(x=>{ x.res = x.near ? 'near' : 'skip'; });
   markEditedQuiet(b); syncChk(b); if(decOpen(D)){ showBars(b); renderBook(); } else finishDecide(b.id, true); }
 /* Demo only: take Kai's pick for every product it asked about. */
-function demoShop(id){ const b=BOOKS.find(x=>x.id===id); askProds(b).forEach(x=>{ if(shopState(b).tp[x.key]!=null) return; const t=TASKS.find(y=>y.key===x.key); shopPut(b,askTasks(t),prodOpts(b,t).find(o=>o.kai)); }); renderBook(); askSync(b); }
+function demoShop(id){ const b=BOOKS.find(x=>x.id===id); askProds(b).forEach(x=>{ if(prodSet(b,x)) return; const t=TASKS.find(y=>y.key===x.key); shopPut(b,askTasks(t).filter(y=>shopState(b).tp[y.key]==null),prodOpts(b,t).find(o=>o.kai)); }); renderBook(); askSync(b); }
 /* In review the answers stay changeable on the Tasks and Shop steps; they're applied on reaching the Overview, or on leaving. */
 function rvSettle(b){ const D=b&&b.dec; if(D&&!D.done&&decItems(D).length&&!decOpen(D)&&(!rvOn(b)||L.rv.i===RV_LAST)) finishDecide(b.id,true,true); }
 function finishDecide(id, stay, keep){
@@ -61341,11 +61342,11 @@ const SLOT = {
 function shopCounts(b,S){ const ts=shopNouns().flatMap(n=>nounTasks(n).filter(prodTask)); return {tasks:ts.length, set:ts.filter(t=>S.tp[t.key]!=null).length}; }
 
 function renderShop(b,V){
-  const S=shopState(b); if(askOn(b,S)){ const A=askProds(b), at=A.find(x=>TASKS.find(t=>t.key===x.key).n.i===S.focus); if(!at) askFocus(S,A.find(x=>S.tp[x.key]==null)||A[0]); }
+  const S=shopState(b); if(askOn(b,S)){ const A=askProds(b), at=A.find(x=>TASKS.find(t=>t.key===x.key).n.i===S.focus); if(!at) askFocus(S,A.find(x=>!prodSet(b,x))||A[0]); }
   const n=nounById(S.focus), c=shopCounts(b,S), d=bookData(b), mf=isMF(b);
   const ts=nounTasks(n), pts=ts.filter(prodTask);
   if(!pts.some(t=>t.key===S.sel)) S.sel=pts[0]&&pts[0].key;
-  const selT=TASKS.find(t=>t.key===S.sel), ask=askOn(b,S), asks=askProds(b), both=ask&&selT&&selT.verb!=='Repair'?askTasks(selT):null, selP=selT?S.tp[selT.key]:null, opts=selT?prodOpts(b,selT):options(b,n), like=selT?pts.filter(t=>(t.verb==='Repair')===(selT.verb==='Repair')):pts;
+  const selT=TASKS.find(t=>t.key===S.sel), ask=askOn(b,S), asks=askProds(b), opts=selT?prodOpts(b,selT):options(b,n), like=selT?pts.filter(t=>(t.verb==='Repair')===(selT.verb==='Repair')):pts;
   /* ── left: one row per task that needs a product ── */
   const tRow=t=>{ const p=S.tp[t.key], has=p!=null, o=has?optOf(b,t,p):null;
     return `<button type="button" class="sh-row${t.key===S.sel?' is-focus':''}" onclick="shopTask('${b.id}','${t.key}')">
@@ -61353,9 +61354,9 @@ function renderShop(b,V){
       <span class="sh-row-m"><b>${esc(taskName(t))}</b><i>${has?esc(o.short)+' · '+esc(o.ptype):'No product yet'}</i></span>${SLOT[has?'set':'need']}</button>`; };
   const keyOf = S.view==='depts' ? x=>x.dept : x=>{ const tr=d.trades[x.trade]; return tr.perf==='Org'?'Your crew':(tr.cos[0]||'No contractor'); };
   const keys=[...new Set(shopNouns().map(keyOf))];
-  const aRow=x=>{ const t=TASKS.find(y=>y.key===x.key), p=S.tp[x.key], has=p!=null, o=has?optOf(b,t,p):null;
+  const aRow=x=>{ const t=TASKS.find(y=>y.key===x.key), done=prodSet(b,x), used=[...new Set(askTasks(t).map(y=>S.tp[y.key]).filter(p=>p!=null))], has=used.length>0, o=has?optOf(b,t,used[0]):null;
     return `<button type="button" class="sh-row${t.n.i===S.focus?' is-focus':''}" onclick="shopTask('${b.id}','${t.key}')"><span class="sh-th${has?'':' is-empty'}" style="${has?optImg(o):''}"></span>
-      <span class="sh-row-m"><b>${esc(t.n.noun)}</b><i>${has?esc(o.short)+' · '+esc(o.ptype):'No product yet'}</i></span>${SLOT[has?'set':'need']}</button>`; };
+      <span class="sh-row-m"><b>${esc(t.n.noun)}</b><i>${!has?'No product yet':!done?'Some tasks still need a product':used.length>1?used.map(p=>esc(optOf(b,t,p).short)).join(', '):esc(o.short)+' · '+esc(o.ptype)}</i></span>${SLOT[done?'set':'need']}</button>`; };
   const list = ask ? asks.map(aRow).join('') : keys.map(k=>{ const rows=shopNouns().filter(x=>keyOf(x)===k).flatMap(x=>nounTasks(x).filter(prodTask));
     const left=rows.filter(t=>S.tp[t.key]==null).length;
     return `<div class="sh-grp"><div class="sh-grp-h">${esc(k)}<i>${left?left+' to set':'Done'}</i></div>${rows.map(tRow).join('')}</div>`; }).join('');
@@ -61363,34 +61364,25 @@ function renderShop(b,V){
     ${ask?'':`<div class="pb-seg sh-seg"><button class="${S.view==='depts'?'active':''}" onclick="shopSet('${b.id}','view','depts')">Departments</button><button class="${S.view==='contractors'?'active':''}" onclick="shopSet('${b.id}','view','contractors')">Contractors</button></div>`}
     ${ask?`<div class="sh-sum is-ask"><b>Products to choose</b><span>${asks.length-prodLeft(b)} of ${asks.length} chosen</span></div>`:`<div class="sh-sum"><b>${mf?`Unit type ${S.unit}`:'Default products'}</b><span>${c.set} of ${c.tasks} tasks set</span></div>`}
     <div class="sh-list">${list}${asks.length&&(rvOn(b)||prodLeft(b)&&rvLeft(b))?`<div class="sh-more"><button type="button" class="link" onclick="shopAsk('${b.id}',${!ask})">${ask?`Show all ${c.tasks} tasks`:`Show only the ${asks.length} Kai asked about`}</button></div>`:''}</div></aside>`;
-  /* ── center: the item, its product options, and one row per task ── */
+  /* ── center: the item and its product options; each card says which tasks use it ── */
   const t0=selT||ts[0], e=eff(b,t0), allow=isAllow(e.setup)?e.allowance:null, tr=d.trades[n.trade], perfBy=e.perf==='Org'?'Org':(tr.cos[0]||'Contractor');
   const usedBy=o=>like.filter(t=>S.tp[t.key]===o.i).map(t=>t.verb);
-  const taskRows = ts.map(t=>{ const et=eff(b,t), p=S.tp[t.key], on=t.key===S.sel;
-    const price = et.setup==='None'?'—':et.setup==='Bid'?`target ${fmt(et.target)}`:isAllow(et.setup)?`allow. ${fmt(et.allowance)}`:fmt(et.rate);
-    const prod = !prodTask(t) ? `<span class="muted">No product needed</span>`
-      : `<select class="pr-sel sh-tp-sel" onclick="event.stopPropagation()" onchange="shopTaskPick('${b.id}','${t.key}',this.value)"><option value=""${p==null?' selected':''}>No product yet</option>${typeof p==='string'?`<option value="${esc(p)}" selected>${esc(optOf(b,t,p).name)}</option>`:''}${prodOpts(b,t).map(o=>`<option value="${o.i}"${p===o.i?' selected':''}>${esc(o.short)} · ${fmt(o.price)}</option>`).join('')}</select>`;
-    return `<div class="sh-tp-r${on?' is-on':''}${prodTask(t)?'':' is-none'}"${prodTask(t)?` onclick="shopTask('${b.id}','${t.key}')"`:''}>
-      <span class="sh-tp-n">${esc(taskName(t))}</span><span>${prod}</span><span>${t.verb==='Document'?'<span class="muted">No price</span>':setupTag(et)}</span><span class="num">${price}${et.setup!=='None'?` <i>/${esc(n.unit)}</i>`:''}</span></div>`; }).join('');
   const card = `<section class="sh-card">
     <div class="sh-card-h"><div><span class="sh-eb">${esc(n.dept)} · ${esc(n.trade)}</span>
-      <h3>${esc(n.noun)} <i>${pts.length} ${pts.length===1?'task needs':'tasks need'} a product</i></h3>
+      <h3>${esc(n.noun)} <i>${esc(like.map(t=>t.verb).join(' and '))}</i></h3>
       <span class="sh-roles">Selected by <b>${esc(e.sel)}</b> · Purchased by <b>${esc(e.pur)}</b> · Performed by <b>${esc(perfBy)}</b></span></div></div>
-    <div class="sh-note">${both?`Your choice becomes the default for <b>${both.map(t=>esc(taskName(t))).join('</b> and <b>')}</b>.`:`Pick a default product for each task. Picks become the <b>default</b> for every future scope that uses ${bookName(b)}.${selT?` Choosing a product below sets it for <b>${esc(taskName(selT))}</b>.`:''}`}</div>
     <label class="pb-search sh-q"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg><input type="text" id="shQ" aria-label="Search products or paste a SKU" placeholder="Search, or paste a SKU" value="${esc(S.q||'')}" oninput="shopQ('${b.id}',this.value)"></label>
     <div class="sh-opts" id="shOpts">${(SHOP_OPTS=()=>{ const q=(S.q||'').trim().toLowerCase(), dq=digits(q), hit=o=>q.split(/\s+/).every(w=>(o.name+' '+o.ptype+' '+o.store).toLowerCase().includes(w))||(/\d/.test(dq)&&digits(o.sku).includes(dq));
-      const show=q?opts.filter(hit):[...opts.filter(o=>o.i<4||o.i===selP),...(typeof selP==='string'?[ownSku(selP)]:[])];
+      const show=q?opts.filter(hit):[...opts.filter(o=>o.i<4||usedBy(o).length),...[...new Set(like.map(t=>S.tp[t.key]).filter(p=>typeof p==='string'))].map(ownSku)];
       if(!show.length) return `<div class="sk-none sh-none"><b>No match for “${esc(S.q.trim())}”</b>${/\d{4,}/.test(dq)&&selT?`<span>Kai doesn’t know this SKU. You can still use it and enter the price yourself.</span><button type="button" class="btn-s is-ink" onclick="shopSku('${b.id}')">Use this SKU</button>`:'<span>Try a brand or a store, or paste the SKU.</span>'}</div>`;
-      return show.sort((x,y)=>(y.kai?1:0)-(x.kai?1:0)).map(o=>{ const on=selP===o.i, delta=allow!=null&&o.price!=null?o.price-allow:null, ub=usedBy(o);
+      return show.sort((x,y)=>(y.kai?1:0)-(x.kai?1:0)).map(o=>{ const ub=usedBy(o), on=ub.length>0, all=on&&ub.length===like.length, v=typeof o.i==='string'?`'${esc(o.i)}'`:o.i, delta=allow!=null&&o.price!=null?o.price-allow:null;
       return `<div class="sh-opt${on?' is-on':''}">
         <div class="sh-img" style="${optImg(o)}"></div>
         <div class="sh-opt-b">${o.kai?'<span class="sh-kai">Kai pick</span>':''}<b>${esc(o.short)}</b><span class="sh-pn">${esc(o.ptype)}</span>
           <span class="sh-pr">${o.own?'No price from a store':fmt(o.price)+' · '}${delta!=null?`<i class="${delta>0?'is-over':''}">${fmt(Math.abs(round2(delta)))} ${delta>0?'over':'under'}</i>`:esc(o.store||'')}</span>
           <span class="sh-st">${o.own?'&nbsp;':o.stock?'In stock':'Ships in 1–2 weeks'}</span>
           <span class="sh-used">${ub.length?'Default for '+esc(ub.join(', ')):'&nbsp;'}</span></div>
-        ${!selT?'':on?`<span class="sh-def">${CHECK_SM} ${both?'Chosen':esc(selT.verb)}</span>`:`<button class="sh-setdef" type="button" onclick="${both?'shopAskPick':'shopTaskPick'}('${b.id}','${selT.key}',${o.i})">${both?'Use this':'Use for '+esc(selT.verb)}</button>`}</div>`; }).join(''); })()}</div>
-    <div class="sh-tp"><div class="sh-tp-h"><span>Task</span><span>Default product</span><span>Price source</span><span class="num">Price</span></div>${taskRows}</div>
-    ${!both&&typeof selP==='number'&&like.length>1&&like.some(t=>S.tp[t.key]!==selP)?`<div class="sh-tp-all"><button class="btn-s" type="button" onclick="shopAll('${b.id}',${n.i},${selP})">Use ${esc(opts[selP].short)} for ${like.length===2?'both':'all '+like.length} ${esc(like.map(t=>t.verb).join(' and '))} tasks</button></div>`:''}
+        ${!selT?'':`<div class="sh-use${all?' is-def':''}">${all?`<span class="sh-def">${CHECK_SM} Chosen</span>`:`<button class="sh-setdef" type="button" onclick="shopUse('${b.id}',${v})">${like.length===1?(pts.length>1?'Use for '+esc(selT.verb):'Use this'):`<span>Use for ${like.length===2?'both':'all '+like.length}<span class="sh-w"> tasks</span></span>`}</button>`}${on||like.length>1?`<button class="sh-ar" type="button" data-o="${esc(String(o.i))}" aria-haspopup="true" aria-label="Choose which tasks use ${esc(o.short)}" title="Choose tasks" onclick="shopMenu('${b.id}',${v},this)"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>`:''}</div>`}</div>`; }).join(''); })()}</div>
   </section>`;
   const sib = shopNouns().filter(x=>x.dept===n.dept && x.i!==n.i);
   const sibs = sib.map(x=>{ const xs=nounTasks(x).filter(prodTask), set=xs.filter(t=>S.tp[t.key]!=null).length, first=xs.find(t=>S.tp[t.key]!=null), ox=first?optOf(b,first,S.tp[first.key]):null;
@@ -61473,30 +61465,42 @@ let SHOP_OPTS=()=>'';
 const askOn=(b,S)=>{ const A=askProds(b); return !!A.length && (rvOn(b) ? S.all!==true : S.all===false && !!rvLeft(b) && !!prodLeft(b)); };
 const askTasks=t=>nounTasks(t.n).filter(x=>prodTask(x)&&x.verb!=='Repair');
 function askFocus(S,x){ if(!x) return; S.q=''; S.sel=x.key; S.focus=TASKS.find(t=>t.key===x.key).n.i; }
-function shopAskFirst(b){ const S=shopState(b), A=askProds(b); if(!A.length) return; S.all=false; askFocus(S,A.find(x=>S.tp[x.key]==null)||A[0]); }
+function shopAskFirst(b){ const S=shopState(b), A=askProds(b); if(!A.length) return; S.all=false; askFocus(S,A.find(x=>!prodSet(b,x))||A[0]); }
 function shopAsk(id,on){ const b=BOOKS.find(x=>x.id===id), S=shopState(b); if(on) shopAskFirst(b); else S.all=true; if(L.bookTab==='shop') renderBook(); else bookTab('shop'); }
 /* Keep Kai's product questions in step with what Shop holds, wherever the product was picked. */
-function askSync(b){ const D=b.dec; if(D&&!D.done){ const S=shopState(b); D.prods.forEach(x=>{ if(x.key) x.res=S.tp[x.key]!=null?'shop':null; }); if(!decOpen(D)) return finishDecide(b.id,true); }
+function askSync(b){ const D=b.dec; if(D&&!D.done){ const S=shopState(b); D.prods.forEach(x=>{ if(x.key) x.res=prodSet(b,x)?'shop':null; }); if(!decOpen(D)) return finishDecide(b.id,true); }
   if(L.bookTab==='shop'&&D) showBars(b); }
 function showBars(b){ const w=document.querySelector('.work-body'), sc=w.scrollTop; showView(); w.scrollTop=sc; }
 function shopPut(b,ts,o){ ts.forEach(t=>setProd(b,t,mainLine(b,t,true),o)); shopSync(b,ts[0].n); logChange(b,`Set ${o.short} as the default ${ts[0].n.noun.toLowerCase()}`, `${ts.length} ${ts.length===1?'task':'tasks'}`, []); }
-function shopAskPick(id,key,v){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), t=TASKS.find(x=>x.key===key), o=optOf(b,t,v), A=askProds(b), at=A.findIndex(x=>TASKS.find(y=>y.key===x.key).n.i===t.n.i);
-  shopPut(b,askTasks(t),o); S.q=''; const nx=[...A.slice(at+1),...A.slice(0,at)].find(x=>S.tp[x.key]==null); if(nx) askFocus(S,nx);
-  toast(`${o.short} is the default ${t.n.noun.toLowerCase()}.`); renderBook(); askSync(b); if(nx){ const c=document.querySelector('.sh-c'); if(c) c.scrollTop=0; } }
+const shopLike=(b,S)=>{ const t=TASKS.find(x=>x.key===S.sel); return nounTasks(t.n).filter(x=>prodTask(x)&&(x.verb==='Repair')===(t.verb==='Repair')); };   // Repair takes parts, so it never shares a product
+/* Main button: this product for every matching task. In the review it then moves to the next product Kai asked about. */
+function shopUse(id,v){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), ts=shopLike(b,S), t=ts[0], o=optOf(b,t,v), A=askProds(b), at=A.findIndex(x=>TASKS.find(y=>y.key===x.key).n.i===t.n.i);
+  const go=askOn(b,S)&&t.verb!=='Repair'; shopPut(b,ts,o); S.q=''; const nx=go&&[...A.slice(at+1),...A.slice(0,at)].find(x=>!prodSet(b,x)); if(nx) askFocus(S,nx);
+  toast(`${o.short} is the default for ${ts.map(taskName).join(' and ')}.`); shopDraw(b); if(nx){ const c=document.querySelector('.sh-c'); if(c) c.scrollTop=0; } }
+function shopDraw(b){ const at=['.work-body','.sh-l','.sh-c','.sh-r'].map(q=>[q,(document.querySelector(q)||{}).scrollTop||0]); renderBook(); askSync(b); at.forEach(([q,y])=>{ const e=document.querySelector(q); if(e) e.scrollTop=y; }); }
+/* Arrow: tick the tasks that use this product. A tick moves the task here from whatever it used; clearing it leaves the task without one. */
+function shopMenu(id,v,btn){ const was=$('shMenu')&&$('shMenu').dataset.o===String(v); shopMenuClose(); if(was) return;
+  const o=document.createElement('div'); o.id='shMenu'; o.className='sh-menu'; o.dataset.o=v; o.setAttribute('role','group'); document.body.appendChild(o); shopMenuFill(id,v);
+  const r=btn.getBoundingClientRect(); o.style.left=Math.max(8,Math.min(btn.parentNode.getBoundingClientRect().left,innerWidth-o.offsetWidth-8))+'px';
+  if(r.bottom+6+o.offsetHeight+72>innerHeight) o.style.bottom=(innerHeight-r.top+6)+'px'; else o.style.top=(r.bottom+6)+'px';
+  o.querySelector('input').focus(); document.addEventListener('mousedown',shopMenuOff,true); document.addEventListener('keydown',shopMenuKey,true); document.addEventListener('wheel',shopMenuOff,true); }
+function shopMenuFill(id,v){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), ts=shopLike(b,S), o=optOf(b,ts[0],v), m=$('shMenu'); m.setAttribute('aria-label','Tasks that use '+o.short);
+  m.innerHTML=`<div class="sh-menu-t">Use <b>${esc(o.short)}</b> for</div>`+ts.map(t=>{ const p=S.tp[t.key], e=eff(b,t), u=`${esc(t.n.unit)}`;
+    const price=!e.answered?'':e.setup==='Bid'?`target ${fmt(e.target)} /${u}`:isAllow(e.setup)?`allow. ${fmt(e.allowance)} /${u}`:`${fmt(e.rate)} /${u}`;
+    return `<label><input type="checkbox"${p===v?' checked':''} onchange="shopTick('${id}','${t.key}',this.checked)"><span>${esc(t.verb)}${p===v?'':`<i>${p==null?'No product yet':'now '+esc(optOf(b,t,p).short)}</i>`}</span><em>${price}</em></label>`; }).join(''); }
+function shopTick(id,key,on){ const b=BOOKS.find(x=>x.id===id), t=TASKS.find(x=>x.key===key), m=$('shMenu'), v=/^sku:/.test(m.dataset.o)?m.dataset.o:+m.dataset.o, o=optOf(b,t,v), at=[...m.querySelectorAll('input')].indexOf(document.activeElement);
+  if(on) shopPut(b,[t],o); else { setProd(b,t,mainLine(b,t,false),null); delete shopState(b).tp[key]; shopSync(b,t.n); logChange(b,`Cleared the default product for ${taskName(t)}`,'1 task',[]); }
+  shopDraw(b); if($('shMenu')){ shopMenuFill(id,v); const i=$('shMenu').querySelectorAll('input')[at]; if(i) i.focus(); } }
+addEventListener('resize',()=>shopMenuClose());
+function shopMenuClose(){ const m=$('shMenu'); if(!m) return; m.remove(); document.removeEventListener('mousedown',shopMenuOff,true); document.removeEventListener('keydown',shopMenuKey,true); document.removeEventListener('wheel',shopMenuOff,true); }
+function shopMenuOff(e){ if(!e.target.closest('#shMenu')&&!e.target.closest('.sh-ar')) shopMenuClose(); }
+function shopMenuKey(e){ if(e.key==='Escape'||e.key==='Tab'&&!e.target.closest('#shMenu')){ const v=$('shMenu').dataset.o; e.stopPropagation(); shopMenuClose(); const a=[...document.querySelectorAll('.sh-ar')].find(x=>x.dataset.o===v); if(a&&e.key==='Escape') a.focus(); } }
 function shopQ(id,v){ shopState(BOOKS.find(x=>x.id===id)).q=v; $('shOpts').innerHTML=SHOP_OPTS(); }
-function shopSku(id){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), v=$('shQ').value.trim().replace(/[<>"'`]/g,''), t=TASKS.find(x=>x.key===S.sel); if(!v||!t) return; S.q=''; askOn(b,S)&&t.verb!=='Repair' ? shopAskPick(id,S.sel,'sku:'+v) : shopTaskPick(id,S.sel,'sku:'+v); }
+function shopSku(id){ const v=$('shQ').value.trim().replace(/[<>"'`]/g,''); if(v) shopUse(id,'sku:'+v); }
 function shopFocus(id,i){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), n=nounById(i); S.q=''; if(!askProds(b).some(x=>TASKS.find(t=>t.key===x.key).n.i===i)) S.all=true; S.focus=i; const pts=nounTasks(n).filter(prodTask); S.sel=(pts.find(t=>S.tp[t.key]==null)||pts[0]||{}).key; renderBook(); }
 function shopTask(id,key){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), t=TASKS.find(x=>x.key===key); S.focus=t.n.i; S.sel=key; S.q=''; renderBook(); }
 function shopSet(id,k,v){ const b=BOOKS.find(x=>x.id===id); shopState(b)[k]=v; renderBook(); }
 function shopSync(b,n){ const S=shopState(b), d=bookData(b); nounTasks(n).filter(prodTask).forEach(t=>{ d.tasks[t.key].product=S.tp[t.key]!=null; }); markEdited(b); syncChk(b); }
-function shopTaskPick(id,key,v){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), t=TASKS.find(x=>x.key===key), none=v===''||v==null, o=none?null:optOf(b,t,/^sku:/.test(v)?v:+v);
-  setProd(b,t,mainLine(b,t,!none),o); S.focus=t.n.i; S.sel=key; shopSync(b,t.n);
-  if(o){ logChange(b,`Set ${o.short} as the default for ${taskName(t)}`, '1 task', []); toast(`${o.short} is the default for ${taskName(t)}.`); }
-  S.q=''; renderBook(); askSync(b); }
-/* Repair takes parts, so it never shares a product with Install new and Replace. */
-function shopAll(id,i,o){ const b=BOOKS.find(x=>x.id===id), S=shopState(b), n=nounById(i), rep=(TASKS.find(t=>t.key===S.sel)||{}).verb==='Repair', ts=nounTasks(n).filter(t=>prodTask(t)&&(t.verb==='Repair')===rep), opt=prodOpts(b,ts[0])[o];
-  ts.forEach(t=>setProd(b,t,mainLine(b,t,true),opt)); shopSync(b,n); logChange(b,`Set ${opt.short} as the default ${n.noun.toLowerCase()}`, `${ts.length} tasks`, []);
-  renderBook(); toast(`${opt.short} is the default for ${ts.map(taskName).join(' and ')}.`); askSync(b); }
 
 function renderBook(){
   const b=BOOKS.find(x=>x.id===L.book), V=$('vBook');
