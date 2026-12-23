@@ -753,6 +753,7 @@ header.tb{z-index:900}
 
     <!-- Every price book screen at once, in a grid -->
     <button class="tb-role-btn tb-allscr" id="tbAllScr" type="button" onclick="kaiAllScreens(true)">View all screens</button>
+    <a class="tb-role-btn tb-allscr" id="tbDevDoc" href="https://claude.ai/artifact/7CJKYoaGErMPSC742MLhy4" target="_blank" rel="noopener" title="Open points and extra considerations. Opens in a new tab.">Product Development Doc</a>
 
     <!-- Demo trigger (to the left of the role picker) -->
     <div class="tb-set" id="tbSet">
@@ -57377,8 +57378,8 @@ body.pane-collapsed .side{display:none}
 .ph-l{display:grid;grid-template-columns:16px 1fr auto;gap:7px;align-items:center;font-size:12.5px;line-height:20px}
 .ph-l i{width:16px;height:16px;line-height:16px;text-align:center;font-style:normal;font-size:10px;font-weight:700;background:var(--sunken);color:var(--t2)}
 .ph-l em{font-style:normal;color:var(--t2);white-space:nowrap;font-variant-numeric:tabular-nums}
-.pub-pop.ph-pop{width:560px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;box-sizing:border-box}
-.ph-r{display:grid;grid-template-columns:176px minmax(0,1fr) 124px 28px;gap:8px;align-items:center;margin-top:6px}
+.pub-pop.ph-pop{width:450px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;box-sizing:border-box}
+.ph-r{display:grid;grid-template-columns:minmax(0,1fr) 124px 28px;gap:8px;align-items:center;margin-top:6px}
 .ph-r .mini-in,.ph-r .mini-sel{width:100%;box-sizing:border-box}.ph-h{font-size:11.5px;color:var(--t3);margin-top:10px}
 .ph-f{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
 .cp-b{justify-self:start;height:32px;padding:0 16px 0 0;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231A1A1A' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right center/9px;font:inherit;font-size:13px;color:var(--ink);text-align:left;white-space:nowrap;cursor:pointer}
@@ -57386,6 +57387,8 @@ body.pane-collapsed .side{display:none}
 .scl.is-bk label{grid-template-columns:16px minmax(0,1fr)}.scl.is-bk h5{margin:10px 8px 4px;font-family:inherit;font-size:12px;font-weight:500;color:var(--t3)}.scl.is-bk h5:first-child{margin-top:2px}
 @media (max-width:700px){.scl.is-bk .cp-b{margin-left:36px}}
 .nb-pop{width:330px;z-index:960}.nb-pop label b{font-weight:600}.nb-pop hr{border:0;border-top:1px solid var(--stroke);margin:6px 0}
+/* The client field suggests names as you type, without the browser's dropdown arrow. */
+#nbClient::-webkit-calendar-picker-indicator{display:none !important}
 .u-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 8px 3px 16px;font-size:13.5px}
 .u-st{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:10px;padding:8px 16px 0;font-size:13.5px}
 .u-n{display:grid;grid-template-columns:34px 64px 34px;border:1px solid var(--stroke)}.u-n button{height:32px;border:0;background:none;font:inherit;font-size:17px;line-height:1;color:var(--ink);cursor:pointer}.u-n button:hover{background:var(--sunken)}.u-n button:disabled{opacity:.3;cursor:default;background:none}.u-n button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
@@ -59405,7 +59408,7 @@ function cpOpen(btn){ const k=btn.dataset.cp; nbPop(btn,'What to copy from '+btn
   o.querySelector('[data-k="all"]').indeterminate=on.size>0&&on.size<K.length;
   o.onchange=e=>{ const c=e.target.dataset.k; if(c==='all') nb.cp[k]=new Set(e.target.checked?K.map(x=>x[0]):[]); else e.target.checked?on.add(c):on.delete(c); cpSync(); nbPop.draw(c); };
  }); }
-function cpSync(){ document.querySelectorAll('[data-cp]').forEach(b=>{ b.textContent=cpLbl(b.dataset.cp); b.classList.toggle('is-none',!cpSet(b.dataset.cp).size); }); nbCloneNote(); nbValidate(); }
+function cpSync(){ document.querySelectorAll('[data-cp]').forEach(b=>{ b.textContent=cpLbl(b.dataset.cp); b.classList.toggle('is-none',!cpSet(b.dataset.cp).size); }); nbCloneNote(); nbScansNote(); nbValidate(); }
 /* A small pop-up at the click, for the creation steps. Esc closes it, not the whole flow. */
 function nbPop(btn,label,draw){ const was=nbPop.btn===btn; nbPop.close(); if(was) return;
   const o=document.createElement('div'); o.id='nbPop'; o.className='sh-menu nb-pop'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',label); document.body.appendChild(o); nbPop.btn=btn;
@@ -59578,9 +59581,11 @@ function drawScans(){
   const q=(document.getElementById('nbScanQ').value||'').trim().toLowerCase();
   const list=[...SCANS].filter(x=>!q||[x.addr,x.name,x.job,x.market,x.client].join(' ').toLowerCase().includes(q)).sort((a,b)=>same(b)-same(a));
   document.getElementById('nbScans').innerHTML = list.length ? list.map(x=>`<div class="scl-r"><label><input type="checkbox"${nb.scans.has(x.id)?' checked':''} onchange="nbTogScan('${x.id}',this.checked)">${x.img?`<img class="scl-img" src="${x.img}" alt="">`:'<span class="scl-img"></span>'}<span class="scl-t"><span><b>${esc(x.addr.split(',')[0])}</b>${x.name?` · ${esc(x.name)}`:''}</span><i>${esc(x.market)} · ${esc(x.client)} · ${esc(x.job)} · ${x.tasks} tasks · Approved ${x.date}</i></span>${x.total!=null?`<span class="scl-amt" title="Total scoped">${fmt(x.total).replace(/\.00$/,'')}</span>`:'<span></span>'}</label>${cpBtn('s:'+x.id,x.addr.split(',')[0])}</div>`).join('') : `<span class="fld-note" style="padding:10px 12px">${q?'No scopes match “'+esc(q)+'”.':'No approved scopes yet.'}</span>`;
-  const n=nb.scans.size;
-  document.getElementById('nbScansNote').textContent = n>1 ? `Kai collects each task’s price across these ${n} jobs. Where they differ, you pick in Review, most recent first.` : '';
+  nbScansNote();
 }
+/* Says what really happens: only labor prices are compared, and only when two or more scopes bring them. */
+function nbScansNote(){ const n=nb.scans.size, lab=[...nb.scans].filter(x=>cpSet('s:'+x).has('labor')).length;
+  document.getElementById('nbScansNote').textContent = n>1 ? `Kai combines what you copy from these ${n} scopes.${lab>1?' If their labor prices differ, you choose one in the Tasks step of the review.':''}` : ''; }
 /* Price books and templates to copy from: pick any number, each with its own "what to copy". The order they're picked in is the order they win. */
 const cloneOf=v=>{ if(v.startsWith('tpl:')){ const t=TEMPLATES.find(x=>'tpl:'+x.id===v); return t&&{v,tpl:t,nm:`${t.name} template`}; } const b=BOOKS.find(x=>x.id===v)||SAMPLE_BOOKS.find(x=>x.id===v); return b&&{v,book:b,nm:`${b.market} · ${title(b)}`}; };
 const cloneList=()=>[...nb.clones].map(cloneOf).filter(Boolean);
@@ -59692,7 +59697,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape' && document.body.cl
    the files/scopes/clone panels and createBook() all keep working as they were. */
 const WZ={i:0, all:[
   {id:'have',  lbl:'Starting point', q:'Choose a starting point', h:'Kai builds your price book from what you pick here.'},
-  {id:'found', lbl:'Market, client & job type', q:'Check the market, client & job type', h:'Kai filled these in from your starting point. Change anything that’s wrong.'},
+  {id:'found', lbl:'Overview', q:'Check the overview', h:'Kai filled these in from your starting point. Change anything that’s wrong.'},
   {id:'match', lbl:'Matches', q:'Check the matches', h:''}
 ]};
 /* Matching is reviewed in the book itself, as rows in its table, not as a wizard step. */
@@ -59828,8 +59833,8 @@ function wzSync(){
     return `<button type="button" class="wz-pi${k===i?' is-on':k<i||(reach&&k<=WZ.max)?' is-done':''}" ${k!==i&&reach&&k<=WZ.max?`onclick="wzGo(${k})"`:'disabled'}><i></i><span>${st.lbl}</span></button>`; }).join('');
   /* Step 2 reads like a confirmation when Kai found things, and like a question when it had nothing to read. */
   const read=wzReads(), any=!!(F.mkt||F.job);
-  g('wzQ1').textContent = nb.reading ? 'Finding the market, client & job type' : read&&any ? 'Check the market, client & job type' : 'Add the market, client & job type';
-  g('wzH1').textContent = nb.reading ? '' : read&&any ? 'Kai filled these in from your starting point. Change anything that’s wrong.' : read ? 'Kai couldn’t find them in your starting point. Each price book covers one market and one job type, and can be for one client.' : 'Prices and contractors vary by market and job type, so each price book covers one of each. It can also be for one client.';
+  g('wzQ1').textContent = nb.reading ? 'Filling in the overview' : read&&any ? 'Check the overview' : 'Fill in the overview';
+  g('wzH1').textContent = nb.reading ? '' : read&&any ? 'Kai filled these in from your starting point. Change anything that’s wrong.' : read ? 'Kai couldn’t find a market or job type in your starting point. Each price book covers one market and one job type, and can be for one client.' : 'Prices and contractors vary by market and job type, so each price book covers one of each. It can also be for one client.';
   g('wzH1').hidden=!g('wzH1').textContent;
   g('wzRead').hidden=!nb.reading; ['wzMkt','wzClient','wzJob','wzName'].forEach(id=>g(id).hidden=!!nb.reading);
   g('wzBack').style.visibility=i?'visible':'hidden';
@@ -60076,24 +60081,24 @@ const TRADE_DEF = {
 /* Project phases, in build order. Starting proposal (Dec 22 sync): the final list is Tov's and Chad's to define.
    Order follows NAHB's outline of major construction phases; day counts sit inside published rehab ranges. */
 const PHASES=['Demo & prep','Rough-in & exterior','Drywall & paint','Cabinets & floors','Fixtures & trim','Clean & punch list'];
-/* Each trade's own phases: name, project phase (1 to 6), typical duration on one house. */
+/* The phases each trade works in (1 to 6) and its total typical duration there on one house. One row per phase. */
 const TRADE_PH={
- 'Demo & Clean-out':[['Demo & haul-off',1,'2d'],['Final haul-off',6,'4h']],
- Plumbing:[['Rough-in',2,'2d'],['Finish',5,'1d']],
- Electrical:[['Rough-in',2,'2d'],['Finish',5,'1d']],
- HVAC:[['Rough-in',2,'3d'],['Finish & start-up',5,'1d']],
- Paint:[['Prep & prime',3,'1d'],['Walls & ceilings',3,'2d'],['Trim & touch-up',5,'1d']],
- Flooring:[['Subfloor prep',4,'1d'],['Install',4,'3d']],
- Cabinetry:[['Install',4,'2d'],['Hardware & adjust',5,'4h']],
- Countertops:[['Template',4,'1d'],['Fabrication (off site)',4,'8d'],['Install',4,'1d']],
- Appliances:[['Set & connect',5,'4h']],
- Roofing:[['Tear-off & dry-in',2,'1d'],['Roofing & flashing',2,'2d']],
- Drywall:[['Hang',3,'1d'],['Tape & mud',3,'3d'],['Sand & texture',3,'1d']],
- Carpentry:[['Rough & exterior',2,'3d'],['Doors & trim',5,'3d']],
- Landscaping:[['Clear & grade',5,'4h'],['Plant & sod',6,'4h']],
- Cleaning:[['Rough clean',3,'4h'],['Final clean',6,'1d'],['Touch-up clean',6,'2h']],
+ 'Demo & Clean-out':[[1,'2d'],[6,'4h']],
+ Plumbing:[[2,'2d'],[5,'1d']],
+ Electrical:[[2,'2d'],[5,'1d']],
+ HVAC:[[2,'3d'],[5,'1d']],
+ Paint:[[3,'3d'],[5,'1d']],
+ Flooring:[[4,'4d']],
+ Cabinetry:[[4,'2d'],[5,'4h']],
+ Countertops:[[4,'10d']],   /* includes about 8 days of off-site fabrication */
+ Appliances:[[5,'4h']],
+ Roofing:[[2,'3d']],
+ Drywall:[[3,'5d']],
+ Carpentry:[[2,'3d'],[5,'3d']],
+ Landscaping:[[5,'4h'],[6,'4h']],
+ Cleaning:[[3,'4h'],[6,'10h']],
 };
-const phOf=(tr,t)=>tr.ph||(tr.ph=TRADE_PH[t].map(x=>({n:x[0],p:x[1],dur:x[2]})));
+const phOf=(tr,t)=>tr.ph||(tr.ph=TRADE_PH[t].map(x=>({p:x[0],dur:x[1]})));
 const round2 = v => Math.round(v*100)/100;
 const fmt = v => v==null ? '—' : '$'+(v>=100 ? Math.round(v).toLocaleString() : v.toFixed(2).replace(/\.00$/,''));
 const LIB = {};   // book id → { trades:{}, tasks:{key:{...}} }
@@ -60337,7 +60342,7 @@ function confirm2(b,n){ return window.__forcePublish || (toast(`${n} setup items
    Price books copy a template when they're created; later template edits
    only reach new price books. */
 /* Info tips: a small (i) beside a label explains what it does. */
-const TIP={"tasks": "Each task is an action on this item, like Replace refrigerator. Leave one out and it isn’t offered when someone scopes this item.", "details": "Where this item sits and who does it by default. Changes reach new price books built on this template, not ones already built.", "dept": "How products are grouped and shopped across the house, like Appliances. Price books set the GL code and who picks and buys by Department.", "trade": "Who does the work by default, like Plumbing. Price books assign contractors and set pricing by trade.", "unit": "How the item is counted and priced: EA each, SF square feet, LF linear feet, SY square yards, SQ roofing squares.", "ptype": "The kind of product this needs, like LVP or ceiling fan. Never a brand or SKU. Shop matches products to tasks by it.", "measure": "Where the quantity comes from on a scope’s Measurements tab. It follows the unit.", "rooms": "Groups where this item is offered when someone scopes. Solid groups are on; click one to remove it, or click a dashed group to add it. Its settings are the same in every group.", "budget": "Kai’s starting budget from market data, used until a price book sets its own price. Pick a market to compare.", "across": "How each price book on this template prices the chosen task. Click a price book to change its answer.", "name": "What people call it on site, like Mailbox. Tasks are named from it, like Replace mailbox.", "usedby": "Price books built from this template. They copied it when they were created, so later edits here don’t change them.", "setup": "How a task is priced: Fixed, Allowance or Bid.\nAllowance: an amount to stay within; in Shop, Kai recommends products that fit it.\nBid: the contractor returns a price.\nDocument tasks need no price.", "bidreq": "Whether tasks in this trade require a bid prior to scope approval.", "cost": "What contractors bid on, for trades that go to bid.\nBlended: one price for labor and material.\nSplit: labor and material priced separately.", "perf": "Who does the work: your own crew (Org) or a contractor.", "phases": "When this trade comes in on a job, what they do, and how long it takes. The number is when in the job: 1 Demo & prep, 2 Rough-in & exterior, 3 Drywall & paint, 4 Cabinets & floors, 5 Fixtures & trim, 6 Clean & punch list. Click a cell to edit.", "ovr": "Tasks set differently in Pricing. They don’t follow these defaults.", "cos": "The default contractor for this trade. The list shows contractors assigned to this market. If none is picked, the General Contractor is used.", "gl": "The accounting code for purchases in this Department. Each item can use its own.", "sel": "Who picks the product: your org or the contractor.", "pur": "Who buys the product: your org or the contractor.", "roles": "Selected by: picks the product.\nPurchased by: buys it.\nPerformed by: does the work.\nEach is Org or Contractor.", "sees": "What shows on the Scope of Work and the bid request for this task.", "shelf": "The products and labor that make up this task. Picks here become the defaults for new scopes.", "timing": "How long this one task takes, in hours, days or weeks. A trade’s phases cover its work on the whole job.", "thresh": "How far a job’s price can go below or above this before someone has to approve it.", "tpl": "The items, tasks and groups this price book starts from. Kai suggests one that fits the property type, job type or market."};
+const TIP={"tasks": "Each task is an action on this item, like Replace refrigerator. Leave one out and it isn’t offered when someone scopes this item.", "details": "Where this item sits and who does it by default. Changes reach new price books built on this template, not ones already built.", "dept": "How products are grouped and shopped across the house, like Appliances. Price books set the GL code and who picks and buys by Department.", "trade": "Who does the work by default, like Plumbing. Price books assign contractors and set pricing by trade.", "unit": "How the item is counted and priced: EA each, SF square feet, LF linear feet, SY square yards, SQ roofing squares.", "ptype": "The kind of product this needs, like LVP or ceiling fan. Never a brand or SKU. Shop matches products to tasks by it.", "measure": "Where the quantity comes from on a scope’s Measurements tab. It follows the unit.", "rooms": "Groups where this item is offered when someone scopes. Solid groups are on; click one to remove it, or click a dashed group to add it. Its settings are the same in every group.", "budget": "Kai’s starting budget from market data, used until a price book sets its own price. Pick a market to compare.", "across": "How each price book on this template prices the chosen task. Click a price book to change its answer.", "name": "What people call it on site, like Mailbox. Tasks are named from it, like Replace mailbox.", "usedby": "Price books built from this template. They copied it when they were created, so later edits here don’t change them.", "setup": "How a task is priced: Fixed, Allowance or Bid.\nAllowance: an amount to stay within; in Shop, Kai recommends products that fit it.\nBid: the contractor returns a price.\nDocument tasks need no price.", "bidreq": "Whether tasks in this trade require a bid prior to scope approval.", "cost": "What contractors bid on, for trades that go to bid.\nBlended: one price for labor and material.\nSplit: labor and material priced separately.", "perf": "Who does the work: your own crew or a contractor.", "phases": "When this trade comes in on a job and how long it takes in total. Phases run in order: 1 Demo & prep, 2 Rough-in & exterior, 3 Drywall & paint, 4 Cabinets & floors, 5 Fixtures & trim, 6 Clean & punch list. Click a cell to edit.", "ovr": "Tasks set differently in Pricing. They don’t follow these defaults.", "cos": "The default contractor for this trade. The list shows contractors assigned to this market. If none is picked, the General Contractor is used.", "gl": "The accounting code for purchases in this Department. Each item can use its own.", "sel": "Who picks the product: your org or the contractor.", "pur": "Who buys the product: your org or the contractor.", "roles": "Selected by: picks the product.\nPurchased by: buys it.\nPerformed by: does the work.\nEach is Org or Contractor.", "sees": "What shows on the Scope of Work and the bid request for this task.", "shelf": "The products and labor that make up this task. Picks here become the defaults for new scopes.", "timing": "How long this one task takes, in hours, days or weeks. A trade’s phases cover its work on the whole job.", "thresh": "How far a job’s price can go below or above this before someone has to approve it.", "tpl": "The items, tasks and groups this price book starts from. Kai suggests one that fits the property type, job type or market."};
 const ti = t => `<span class="itip" tabindex="0" role="img" aria-label="${esc(t)}" data-tip="${esc(t)}"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".7" fill="currentColor" stroke="none"/></svg></span>`;
 const TPL = {};
 function tplData(id){
@@ -61922,7 +61927,7 @@ function openOvr(scope,name){
 function renderTrades(b,V){
   const d=bookData(b), by=L.bookTab==='depts'?'dept':'trade', used=usedTrades(b), inRv=rvOn(b);   /* nobody has set a task differently yet during review, so no Overrides there */
   const selSrc=(scope,name)=>`<select class="mini-sel" onchange="setDef('${scope}','${name}','setup',this.value)">${['Fixed','Allowance','Bid'].map(o=>`<option value="${o}"${d[scope][name].setup===o?' selected':''}>${SRC_LBL[o]}</option>`).join('')}</select>`;
-  const sel=(scope,name,k,opts,dis)=>`<select class="mini-sel" ${dis?'disabled':''} onchange="setDef('${scope}','${name}','${k}',this.value)">${opts.map(o=>`<option${String(d[scope][name][k])===String(o)?' selected':''}>${o}</option>`).join('')}</select>`;
+  const sel=(scope,name,k,opts,dis)=>`<select class="mini-sel" ${dis?'disabled':''} onchange="setDef('${scope}','${name}','${k}',this.value)">${opts.map(o=>`<option value="${o}"${String(d[scope][name][k])===String(o)?' selected':''}>${roleLbl(o)}</option>`).join('')}</select>`;
   const overrides=(filter,keys)=>TASKS.filter(x=>filter(x) && d.tasks[x.key].answered && keys.some(k=>d.tasks[x.key].ov[k]!==undefined && !(k==='setup'&&x.verb==='Document'&&d.tasks[x.key].ov[k]==='None'))).length;
   let table;
   if(by==='trade'){
@@ -61955,9 +61960,11 @@ function renderTrades(b,V){
     ${by==='trade'?`<p class="tt-note">Pick each trade’s default contractor from the ones assigned to ${esc(b.market)}. Tasks with no trade fall back to General Contractor.${inRv?'':' Overrides counts the tasks set differently.'}</p>`:''}
   </div>`;
 }
+/* Shown on Trades in place of "Org"; stands in for the organization's real name. The stored value stays 'Org'. */
+const ORG_LBL='OrgName', roleLbl=v=>v==='Org'?ORG_LBL:v;
 function setDef(scope,name,k,v){
   const b=BOOKS.find(x=>x.id===L.book), old=bookData(b)[scope][name][k]; bookData(b)[scope][name][k]=v; markEdited(b); renderTrades(b,$('vBook'));
-  const fmtV=x=>x===true?'Yes':x===false?'No':k==='setup'?(SRC_LBL[x]||x):k==='dur'?durFmt(x):x, lbl={setup:'Price source',dur:'Duration',cost:'Bid on',bidReq:'Bid required',perf:'Performed by',sel:'Selected by',pur:'Purchased by',gl:'GL code'}[k];
+  const fmtV=x=>x===true?'Yes':x===false?'No':k==='setup'?(SRC_LBL[x]||x):k==='dur'?durFmt(x):roleLbl(x), lbl={setup:'Price source',dur:'Duration',cost:'Bid on',bidReq:'Bid required',perf:'Performed by',sel:'Selected by',pur:'Purchased by',gl:'GL code'}[k];
   const inScope=TASKS.filter(t=>scope==='trades'?t.n.trade===name:t.n.dept===name);
   const lines=inScope.slice(0,4).map(t=>({dept:t.n.dept, code:tcode(t), name:`${t.verb} ${t.n.noun.toLowerCase()}`, txt:`${lbl} ${fmtV(old)} \u2192 ${fmtV(v)}`}));
   logChange(b, `Changed ${name} ${lbl.toLowerCase()} to ${fmtV(v)}`, `${inScope.length} tasks`, lines);
@@ -61990,39 +61997,34 @@ function coAsk(sel,t,done,cancel){
   setTimeout(()=>{ document.addEventListener('mousedown',coClose.off,true); inp.focus(); },0);
 }
 /* Phases: the cell lists them; clicking it opens a small editor at the click. Edits save as you go. */
-const phCell=(tr,t)=>phOf(tr,t).map(x=>`<span class="ph-l"><i title="When in the job: ${esc(PHASES[x.p-1])}">${x.p}</i><span>${esc(x.n)}</span><em>${durFmt(x.dur)||'—'}</em></span>`).join('')||'<span class="muted">Add phases</span>';
+const phCell=(tr,t)=>phOf(tr,t).map(x=>`<span class="ph-l"><i>${x.p}</i><span>${esc(PHASES[x.p-1])}</span><em>${durFmt(x.dur)||'—'}</em></span>`).join('')||'<span class="muted">Add phases</span>';
 const phBook=()=>BOOKS.find(x=>x.id===L.book);
 function phSave(t,msg){ const b=phBook(), tr=bookData(b).trades[t]; tr.ph.sort((x,y)=>x.p-y.p); markEdited(b);
   logChange(b,msg,`${t} phases`,[]); const c=document.querySelector(`[data-ph="${t}"]`); if(c) c.innerHTML=phCell(tr,t); }
-/* A new row waits until "When in the job" is picked. Then Kai suggests the trade's usual work there; typing over it keeps yours. */
-const PH_ANY=['Prep','Rough-in','Prep & patch','Install','Finish','Final touch-up'];
-function phSuggest(t,p,l){ const used=l.map(x=>x.n.toLowerCase()), c=(TRADE_PH[t]||[]).find(x=>x[1]===p&&!used.includes(x[0].toLowerCase())); return c?{n:c[0],dur:c[2]}:{n:PH_ANY[p-1],dur:'1d'}; }
-function phSet(id,k,v){ const o=document.getElementById('phPop'), x=o&&o._l[id]; if(!x) return; const row=o.querySelectorAll('.ph-r:not(.ph-h)')[id], isNew=!x.p;
-  if(k==='n'){ v=v.trim().replace(/\s+/g,' '); if(!v&&!isNew){ row.querySelector('.ph-n').value=x.n; return; } }
-  if(x[k]===v) return; x[k]=v;
-  if(k==='n') x.ownN=!!v; if(k==='dur') x.ownD=true;
-  if(k==='p'&&x.fresh){ const g=phSuggest(o._t,v,o._l.filter(y=>y!==x));
-    if(!x.ownN){ x.n=g.n; row.querySelector('.ph-n').value=g.n; }
-    if(!x.ownD){ x.dur=g.dur; row.querySelector('.dur-c input').value=parseFloat(g.dur); row.querySelector('.dur-c select').value=g.dur.slice(-1); }
-    const z=row.querySelector('option[value="0"]'); if(z) z.remove(); }
+/* One row per phase. A new row waits until a phase is picked; Kai then fills in the trade's usual duration there. */
+const phRows=o=>[...o.querySelectorAll('.ph-r:not(.ph-h)')];
+function phSet(id,k,v){ const o=document.getElementById('phPop'), x=o&&o._l[id]; if(!x||x[k]===v) return; const isNew=!x.p, was=x.p; x[k]=v;
+  if(k==='dur') x.ownD=true;
+  if(k==='p'&&x.fresh&&!x.ownD){ const c=(TRADE_PH[o._t]||[]).find(y=>y[0]===v); x.dur=c?c[1]:'1d'; }
   if(!x.p) return;
-  if(isNew){ phOf(bookData(phBook()).trades[o._t],o._t).push(x); phSave(o._t,`Added ${o._t} phase ${x.n}`); }
-  else phSave(o._t,`Changed ${o._t} phase ${x.n}`); }
-function phAdd(){ const o=document.getElementById('phPop'), w=o._l.findIndex(x=>!x.p); if(w<0){ o._l.push({n:'',p:0,dur:'1d',fresh:true}); phDraw(); } const r=[...o.querySelectorAll('.ph-r:not(.ph-h)')]; r[w<0?r.length-1:w].querySelector('.ph-w').focus(); }
-function phDel(id){ const o=document.getElementById('phPop'), x=o._l[id], tr=bookData(phBook()).trades[o._t]; o._l.splice(id,1); if(x.p){ tr.ph=tr.ph.filter(y=>y!==x); phSave(o._t,`Removed ${o._t} phase ${x.n}`); } phDraw(); o.querySelector('#phAddB').focus(); }
-function phDraw(){ const o=document.getElementById('phPop');
-  o.innerHTML=`<b>${esc(o._t)} phases</b><p>When this trade comes in, what they do, and how long it takes on a typical job.</p>
-    ${o._l.length?`<div class="ph-r ph-h"><span>When in the job</span><span>What this trade does</span><span>How long</span><span></span></div>`:''}
-    ${o._l.map((x,i)=>`<div class="ph-r"><select class="mini-sel ph-w" aria-label="When in the job${x.n?' for '+esc(x.n):''}" onchange="phSet(${i},'p',+this.value)">${x.p?'':'<option value="0" selected disabled>Choose when</option>'}${PHASES.map((q,j)=>`<option value="${j+1}"${x.p===j+1?' selected':''}>${j+1} ${esc(q)}</option>`).join('')}</select><input class="mini-in ph-n" value="${esc(x.n)}" placeholder="Filled in for you" aria-label="What this trade does" onchange="phSet(${i},'n',this.value)">${durCtl(x.dur,`(v=>phSet(${i},'dur',v))`,'is-mini')}<button type="button" class="side-x" aria-label="Remove ${esc(x.n||'new phase')}" onclick="phDel(${i})">${XSV}</button></div>`).join('')}
-    <div class="ph-f"><button type="button" class="link" id="phAddB" onclick="phAdd()">+ Add phase</button><button type="button" class="btn-s is-ink" onclick="phClose(true)">Done</button></div>`;
+  if(isNew) phOf(bookData(phBook()).trades[o._t],o._t).push(x);
+  phSave(o._t, isNew?`Added ${PHASES[x.p-1]} to ${o._t}`:k==='p'?`Moved ${o._t} from ${PHASES[was-1]} to ${PHASES[x.p-1]}`:`Changed ${o._t} duration in ${PHASES[x.p-1]}`);
+  if(k==='p'){ phDraw(); phRows(o)[id].querySelector('.ph-w').focus(); } }
+function phAdd(){ const o=document.getElementById('phPop'); let w=o._l.findIndex(x=>!x.p); if(w<0){ w=o._l.push({p:0,dur:'1d',fresh:true})-1; phDraw(); } phRows(o)[w].querySelector('.ph-w').focus(); }
+function phDel(id){ const o=document.getElementById('phPop'), x=o._l[id], tr=bookData(phBook()).trades[o._t]; o._l.splice(id,1); if(x.p){ tr.ph=tr.ph.filter(y=>y!==x); phSave(o._t,`Removed ${PHASES[x.p-1]} from ${o._t}`); } phDraw(); o.querySelector('#phAddB').focus(); }
+function phDraw(){ const o=document.getElementById('phPop'), used=o._l.map(x=>x.p);
+  o.innerHTML=`<b>Phase &amp; Duration</b><p>When this trade comes in and how long it takes on a typical job.</p>
+    ${o._l.length?`<div class="ph-r ph-h"><span>Phase</span><span>Duration</span><span></span></div>`:''}
+    ${o._l.map((x,i)=>{ const nm=x.p?PHASES[x.p-1]:'new phase'; return `<div class="ph-r"><select class="mini-sel ph-w" aria-label="Phase" onchange="phSet(${i},'p',+this.value)">${x.p?'':'<option value="0" selected disabled>Choose a phase</option>'}${PHASES.map((q,j)=>x.p!==j+1&&used.includes(j+1)?'':`<option value="${j+1}"${x.p===j+1?' selected':''}>${j+1} ${esc(q)}</option>`).join('')}</select>${durCtl(x.dur,`(v=>phSet(${i},'dur',v))`,'is-mini')}<button type="button" class="side-x" aria-label="Remove ${esc(nm)}" onclick="phDel(${i})">${XSV}</button></div>`; }).join('')}
+    <div class="ph-f">${o._l.length<PHASES.length?'<button type="button" class="link" id="phAddB" onclick="phAdd()">+ Add phase</button>':'<span></span>'}<button type="button" class="btn-s is-ink" onclick="phClose(true)">Done</button></div>`;
   phPlace(); }
 function phPlace(){ const o=document.getElementById('phPop'), c=o&&document.querySelector(`[data-ph="${o._t}"]`); if(!c) return; const r=c.getBoundingClientRect();
   o.style.left=Math.max(8,Math.min(r.left,innerWidth-o.offsetWidth-8))+'px';
   o.style.top=(r.bottom+6+o.offsetHeight>innerHeight-8?Math.max(8,Math.min(r.top-6,innerHeight-8)-o.offsetHeight):r.bottom+6)+'px'; }
 function phClose(back){ const o=document.getElementById('phPop'); if(!o) return; const a=document.activeElement; if(o.contains(a)) a.blur(); /* keeps a half-typed edit */
-  const t=o._t; if(o._l.some(x=>!x.p&&x.n)) toast('New phase not added. It needs a “When in the job”.'); o.remove(); document.removeEventListener('mousedown',phClose.off,true); removeEventListener('resize',phPlace); if(back){ const c=document.querySelector(`[data-ph="${t}"]`); if(c) c.focus(); } }
-function phOpen(t){ phClose(); const o=document.createElement('div'); o.id='phPop'; o.className='pub-pop ph-pop'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',t+' phases');
-  o._t=t; o._l=[...phOf(bookData(phBook()).trades[t],t)]; o._l.forEach(x=>{ delete x.fresh; });   /* only a row added in this visit gets suggestions */ document.body.appendChild(o); phDraw();
+  const t=o._t; if(o._l.some(x=>!x.p&&x.ownD)) toast('New phase not added. Choose a phase first.'); o.remove(); document.removeEventListener('mousedown',phClose.off,true); removeEventListener('resize',phPlace); if(back){ const c=document.querySelector(`[data-ph="${t}"]`); if(c) c.focus(); } }
+function phOpen(t){ phClose(); const o=document.createElement('div'); o.id='phPop'; o.className='pub-pop ph-pop'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',t+' phase and duration');
+  o._t=t; o._l=[...phOf(bookData(phBook()).trades[t],t)]; o._l.forEach(x=>{ delete x.fresh; });   /* only a row added in this visit gets a usual duration */ document.body.appendChild(o); phDraw();
   o.onkeydown=e=>{ if(e.key==='Escape'&&!document.querySelector('.kdd')){ e.stopPropagation(); phClose(true); } };
   phClose.off=e=>{ if(!o.contains(e.target)&&!e.target.closest('.kdd')) phClose(); };   /* .kdd = the custom dropdown's list, which sits outside this pop-up */ document.addEventListener('mousedown',phClose.off,true); addEventListener('resize',phPlace);
   (o.querySelector('.ph-w')||o.querySelector('#phAddB')).focus(); }
@@ -64619,7 +64621,7 @@ syncAppApproveBtn();
 
 <!-- ══ View all screens: every price book screen of demo step 1, live, in a grid ══ -->
 <style>
-.tb-allscr{margin-right:10px}
+.tb-allscr{margin-right:10px;white-space:nowrap}a.tb-role-btn{text-decoration:none}
 .as{position:fixed;inset:0;z-index:3000;background:#121212;display:flex;flex-direction:column;font-family:var(--body,-apple-system,sans-serif);color:#F2F0EA}
 .as[hidden]{display:none}
 .as-hd{flex:none;display:flex;align-items:center;gap:8px;padding:14px 24px;background:#121212;border-bottom:1px solid #262626}
@@ -64680,7 +64682,7 @@ syncAppApproveBtn();
 <script>
 (function(){
 const IN = new URLSearchParams(location.search).has('screens');
-if(IN){ const b = document.getElementById('tbAllScr'); if(b) b.remove(); return; }   // the screens themselves don't get the button
+if(IN){ ['tbAllScr','tbDevDoc'].forEach(id => { const b = document.getElementById(id); if(b) b.remove(); }); return; }   // the screens themselves don't get the button
 const FW = 1440, FH = 900, z = ms => new Promise(r => setTimeout(r, ms));
 function scrollIn(el, at){ let p = el.parentElement;
   while(p && !(p.scrollHeight > p.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(p).overflowY))) p = p.parentElement;
@@ -64712,7 +64714,7 @@ const SCREENS = [
   { t:'Your own price or cost book, as a file', go: w => wizard(w, 'book'),
     what:'Adds the org’s own cost book spreadsheet. <b>The drop area sets the file’s type</b>, so Kai never has to guess what a file is.',
     src:['Design reference §5 · historical price or cost books'] },
-  { t:'Check the market, client & job type', go: w => wizard(w, 'found'),
+  { t:'Check the overview', go: w => wizard(w, 'found'),
     what:'Kai reads the <b>market (ZIP codes) and job type</b> from the sources and the admin checks them. Each price book is for one market and job type.',
     src:['Design reference §4'] },
   { t:'Price book created', go: async w => { await wizard(w); w.eval("L.pr.show='all'"); await tab(w, 'pricing'); },
