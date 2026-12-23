@@ -57049,7 +57049,7 @@ body.dw-open .dw{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
 .drop u{color:var(--ink);text-underline-offset:3px}
 .files{display:flex;flex-direction:column;border:1px solid var(--stroke)}
 .files:empty{display:none}
-.file{display:grid;grid-template-columns:18px minmax(0,1fr) 160px 26px;gap:10px;align-items:center;padding:9px 10px;background:var(--white)}
+.file{display:grid;grid-template-columns:18px minmax(0,1fr) auto 26px;gap:10px;align-items:center;padding:9px 10px;background:var(--white)}
 .file+.file{border-top:1px solid var(--stroke)}
 .file>svg{width:16px;height:16px;fill:none;stroke:var(--t2);stroke-width:1.4}
 .file-nm{font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -57136,9 +57136,10 @@ body.is-viewonly #vBook::before{content:'View only. Only admins can change price
 .dw-sec-h i{font-style:normal;color:var(--t3);font-weight:400;text-transform:none;letter-spacing:0;margin-left:6px}
 .scl{display:flex;flex-direction:column;max-height:296px;overflow-y:auto;overscroll-behavior:contain;margin:0 -8px}
 .scl-amt{font-variant-numeric:tabular-nums;font-weight:500;color:var(--t1,#1A1A1A);text-align:right;padding-right:6px}
+.scl-r{display:grid;grid-template-columns:minmax(0,1fr) 136px;align-items:center;column-gap:12px}
+.scl-r .cp-b{justify-self:end;margin-right:8px}.scl-r:has(input:not(:checked)) .cp-b{visibility:hidden}
+@media (max-width:700px){.scl-r{grid-template-columns:minmax(0,1fr)}.scl-r .cp-b{justify-self:start;margin:2px 0 6px 84px}.scl-r:has(input:not(:checked)) .cp-b{display:none}}
 .scl label{display:grid;grid-template-columns:16px 56px 1fr auto;gap:12px;align-items:center;padding:8px;font-size:13px;cursor:pointer}
-.scl label:hover{background:#F7F4EC}
-.scl label:has(input:checked){background:#F2EEE3}
 .scl input{accent-color:#1A1A1A;margin:0}
 .scl i{font-style:normal;color:var(--t3);font-size:12px}
 .scl-q{height:38px;border:0;border-radius:0;background:#F4F0E6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238A8475' stroke-width='1.5'%3E%3Ccircle cx='7' cy='7' r='4.5'/%3E%3Cpath d='m10.5 10.5 3 3'/%3E%3C/svg%3E") no-repeat 12px center/14px;padding:0 12px 0 34px;font:inherit;font-size:14px;width:100%;box-sizing:border-box}
@@ -57371,6 +57372,27 @@ body.pane-collapsed .side{display:none}
 .ov-r span{font-size:12.5px;color:var(--t2)}
 .ov-r s{color:var(--t3);text-decoration:line-through}
 .ov-r em{font-style:normal;color:var(--ink);font-weight:500}
+.ph-c{display:block;width:100%;min-width:196px;padding:4px 6px;margin:-2px 0 -2px -7px;border:1px solid transparent;background:none;font:inherit;text-align:left;color:inherit;cursor:pointer}
+.ph-c:hover,.ph-c:focus-visible{border-color:var(--stroke);background:var(--white);outline:none}.ph-c:focus-visible{border-color:var(--ink)}
+.ph-l{display:grid;grid-template-columns:16px 1fr auto;gap:7px;align-items:center;font-size:12.5px;line-height:20px}
+.ph-l i{width:16px;height:16px;line-height:16px;text-align:center;font-style:normal;font-size:10px;font-weight:700;background:var(--sunken);color:var(--t2)}
+.ph-l em{font-style:normal;color:var(--t2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pub-pop.ph-pop{width:560px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;box-sizing:border-box}
+.ph-r{display:grid;grid-template-columns:176px minmax(0,1fr) 124px 28px;gap:8px;align-items:center;margin-top:6px}
+.ph-r .mini-in,.ph-r .mini-sel{width:100%;box-sizing:border-box}.ph-h{font-size:11.5px;color:var(--t3);margin-top:10px}
+.ph-f{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.cp-b{justify-self:start;height:32px;padding:0 16px 0 0;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231A1A1A' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right center/9px;font:inherit;font-size:13px;color:var(--ink);text-align:left;white-space:nowrap;cursor:pointer}
+.cp-b:hover{text-decoration:underline;text-underline-offset:4px}.cp-b:focus-visible{outline:2px solid var(--ink);outline-offset:3px}.cp-b.is-none{color:var(--error)}
+.scl.is-bk label{grid-template-columns:16px minmax(0,1fr)}.scl.is-bk h5{margin:10px 8px 4px;font-family:inherit;font-size:12px;font-weight:500;color:var(--t3)}.scl.is-bk h5:first-child{margin-top:2px}
+@media (max-width:700px){.scl.is-bk .cp-b{margin-left:36px}}
+.nb-pop{width:330px;z-index:960}.nb-pop label b{font-weight:600}.nb-pop hr{border:0;border-top:1px solid var(--stroke);margin:6px 0}
+.u-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 8px 3px 16px;font-size:13.5px}
+.u-st{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:10px;padding:8px 16px 0;font-size:13.5px}
+.u-n{display:grid;grid-template-columns:34px 64px 34px;border:1px solid var(--stroke)}.u-n button{height:32px;border:0;background:none;font:inherit;font-size:17px;line-height:1;color:var(--ink);cursor:pointer}.u-n button:hover{background:var(--sunken)}.u-n button:disabled{opacity:.3;cursor:default;background:none}.u-n button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.u-n output{align-self:center;text-align:center;font-weight:500}
+.u-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 16px 10px}.u-f .mini-in,.u-f .btn-s{height:34px;box-sizing:border-box;width:100%}
+#nbUnitsF.is-off{visibility:hidden}
+@media (max-width:700px){#nbUnitsF.is-off{display:none}}
 .tt-note{font-size:12px;color:var(--t3);margin-top:-4px}
 
 /* ── Book: pricing ── */
@@ -58250,6 +58272,7 @@ body.dw-open .dw-scrim:not(.tm-scrim){opacity:0}
 .wz-f .opt{padding:16px 18px}
 .wz-f .opt-t{font-size:15px}
 .wz-f .seg2 button{height:52px;font-size:15px}
+.wz-f #nbProp button{height:42px}
 .wz-radio{display:grid;grid-template-columns:1fr 1fr;gap:2px 24px}
 .wz-ro{display:flex;align-items:center;gap:12px;height:40px;cursor:pointer;font-size:15px;color:var(--ink)}
 .wz-ro:hover input{border-color:var(--ink)}
@@ -58282,7 +58305,7 @@ body.dw-open .dw-scrim:not(.tm-scrim){opacity:0}
 .wz-next-up{font-size:13px;color:var(--t2);line-height:1.5;border-left:2px solid var(--accent-deep);padding:2px 0 2px 12px}
 .wz-grp{display:flex;flex-direction:column;gap:12px;padding-top:18px;border-top:1px solid var(--sunken)}
 .wz-grp[hidden]{display:none}
-.wz-read+.wz-grp,.wz-read[hidden]+.wz-grp,#wzJob+*{border-top:0;padding-top:0}
+.wz-read+.wz-grp,.wz-read[hidden]+.wz-grp{border-top:0;padding-top:0}
 .wz-grp-h{display:flex;align-items:center;gap:10px}
 .wz-grp-t{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
 .wz-tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--t3)}
@@ -58790,7 +58813,17 @@ body:has(#rvFt) .sh{height:calc(100vh - 142px)}
       </div>
       <div class="fld">
         <label class="fld-l" for="nbName">Name</label>
-        <input class="fld-in" id="nbName" type="text" placeholder="Fills in from market and job type" oninput="nb.nameTouched=true;nbValidate()">
+        <input class="fld-in" id="nbName" type="text" placeholder="Fills in from market, client and job type" oninput="nb.nameTouched=true;nbValidate()">
+      </div>
+      <div class="fld">
+        <label class="fld-l" for="nbClient">Client</label>
+        <input class="fld-in" id="nbClient" type="text" list="nbClients" autocomplete="off" placeholder="Who the work is for" oninput="nbAutoName();nbValidate()">
+        <datalist id="nbClients"></datalist>
+        <span class="fld-note" id="nbClientNote"></span>
+      </div>
+      <div class="fld" id="nbUnitsF">
+        <span class="fld-l">Unit types</span>
+        <button class="fld-sel msel-btn" type="button" id="nbUnitsB" aria-haspopup="dialog" onclick="uOpen(this)"></button>
       </div>
       <div class="fld">
         <span class="fld-l">Property type</span>
@@ -58855,9 +58888,10 @@ body:has(#rvFt) .sh{height:calc(100vh - 142px)}
         </div>
         <div class="via-p" data-vp="book-kai">
           <div class="fld">
-            <label class="fld-l" for="nbClone">Copy from</label>
-            <select class="fld-sel" id="nbClone" onchange="nbCloneNote();nbValidate()"></select>
+            <span class="fld-l">Copy from <i>Pick one, or several</i></span>
+            <div class="scl is-bk" id="nbClones"></div>
           </div>
+          <button type="button" class="demo-files" id="nbDemoBooks" hidden onclick="nb.samples=true;drawClones()">Show sample price books (demo)</button>
           <span class="fld-note" id="nbCloneNote"></span>
         </div>
         <div class="via-p" data-vp="book-file" hidden>
@@ -58966,7 +59000,7 @@ const BOOKS = [
     open:12, closed:40, edited:'Nov 11, 2026', by:'Q. Hoang',
     from:'Cloned from Atlanta · Turn v2', clonedFrom:'Atlanta · Turn', clonedTo:[],
     chk:{trades:[14,14], pricing:[212,212], durations:[212,212], shop:0} },
-  { id:'tpa-unit', tpl:'mf', market:'Tampa', job:'Unit Turn', status:'draft', live:null, draft:'v1', multi:true,
+  { id:'tpa-unit', tpl:'mf', market:'Tampa', job:'Unit Turn', status:'draft', live:null, draft:'v1', multi:true, client:'Northline Apartments', units:[{n:'A2',bd:2,ba:2},{n:'B1',bd:1,ba:1}],
     open:0, closed:0, edited:'Nov 21, 2026', by:'T. Oyelaran',
     from:'Saved from an approved scope · Unit type A2, 2BR/2BA', clonedFrom:null, clonedTo:[],
     chk:{trades:[12,14,'Countertops and HVAC have no contractor'], pricing:[164,212], durations:[120,212], shop:6} },
@@ -59004,6 +59038,8 @@ if(ROLE!=='admin') document.body.classList.add('is-viewonly');
 const tplRef = (t,label) => APP==='templates' ? `<button class="link" type="button" onclick="openTpl('${t.id}')">${label}</button>` : `<span class="tpl-ref">${label}</span>`;
 /* A price book's name: a link in the Price books prototype, plain text in the Templates one. */
 const bookRef = (b,label,onclick) => APP==='pricebooks' ? `<button class="cmp-nm link" type="button" onclick="${onclick}">${label}</button>` : `<span class="cmp-nm">${label}</span>`;
+/* Sample price books the creation step can show on request. They stay out of the library. */
+const SAMPLE_BOOKS=DEMO.mode==='est'?[]:BOOKS.filter(b=>['atl-turn','atl-reno','tpa-turn','tpa-unit'].includes(b.id));
 if(DEMO.mode!=='est'){
   BOOKS.length=0; TEMPLATES.splice(1);
   if(DEMO.mode==='kai') BOOKS.push({ id:'kai-base', tpl:'found', market:'No market yet', job:'Kai price book', status:'pub', live:'v1', draft:null,
@@ -59148,7 +59184,7 @@ function bookCard(b){
   return `<button class="book" type="button" onclick="pickBook('${b.id}')">
     <div class="book-top">
       <div><div class="book-nm">${esc(b.label||b.job)}</div>
-        <div class="book-ver">${esc(version(b))}${b.multi?' · Multifamily':''}${b.clonedFrom?' · From '+esc(b.clonedFrom.split(' · ')[0]):''}</div></div>
+        <div class="book-ver">${esc(version(b))}${b.client&&!title(b).includes(b.client)?' · '+esc(b.client):''}${b.multi?' · Multifamily':''}${b.clonedFrom?' · From '+esc(b.clonedFrom.split(' · ')[0]):''}</div></div>
       <span class="st-wrap">${stTag(b)}</span>
     </div>
     <div class="book-prog">
@@ -59245,7 +59281,7 @@ function renderOv(list){
       return `<div class="rec-item${isOpen?' is-open':''}">
         <div class="rec-row${isOpen?' is-open':''}" onclick="toggleRow('${b.id}')">
           <button class="rec-caret" type="button" aria-label="Details"><svg viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3"/></svg></button>
-          <span data-lbl="Price book"><button type="button" class="rec-nm" data-tip="Open price book" onclick="event.stopPropagation();openBook('${b.id}')">${bookName(b)}</button><span class="rec-sub">${b.multi?'Multifamily · ':''}Edited ${esc(b.edited)}</span></span>
+          <span data-lbl="Price book"><button type="button" class="rec-nm" data-tip="Open price book" onclick="event.stopPropagation();openBook('${b.id}')">${bookName(b)}</button><span class="rec-sub">${b.client&&!title(b).includes(b.client)?esc(b.client)+' · ':''}${b.multi?'Multifamily · ':''}Edited ${esc(b.edited)}</span></span>
           <span data-lbl="Status"><span class="st-wrap">${stTag(b)}</span></span>
           <span data-lbl="Version"><span class="rec-v${isMatching(b)?' is-muted':''}">${esc(version(b))}</span></span>
           <span data-lbl="Scopes"><span class="rec-v${b.open||b.closed?'':' is-muted'}">${b.open||b.closed?`${b.open} open<small>${b.closed} closed</small>`:'None yet'}</span></span>
@@ -59344,18 +59380,66 @@ const ORL=[{id:'o1', addr:'77 Pine Rd, Orlando', market:'Orlando', st:'FL', zip:
   {id:'o4', addr:'58 Citrus Ct, Orlando', market:'Orlando', st:'FL', zip:'32804', job:'Turn', date:'Sep 15', tasks:24, changed:4}];
 if(FLOW==='G') SCANS.splice(0,SCANS.length,...ORL);
 if(FLOW==='H') SCANS.splice(0,SCANS.length,...(DEMO.mode==='first'?[SCANS[1]]:[SCANS[2],ORL[0]]));
+/* Who each scope was done for (made-up clients). */
+SCANS.forEach(x=>{ x.client=['s2','d3','d6','d8','d10'].includes(x.id)?'Cedar Ridge Homes':'Harbor Homes'; });
 const SUPPLIERS=[['Home Depot',1],['Lowe’s',0],['Ferguson',0]];   /* from the org's company setup; 1 = preferred */
+/* What a source can bring into a new book (Dec 22 sync: choose what carries over). Everything is on to start; quantities always stay on the job. */
 const COPY=[
-  ['rates',    ()=>'Prices: labor and material per unit',        ()=>'Prices'],
-  ['setup',    ()=>'Setup: fixed, allowance or bid',  ()=>'Setup'],
-  ['roles',    ()=>'Selected by, Purchased by, Performed by',   ()=>'Selected · Purchased · Performed by'],
-  ['products', ()=>'Products chosen',                            ()=>'Products'],
-  ['crew',     ()=>'Contractors by trade',   ()=>'Contractors'],
+  ['trades',  'Trades', 'Contractors, price source, roles and phases'],
+  ['depts',   'Departments', 'GL codes'],
+  ['products','Products', 'Default products and their prices'],
+  ['labor',   'Labor rates', 'Labor price per unit'],
+  ['allow',   'Budget & allowances', 'Allowance amounts'],
+  ['prefs',   'Preferences', 'Preferred brands and finishes'],
 ];
-const nb = { srcs:new Set(), ui:{}, via:{scopes:'kai',book:'kai'}, fs:{scope:[],book:[]}, scans:new Set(), prop:'sf', zips:[], files:[], nameTouched:false };
+/* Every source has its own set: s: a past scope, f: a file, b: a price book or template. A template has no prices or products to bring. */
+const cpKinds=k=>k.startsWith('b:tpl:')?COPY.slice(0,2):COPY;
+const cpSet=k=>nb.cp[k]||(nb.cp[k]=new Set(cpKinds(k).map(c=>c[0])));
+function cpKeys(){ const S=nb.srcs; return [...(S.has('scan')?[...nb.scans].map(x=>'s:'+x):[]), ...(S.has('files')?nb.files.map(f=>'f:'+f.name):[]), ...(S.has('clone')?[...nb.clones].map(x=>'b:'+x):[])]; }
+const cpLbl=k=>{ const n=cpSet(k).size, t=cpKinds(k).length; return n===t?'Copy everything':n===0?'Nothing to copy':n===1?'Copy '+COPY.find(c=>cpSet(k).has(c[0]))[1].replace('Budget & allowances','allowances').toLowerCase():`Copy ${n} of ${t}`; };
+const cpBtn=(k,nm)=>`<button type="button" class="cp-b${cpSet(k).size?'':' is-none'}" data-cp="${esc(k)}" data-nm="${esc(nm)}" aria-haspopup="dialog" aria-label="What to copy from ${esc(nm)}" onclick="event.preventDefault();event.stopPropagation();cpOpen(this)">${esc(cpLbl(k))}</button>`;
+function cpOpen(btn){ const k=btn.dataset.cp; nbPop(btn,'What to copy from '+btn.dataset.nm,o=>{ const on=cpSet(k), K=cpKinds(k);
+  o.innerHTML=`<div class="sh-menu-t">Copy from <b>${esc(btn.dataset.nm)}</b></div>
+    <label><input type="checkbox" data-k="all"${on.size===K.length?' checked':''}><span><b>Everything</b></span></label><hr>
+    ${K.map(c=>`<label><input type="checkbox" data-k="${c[0]}"${on.has(c[0])?' checked':''}><span>${esc(c[1])}<i>${esc(c[2])}</i></span></label>`).join('')}`;
+  o.querySelector('[data-k="all"]').indeterminate=on.size>0&&on.size<K.length;
+  o.onchange=e=>{ const c=e.target.dataset.k; if(c==='all') nb.cp[k]=new Set(e.target.checked?K.map(x=>x[0]):[]); else e.target.checked?on.add(c):on.delete(c); cpSync(); nbPop.draw(c); };
+ }); }
+function cpSync(){ document.querySelectorAll('[data-cp]').forEach(b=>{ b.textContent=cpLbl(b.dataset.cp); b.classList.toggle('is-none',!cpSet(b.dataset.cp).size); }); nbCloneNote(); nbValidate(); }
+/* A small pop-up at the click, for the creation steps. Esc closes it, not the whole flow. */
+function nbPop(btn,label,draw){ const was=nbPop.btn===btn; nbPop.close(); if(was) return;
+  const o=document.createElement('div'); o.id='nbPop'; o.className='sh-menu nb-pop'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',label); document.body.appendChild(o); nbPop.btn=btn;
+  nbPop.draw=k=>{ draw(o); const f=k&&o.querySelector(`[data-k="${k}"]`); if(f) f.focus(); nbPop.place(); };
+  nbPop.place=()=>{ const r=btn.getBoundingClientRect(); o.style.left=Math.max(8,Math.min(r.left,innerWidth-o.offsetWidth-8))+'px';
+  o.style.top=Math.max(8,r.bottom+6+o.offsetHeight>innerHeight-8?(r.top-6-o.offsetHeight>=8?r.top-6-o.offsetHeight:innerHeight-8-o.offsetHeight):r.bottom+6)+'px'; }; o.style.maxHeight='calc(100vh - 16px)'; o.style.overflowY='auto'; nbPop.draw();
+  const f=o.querySelector('input'); if(f) f.focus();
+  document.addEventListener('mousedown',nbPop.off,true); document.addEventListener('wheel',nbPop.off,true); document.addEventListener('keydown',nbPop.key,true); addEventListener('resize',nbPop.close); }
+nbPop.close=back=>{ const o=document.getElementById('nbPop'), b=nbPop.btn; nbPop.btn=null; if(!o) return; o.remove(); document.removeEventListener('mousedown',nbPop.off,true); document.removeEventListener('wheel',nbPop.off,true); document.removeEventListener('keydown',nbPop.key,true); removeEventListener('resize',nbPop.close); if(back===true&&b) b.focus(); };
+nbPop.off=e=>{ if(!e.target.closest('#nbPop,.kdd')&&!(nbPop.btn&&nbPop.btn.contains(e.target))) nbPop.close(); };
+nbPop.key=e=>{ if(e.key==='Escape'&&!document.querySelector('.kdd')){ e.stopPropagation(); e.preventDefault(); nbPop.close(true); } };
+/* Unit types: the layouts a multifamily book covers. Set beds and baths, name it if you like, add as many as the building has. */
+const uLbl=u=>`${u.n?u.n+': ':''}${u.bd?u.bd+' bed':'Studio'}, ${u.ba} bath`;
+const uSame=(x,y)=>x.bd===y.bd&&x.ba===y.ba&&(x.n||'')===(y.n||'');
+function uSync(){ const b=document.getElementById('nbUnitsB'), n=nb.units.length; b.textContent=!n?'Choose unit types':n<3?nb.units.map(uLbl).join(' · '):`${n} unit types`; b.title=nb.units.map(uLbl).join(' · '); document.getElementById('nbUnitsF').classList.toggle('is-off',nb.prop!=='mf'); }
+function uOpen(btn){ const v={bd:1,ba:1}, LIM={bd:[0,6,1],ba:[1,6,.5]};
+  nbPop(btn,'Unit types',o=>{ const st=(k,l)=>`<span id="uL${k}">${l}</span><span class="u-n" role="group" aria-labelledby="uL${k}"><button type="button" data-s="${k}" data-d="-1" aria-label="Fewer ${l.toLowerCase()}">−</button><output id="uO${k}" aria-live="polite"></output><button type="button" data-s="${k}" data-d="1" aria-label="More ${l.toLowerCase()}">+</button></span>`;
+    o.innerHTML=`${nb.units.map((u,i)=>`<div class="u-row"><span>${esc(uLbl(u))}</span><button type="button" class="side-x" data-x="${i}" aria-label="Remove ${esc(uLbl(u))}">${XS}</button></div>`).join('')}${nb.units.length?'<hr>':''}
+      <div class="u-st">${st('bd','Beds')}${st('ba','Baths')}</div>
+      <div class="u-f"><input class="mini-in" id="uNm" placeholder="Name (optional)" aria-label="Unit type name" maxlength="24"><button type="button" class="btn-s is-ink" id="uGo">Add</button></div>`;
+    const show=()=>['bd','ba'].forEach(k=>{ o.querySelector('#uO'+k).textContent=k==='bd'&&!v.bd?'Studio':v[k]; o.querySelectorAll(`[data-s="${k}"]`).forEach(b=>{ b.disabled=v[k]===LIM[k][+b.dataset.d<0?0:1]; }); }); show();
+    const add=()=>{ const u={...v}, n=o.querySelector('#uNm').value.trim().replace(/\s+/g,' '); if(n) u.n=n;
+      if(nb.units.some(x=>uSame(x,u))) return toast(`${uLbl(u)} is already added`);
+      nb.units.push(u); uSync(); nbValidate(); nbPop.draw(); o.querySelector('#uGo').focus(); };
+    o.onclick=e=>{ const b=e.target.closest('button'); if(!b) return;
+      if(b.dataset.s){ const k=b.dataset.s, [a,z,d]=LIM[k]; v[k]=Math.max(a,Math.min(z,v[k]+d*b.dataset.d)); show(); }
+      else if(b.dataset.x){ nb.units.splice(+b.dataset.x,1); uSync(); nbValidate(); nbPop.draw(); o.querySelector('#uGo').focus(); }
+      else if(b.id==='uGo') add(); };
+    o.querySelector('#uNm').onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); add(); } }; }); }
+const nb = { srcs:new Set(), ui:{}, via:{scopes:'kai',book:'kai'}, fs:{scope:[],book:[]}, scans:new Set(), prop:'sf', zips:[], files:[], nameTouched:false, cp:{}, clones:new Set(), units:[] };
 const nbScan = () => SCANS.find(x=>nb.scans.has(x.id));
 const NEW_MKT='__new__';
 const title = b => b.label || b.job;
+const jobLbl = b => b.client&&b.label===`${b.client} · ${b.job}` ? `${b.client} ${b.job}` : title(b);
 const citiesAll=()=>marketsAll();
 function marketsAll(){ return [...[...new Set([...(DEMO.mode==='est'?EST_MARKETS:[]), ...DEMO.markets.map(m=>m.name), ...BOOKS.filter(b=>b.id!=='kai-base').map(b=>b.market)])].filter(m=>m!=='No market yet').sort()]; }
 function openNew(o={}){
@@ -59364,15 +59448,12 @@ function openNew(o={}){
   const sel=document.getElementById('nbMkt');
   sel.innerHTML=`<option value="${NEW_MKT}"></option>`; sel.value=NEW_MKT;
   /* The org's templates from before price books existed. A price book is the template renamed, so they start a book too. */
-  { const bk=BOOKS.filter(b=>!isMatching(b));
-    document.getElementById('nbClone').innerHTML=(bk.length?`<optgroup label="Price books">${bk.map(b=>`<option value="${b.id}">${esc(b.market)} · ${esc(title(b))} (${esc(version(b))})</option>`).join('')}</optgroup>`:'')
-      +`<optgroup label="Your templates">${TEMPLATES.map(t=>`<option value="tpl:${t.id}">${esc(t.name)} template · ${esc(t.use)}</option>`).join('')}</optgroup>`;
-    nbCloneNote(); }
   document.getElementById('nmSt').innerHTML=stateOpts();
-  ['nbJob','nmName','nbName'].forEach(i=>document.getElementById(i).value='');
+  ['nbJob','nmName','nbName','nbClient'].forEach(i=>document.getElementById(i).value='');
   document.getElementById('nmSt').value='';
   nb.sup=new Set(SUPPLIERS.filter(([n,p])=>DEMO.mode==='new'||p).map(x=>x[0])); drawSup();
-  Object.assign(nb,{ui:{scopes:!!o.scope, book:false, tpl:!!o.scratch}, via:{scopes:!SCANS.length?'file':'kai', book:'kai'}, fs:{scope:[],book:[]}, scans:new Set(o.scope?[o.scope]:[]), scansTouched:!!o.scope, prop:'sf', zips:[], files:[], nameTouched:false, copy:null}); nbDerive();
+  Object.assign(nb,{ui:{scopes:!!o.scope, book:false, tpl:!!o.scratch}, via:{scopes:!SCANS.length?'file':'kai', book:'kai'}, fs:{scope:[],book:[]}, scans:new Set(o.scope?[o.scope]:[]), scansTouched:!!o.scope, prop:'sf', zips:[], files:[], nameTouched:false, cp:{}, clones:new Set(), units:[]}); nbDerive(); drawClones();
+  document.getElementById('nbClients').innerHTML=[...new Set([...BOOKS,...SCANS].map(x=>x.client).filter(Boolean))].sort().map(c=>`<option value="${esc(c)}"></option>`).join('');
   document.getElementById('nbScanQ').value=''; document.getElementById('nbDemoFiles').hidden=!DEMO.flow; document.getElementById('nbDemoFilesBook').hidden=!DEMO.flow;
   nb.tplTouched=false;
   document.getElementById('nbTpl').innerHTML=TEMPLATES.map(t=>`<option value="${t.id}">${esc(t.name)}${t.def?' (default)':''}</option>`).join('');
@@ -59384,7 +59465,7 @@ function openNew(o={}){
   document.body.classList.add('dw-open');
   setTimeout(()=>document.getElementById(document.getElementById('wz')&&WZ.i===0?'nmZip':'nmName').focus(),200);
 }
-function closeNew(){ document.body.classList.remove('dw-open'); }
+function closeNew(){ nbPop.close(); document.body.classList.remove('dw-open'); }
 /* The market is a city; typing a known one fills its state and zip codes. */
 const stName=a=>(US_STATES.find(([x])=>x===a)||[,''])[1];
 function stateOpts(){ return '<option value="">Choose a state</option>'+US_STATES.map(([a,n])=>`<option value="${a}">${n}</option>`).join(''); }
@@ -59396,10 +59477,11 @@ function zipCity(z){ const k=Object.keys(CITY_GEO).find(c=>CITY_GEO[c][1].includ
 function nbMarketName(){ const z=(nb.zips||[])[0]; return nbCity() || (z?(zipCity(z)||z+' area'):''); }
 function nmStChange(){ nbChange(); }
 function mktFill(m){ document.getElementById('nmName').value=m; nmAutoFill(); nbChange(); }
+const nbClient=()=>document.getElementById('nbClient').value.trim().replace(/\s+/g,' ');
 function nbAutoName(){
   if(nb.nameTouched) return;
   const m=nbMarketName(), j=document.getElementById('nbJob').value;
-  document.getElementById('nbName').value = m && j ? `${m} · ${j}` : '';
+  document.getElementById('nbName').value = m && j ? [m,nbClient(),j].filter(Boolean).join(' · ') : '';
 }
 function nbScopesFor(){
   const m=nbMarketName(), job=document.getElementById('nbJob').value;
@@ -59430,19 +59512,20 @@ function syncTpl(){
   document.getElementById('nbTplNote').textContent = `${n} tasks. ${t.def?'Your default template.':t.use==='Any job'?'':'Made for '+(t.use.includes(' · ')?t.use.split(' · ')[1]:t.use.toLowerCase())+' jobs.'}${!nb.tplTouched&&!t.def?' Suggested.':''}`;
   document.getElementById('nbTplOnly').textContent = `The book starts with no tasks. Add the ones you use in Pricing, or save them from scopes as jobs come in.`;
 }
+const cpGap=()=>cpKeys().find(k=>!cpSet(k).size);
 function nbValidate(){
   const m=nbMarketName(), job=document.getElementById('nbJob').value, name=document.getElementById('nbName').value.trim();
   let warn='', info='';
   const full=b=>(b.market+' · '+title(b)).toLowerCase();
   const d = !warn && name && BOOKS.find(b=>full(b)===name.toLowerCase());
   if(d) warn=`There's already a price book called ${esc(name)}. Rename this one, or <button type="button" onclick="closeNew();pickBook('${d.id}')">open that one</button> to start a new version.`;
-  const same = m && job && BOOKS.find(b=>b.market.toLowerCase()===m.toLowerCase() && b.job===job);
-  if(!warn && same) info=`${esc(same.market)} already has a ${esc(job)} price book (${esc(same.market)} · ${esc(title(same))}). New ${esc(job)} jobs there will pick between them.`;
+  const same = m && job && BOOKS.find(b=>b.market.toLowerCase()===m.toLowerCase() && b.job===job && (b.client||'').toLowerCase()===nbClient().toLowerCase());
+  if(!warn && same) info=`${esc(same.market)} already has a ${esc(job)} price book${same.client?' for '+esc(same.client):''} (${esc(same.market)} · ${esc(title(same))}). New ${esc(job)} jobs there will pick between them.`;
   const w=document.getElementById('nbWarn'), i=document.getElementById('nbInfo');
   w.innerHTML=warn; w.hidden=!warn; i.innerHTML=info; i.hidden=!info;
   let ok = !!(m && nb.zips.length && document.getElementById('nmSt').value && job && name && !warn);
   const S=nb.srcs, noFiles=nbNoFiles(), noScan=S.has('scan')&&!nb.scans.size, noSup=!(nb.sup&&nb.sup.size);
-  if(!S.size || noFiles || noScan || noSup) ok=false;
+  if(!S.size || noFiles || noScan || (S.has('clone')&&!nb.clones.size) || noSup || cpGap() || (nb.prop==='mf'&&!nb.units.length)) ok=false;
   document.getElementById('nbGo').disabled=!ok;
   const need=[!nb.zips.length&&'a zip code', !job&&'a job type', !name&&'a name', !S.size&&'where to start from', noSup&&'a supplier', noScan&&'a scope', noFiles&&'at least one file'].filter(Boolean);
   document.getElementById('nbNeed').textContent = !ok && need.length ? 'Add '+need.join(', ').replace(/, ([^,]*)$/,' and $1')+' to continue' : '';
@@ -59474,11 +59557,9 @@ function drawCopy(){
   setTimeout(nbFit,0);
   { const f=document.getElementById('nbCopyF'); if(f) f.hidden=!nb.scans.size; }
   const n=SCANS.filter(x=>nb.scans.has(x.id)).length;
-  const on=nb.copy||(nb.copy=new Set(COPY.map(c=>c[0])));
-  /* Design reference frame 5.2: everything but quantities comes over. No picking what to leave out. */
-  document.getElementById('nbScopeNote').textContent = n ? 'Rates and rules carry over; quantities stay on the job.' : '';
+  /* Design reference frame 5.2 brought everything but quantities. Since the Dec 22 sync each source has its own "what to copy". */
+  document.getElementById('nbScopeNote').textContent = n ? 'Quantities always stay on the job.' : '';
 }
-function toggleCopy(k){ nb.copy.has(k)?nb.copy.delete(k):nb.copy.add(k); drawCopy(); }
 const CX='<svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3 3 9"/></svg>';
 const CP='<svg viewBox="0 0 12 12"><path d="M6 2.5v7M2.5 6h7"/></svg>';
 /* Suppliers: no preferred ones until the org sets them in org settings, so a new org starts with all of them. */
@@ -59495,13 +59576,54 @@ function drawScans(){
   const m=nbMarketName(), job=document.getElementById('nbJob').value;
   const same=x=>!!m && x.market===m && (!job||x.job===job);
   const q=(document.getElementById('nbScanQ').value||'').trim().toLowerCase();
-  const list=[...SCANS].filter(x=>!q||[x.addr,x.name,x.job,x.market].join(' ').toLowerCase().includes(q)).sort((a,b)=>same(b)-same(a));
-  document.getElementById('nbScans').innerHTML = list.length ? list.map(x=>`<label><input type="checkbox"${nb.scans.has(x.id)?' checked':''} onchange="nbTogScan('${x.id}',this.checked)">${x.img?`<img class="scl-img" src="${x.img}" alt="">`:'<span class="scl-img"></span>'}<span class="scl-t"><span><b>${esc(x.addr.split(',')[0])}</b>${x.name?` · ${esc(x.name)}`:''}</span><i>${esc(x.market)} · ${esc(x.job)} · ${x.tasks} tasks · Approved ${x.date}</i></span>${x.total!=null?`<span class="scl-amt" title="Total scoped">${fmt(x.total).replace(/\.00$/,'')}</span>`:'<span></span>'}</label>`).join('') : `<span class="fld-note" style="padding:10px 12px">${q?'No scopes match “'+esc(q)+'”.':'No approved scopes yet.'}</span>`;
+  const list=[...SCANS].filter(x=>!q||[x.addr,x.name,x.job,x.market,x.client].join(' ').toLowerCase().includes(q)).sort((a,b)=>same(b)-same(a));
+  document.getElementById('nbScans').innerHTML = list.length ? list.map(x=>`<div class="scl-r"><label><input type="checkbox"${nb.scans.has(x.id)?' checked':''} onchange="nbTogScan('${x.id}',this.checked)">${x.img?`<img class="scl-img" src="${x.img}" alt="">`:'<span class="scl-img"></span>'}<span class="scl-t"><span><b>${esc(x.addr.split(',')[0])}</b>${x.name?` · ${esc(x.name)}`:''}</span><i>${esc(x.market)} · ${esc(x.client)} · ${esc(x.job)} · ${x.tasks} tasks · Approved ${x.date}</i></span>${x.total!=null?`<span class="scl-amt" title="Total scoped">${fmt(x.total).replace(/\.00$/,'')}</span>`:'<span></span>'}</label>${cpBtn('s:'+x.id,x.addr.split(',')[0])}</div>`).join('') : `<span class="fld-note" style="padding:10px 12px">${q?'No scopes match “'+esc(q)+'”.':'No approved scopes yet.'}</span>`;
   const n=nb.scans.size;
   document.getElementById('nbScansNote').textContent = n>1 ? `Kai collects each task’s price across these ${n} jobs. Where they differ, you pick in Review, most recent first.` : '';
 }
-function nbCloneNote(){ const v=document.getElementById('nbClone').value||'';
-  document.getElementById('nbCloneNote').textContent = v.startsWith('tpl:') ? 'Its items, tasks, groups, trades and Departments carry over. You set prices in the book.' : 'Rates, setup, roles, products and contractors by trade carry over. Change what’s different in this market.'; }
+/* Price books and templates to copy from: pick any number, each with its own "what to copy". The order they're picked in is the order they win. */
+const cloneOf=v=>{ if(v.startsWith('tpl:')){ const t=TEMPLATES.find(x=>'tpl:'+x.id===v); return t&&{v,tpl:t,nm:`${t.name} template`}; } const b=BOOKS.find(x=>x.id===v)||SAMPLE_BOOKS.find(x=>x.id===v); return b&&{v,book:b,nm:`${b.market} · ${title(b)}`}; };
+const cloneList=()=>[...nb.clones].map(cloneOf).filter(Boolean);
+function drawClones(){
+  const bk=[...BOOKS.filter(b=>!isMatching(b)&&b.id!=='kai-base'), ...(nb.samples?SAMPLE_BOOKS:[])];
+  const row=(v,sub)=>{ const c=cloneOf(v); return `<div class="scl-r"><label><input type="checkbox"${nb.clones.has(v)?' checked':''} data-v="${esc(v)}" onchange="nbTogClone(this.dataset.v,this.checked)"><span class="scl-t"><span><b>${esc(c.nm)}</b></span><i>${esc(sub)}</i></span></label>${cpBtn('b:'+v,c.nm)}</div>`; };
+  const L=document.getElementById('nbClones'), top=L.scrollTop;
+  L.innerHTML=(bk.length?`<h5>Price books</h5>${bk.map(b=>row(b.id,[version(b),b.client&&!title(b).includes(b.client)?b.client:'',b.multi?'Multifamily':'',`Edited ${b.edited.replace(/, \d{4}$/,'')}`].filter(Boolean).join(' · '))).join('')}<h5>Templates</h5>`:'')
+    +TEMPLATES.map(t=>row('tpl:'+t.id,`${t.use} · No prices`)).join('');
+  L.scrollTop=top;
+  document.getElementById('nbDemoBooks').hidden=!SAMPLE_BOOKS.length||!!nb.samples;
+  nbCloneNote(); }
+function nbTogClone(v,on){ on?nb.clones.add(v):nb.clones.delete(v); drawClones(); const i=document.querySelector(`#nbClones [data-v="${v}"]`); if(i) i.focus({preventScroll:true}); nbValidate(); }
+function nbCloneNote(){ const c=cloneList(), bs=c.filter(x=>x.book);
+  const n=k=>c.filter(x=>cpSet('b:'+x.v).has(k)&&(x.book||k==='trades'||k==='depts')).length, clash=COPY.filter(k=>k[0]!=='prefs'&&n(k[0])>1).map(k=>k[0]), lab=clash.includes('labor');
+  const first=k=>c.find(x=>cpSet('b:'+x.v).has(k)).nm, win=clash.filter(k=>k!=='labor');
+  document.getElementById('nbCloneNote').textContent = c.length>1 ? (!clash.length ? 'Each one brings something different, so nothing overlaps.'
+      : [lab?'Where labor prices differ most, you pick in Review.':'', win.length||lab?`${lab?'For anything else, the':'Where they overlap, the'} one you picked first wins${new Set(clash.map(first)).size===1?`: ${first(clash[0])}`:''}.`:''].filter(Boolean).join(' '))
+    : c.length&&!bs.length ? 'Its items, tasks and groups always carry over. You set prices in the book.' : 'What you leave out starts blank, or with your template’s defaults.'; }
+/* Combine the picked books. Each gives only what was ticked for it; the first one with an answer wins, the rest fill the gaps. */
+function mergeClones(cl,market){
+  const cpy=x=>JSON.parse(JSON.stringify(x)), src=cl.map(c=>{ const kinds=cpSet('b:'+c.v), full=kinds.size===cpKinds('b:'+c.v).length;
+    if(c.tpl){ const t=tplData(c.tpl.id); return {c,kinds,trades:cpy(t.trades),depts:cpy(t.depts)}; }
+    const sd=bookData(c.book), tp={...shopState(c.book).tp}, d=cpy({trades:sd.trades,depts:sd.depts,nouns:sd.nouns,tasks:sd.tasks,nonstd:sd.nonstd}); if(!full) applyCopy({cp:[...kinds],market},d);
+    return {c,kinds,...d,tp:kinds.has('products')?tp:{}}; });
+  const bs=src.filter(x=>x.c.book), out={trades:{},depts:{},nouns:{},tasks:{},nonstd:[]}, tp={}, gaps=[], base=tplData(tplDefault().id);
+  const T=src.filter(x=>x.kinds.has('trades')), P=src.filter(x=>x.kinds.has('depts'));
+  TRADES2.forEach(t=>{ const f=T[0]&&T[0].trades[t], w=T.find(x=>(x.trades[t].cos||[]).length); out.trades[t]={...(f||base.trades[t]), cos:w?[...w.trades[t].cos]:[]}; });
+  DEPTS.forEach(dp=>{ out.depts[dp]={...(P[0]?P[0].depts[dp]:base.depts[dp])}; });
+  NOUNS.forEach(n=>{ const g=P.find(x=>x.nouns&&x.nouns[n.i]&&x.nouns[n.i].gl); out.nouns[n.i]={...bs[0].nouns[n.i], gl:g?g.nouns[n.i].gl:null}; });
+  bs.forEach(x=>(x.nonstd||[]).forEach(y=>{ if(!out.nonstd.some(z=>JSON.stringify(z)===JSON.stringify(y))) out.nonstd.push(y); }));
+  TASKS.forEach(t=>{ const k=t.key, all=bs.map(x=>({x,a:x.tasks[k]})), an=all.filter(y=>y.a.answered), f=an[0]||all.find(y=>y.a.inBook)||all[0], a=cpy(f.a);
+    a.inBook=all.some(y=>y.a.inBook);
+    if(an.length){ const l=an.filter(y=>y.a.labor!=null), m=an.find(y=>y.a.product&&y.a.mat!=null)||an.find(y=>y.a.mat!=null), w=an.find(y=>y.a.allowance!=null);
+      a.labor=l.length?l[0].a.labor:null; a.mat=m?m.a.mat:null; a.product=!!(m&&m.a.product);
+      ['pick','pickI'].forEach(q=>{ delete a[q]; if(m&&m.a[q]!=null) a[q]=m.a[q]; }); if(!w) delete a.allowance; else a.allowance=w.a.allowance;
+      if(m!==f||l[0]!==f) delete a.lines;
+      a.missing=a.labor==null&&an.some(y=>y.a.missing==='labor')?'labor':a.mat==null&&an.some(y=>y.a.missing==='allowance')?'allowance':null;
+      if(m&&m.x.tp[k]!=null) tp[k]=m.x.tp[k];
+      if(l.length>1){ const ps=l.map(y=>y.a.labor), lo=Math.min(...ps), hi=Math.max(...ps); if(lo>0&&hi/lo>=1.05) gaps.push({key:k,r:hi/lo,opts:l.map(y=>({lbl:y.x.c.nm,note:version(y.x.c.book),price:y.a.labor}))}); } }
+    out.tasks[k]=a; });
+  gaps.sort((x,y)=>y.r-x.r);
+  return {d:out, tp, cf:gaps.slice(0,5).map((g,i)=>({id:'f'+i,key:g.key,multi:false,opts:g.opts,res:null}))}; }
 function nbTogScan(id,on){ on?nb.scans.add(id):nb.scans.delete(id); nb.scansTouched=true; drawScans(); drawCopy(); nbValidate(); }
 /* Sample files. From the scopes panel, also fill an open price book upload so the demo keeps its cost book. */
 function demoFiles(set='scope'){
@@ -59521,6 +59643,7 @@ function drawFiles(){
     document.getElementById(id).innerHTML=(nb.fs?nb.fs[set]:[]).map((f,i)=>`<div class="file">
     <svg viewBox="0 0 16 16"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg>
     <span class="file-nm">${esc(f.name)}<i>${fmtSize(f.size)}</i></span>
+    ${cpBtn('f:'+f.name,f.name)}
     <button class="file-x" type="button" aria-label="Remove ${esc(f.name)}" onclick="nb.fs.${set}.splice(${i},1);nbDerive();drawFiles();nbValidate()">${XS}</button>
   </div>`).join('');
   });
@@ -59555,32 +59678,35 @@ function syncOpts(){
   document.querySelectorAll('.via-seg').forEach(g=>g.querySelectorAll('button').forEach(b=>{ const on=nb.via[g.dataset.via]===b.dataset.v; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); }));
   document.querySelectorAll('.via-p').forEach(p=>{ const [k,v]=p.dataset.vp.split('-'); p.hidden = nb.via[k]!==v; });
   document.querySelectorAll('#nbProp button').forEach(b=>b.classList.toggle('on',b.dataset.p===nb.prop));
+  uSync();
 }
 document.getElementById('nbFrom').addEventListener('click',e=>{ const o=e.target.closest('.opt'); if(!o) return; const k=o.dataset.s;
   nb.ui = {[k]:true};   /* one source for now: no combining */
   nbDerive(); syncOpts(); nbValidate(); });
 document.querySelectorAll('.via-seg').forEach(g=>g.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
   nb.via[g.dataset.via]=b.dataset.v; nbDerive(); syncOpts(); nbValidate(); }));
-document.getElementById('nbProp').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; nb.prop=b.dataset.p; syncOpts(); suggestTpl(); });
+document.getElementById('nbProp').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; nb.prop=b.dataset.p; syncOpts(); suggestTpl(); nbValidate(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && document.body.classList.contains('dw-open')) closeNew(); });
 /* ── Create a price book, one question at a time ──
    The drawer's own fields are moved into full-page steps, so validation,
    the files/scopes/clone panels and createBook() all keep working as they were. */
 const WZ={i:0, all:[
-  {id:'have',  lbl:'Your prices', q:'What should Kai build your price book from?', h:'Pick one to start from.'},
-  {id:'found', lbl:'Market & job type', q:'Here’s what Kai found', h:'Check it, and change anything Kai got wrong.'},
+  {id:'have',  lbl:'Starting point', q:'Choose a starting point', h:'Kai builds your price book from what you pick here.'},
+  {id:'found', lbl:'Market, client & job type', q:'Check the market, client & job type', h:'Kai filled these in from your starting point. Change anything that’s wrong.'},
   {id:'match', lbl:'Matches', q:'Check the matches', h:''}
 ]};
 /* Matching is reviewed in the book itself, as rows in its table, not as a wizard step. */
 Object.defineProperty(WZ,'steps',{get(){ return WZ.all.slice(0,2); }});
 /* What Kai reads from the sources: a market and a job type when it can find them. */
 const DEMO_FILES=['Estimates_2025.xlsx','Cost book 2025.xlsx','Past_jobs_Q3.pdf'];
-const wzSig=()=>[...nb.srcs].sort().join()+'|'+nb.files.map(f=>f.name).join()+'|'+[...nb.scans].join()+'|'+(nb.srcs.has('clone')?document.getElementById('nbClone').value:'');
+const wzSig=()=>[...nb.srcs].sort().join()+'|'+nb.files.map(f=>f.name).join()+'|'+[...nb.scans].join()+'|'+(nb.srcs.has('clone')?[...nb.clones].join():'');
 const wzReads=()=>nb.srcs.has('files')||nb.srcs.has('scan');
 function wzJobFrom(n){ n=n.toLowerCase(); return /make.?ready/.test(n)?'Make-ready':/unit.?turn/.test(n)?'Unit Turn':/turn/.test(n)?'Turn':/reno/.test(n)?'Renovation':/acq/.test(n)?'Acquisition':''; }
 function wzInfer(){
   const g=id=>document.getElementById(id), S=nb.srcs, f={mkt:null, job:null};
-  nb.zips=[]; g('nmName').value=''; g('nmSt').value=''; g('nbJob').value=''; if(!nb.nameTouched) g('nbName').value='';
+  nb.zips=[]; g('nmName').value=''; g('nmSt').value=''; g('nbJob').value=''; g('nbClient').value=''; if(!nb.nameTouched) g('nbName').value='';
+  const cs=S.has('scan')?[...new Set(SCANS.filter(x=>nb.scans.has(x.id)).map(x=>x.client).filter(Boolean))]:[];   /* only fill the client when every scope agrees */
+  if(cs.length===1) g('nbClient').value=cs[0];
   const sc=S.has('scan')&&SCANS.find(x=>nb.scans.has(x.id));
   if(sc){ g('nmName').value=sc.market; g('nmSt').value=sc.st; nb.zips=[sc.zip]; g('nbJob').value=sc.job; f.mkt=f.job=sc.addr.split(',')[0]; }
   if(S.has('files') && nb.files.length && !f.mkt){
@@ -59588,11 +59714,17 @@ function wzInfer(){
     const hit=names.map(n=>[n,Object.keys(CITY_GEO).find(c=>n.toLowerCase().replace(/[_-]/g,' ').includes(c))]).find(x=>x[1]);
     const city=hit?hit[1]:demo?'atlanta':null;
     if(city){ const gg=CITY_GEO[city]; g('nmName').value=city.replace(/\b\w/g,c=>c.toUpperCase()); g('nmSt').value=gg[0]; nb.zips=gg[1].slice(); f.mkt=hit?hit[0]:names[0]; }
+    if(demo) g('nbClient').value='Harbor Homes';
     const jh=names.map(n=>[n,wzJobFrom(n)]).find(x=>x[1]), job=jh?jh[1]:demo?'Turn':'';
     if(job){ g('nbJob').value=job; f.job=jh?jh[0]:names[0]; }
   }
-  if(S.has('clone')&&!f.job){ const v=g('nbClone').value, b=BOOKS.find(x=>x.id===v), tp=v.startsWith('tpl:')&&TEMPLATES.find(t=>'tpl:'+t.id===v), tj=tp&&(tp.use.match(/^Job type · (.+)$/)||[])[1];
-    if(b){ g('nbJob').value=b.job; f.job='the book you’re copying'; } else if(tj){ g('nbJob').value=tj; f.job='the template'; } }
+  let cn=cs, cw='scopes';
+  if(S.has('clone')){ const cl=cloneList(), bs=cl.map(x=>x.book).filter(Boolean), jobs=[...new Set(bs.map(x=>x.job))], one=cl.length===1&&cl[0].tpl;
+    if(bs.length){ if(jobs.length===1){ g('nbJob').value=jobs[0]; f.job='the books you’re copying'; }   /* only fill what every book agrees on */
+      cn=[...new Set(bs.map(x=>x.client).filter(Boolean))]; cw='price books'; if(cn.length===1&&bs.every(x=>x.client)) g('nbClient').value=cn[0];
+      nb.prop=bs.some(x=>x.multi)?'mf':'sf'; nb.units=[]; bs.flatMap(x=>x.units||[]).forEach(u=>{ if(!nb.units.some(y=>uSame(y,u))) nb.units.push({...u}); }); syncOpts(); }
+    else if(one){ const tj=(one.use.match(/^Job type · (.+)$/)||[])[1]; if(tj){ g('nbJob').value=tj; f.job='the template'; } } }
+  g('nbClientNote').textContent=cn.length>1?`Your ${cw} are for ${cn.length} clients: ${cn.join(' and ')}. Choose one, or leave it blank to cover them all.`:'Optional. Leave it blank if this book isn’t for one client.';
   nb.found=f; nb.sig=wzSig(); drawZips(); nbScopesFor(); nbAutoName(); nbValidate();
 }
 function wzRead(){
@@ -59602,8 +59734,8 @@ function wzRead(){
 }
 function wzOk(i){
   const g=id=>document.getElementById(id), S=nb.srcs;
-  if(i===0) return !!S.size && !nbNoFiles() && !(S.has('scan')&&!nb.scans.size);
-  if(i===1) return !nb.reading && !!(nb.zips.length && g('nmSt').value && g('nbJob').value && g('nbName').value.trim() && g('nbWarn').hidden);
+  if(i===0) return !!S.size && !nbNoFiles() && !(S.has('scan')&&!nb.scans.size) && !(S.has('clone')&&!nb.clones.size) && !cpGap();
+  if(i===1) return !nb.reading && !!(nb.zips.length && g('nmSt').value && g('nbJob').value && g('nbName').value.trim() && g('nbWarn').hidden && (nb.prop!=='mf'||nb.units.length));
   return true;
 }
 function wzNeed(i){
@@ -59612,8 +59744,10 @@ function wzNeed(i){
     const u=nb.ui, v=nb.via, f=nb.fs;
     if(u.scopes&&v.scopes==='file'&&!f.scope.length) return 'Add at least one past scope file';
     if(u.book&&v.book==='file'&&!f.book.length) return 'Add your price or cost book file';
+    if(S.has('clone')&&!nb.clones.size) return 'Pick at least one price book or template';
+    if(cpKeys().length&&cpGap()) return 'Choose something to copy from each source';
     return 'Pick at least one past scope'; }
-  if(i===1) return nb.reading?'':!nb.zips.length?'Add a zip code to continue':!g('nmSt').value?'Choose its state to continue':!g('nbJob').value?'Choose a job type to continue':!g('nbName').value.trim()?'Name it to continue':'Rename it to continue';
+  if(i===1) return nb.reading?'':!nb.zips.length?'Add a zip code to continue':!g('nmSt').value?'Choose its state to continue':!g('nbJob').value?'Choose a job type to continue':nb.prop==='mf'&&!nb.units.length?'Choose at least one unit type':!g('nbName').value.trim()?'Name it to continue':'Rename it to continue';
   return '';
 }
 function wzBuild(){
@@ -59648,10 +59782,12 @@ function wzBuild(){
   const rd=document.createElement('div'); rd.className='wz-read'; rd.id='wzRead'; rd.innerHTML='<span class="wz-read-t" id="wzReadT">Kai is reading…</span><span class="wz-read-bar"><i></i></span>';
   const mk=document.createElement('div'); mk.className='wz-grp'; mk.id='wzMkt'; mk.innerHTML='<div class="wz-grp-h"><span class="wz-grp-t">Market</span></div>';
   const jb=document.createElement('div'); jb.className='wz-grp'; jb.id='wzJob'; jb.innerHTML='<div class="wz-grp-h"><span class="wz-grp-t">Job type</span></div>';
-  const nm=document.createElement('div'); nm.className='wz-grp'; nm.id='wzName'; nm.innerHTML='<div class="wz-grp-h"><span class="wz-grp-t">Name</span></div>';
-  put(1, rd, mk, jb, nm);
+  const nm=document.createElement('div'); nm.className='wz-grp'; nm.id='wzName'; nm.innerHTML='<div class="wz-grp-h"><span class="wz-grp-t">Price book name</span></div>';
+  const cl=document.createElement('div'); cl.className='wz-grp'; cl.id='wzClient'; cl.innerHTML='<div class="wz-grp-h"><span class="wz-grp-t">Client</span></div>';
+  put(1, rd, mk, cl, jb, nm);
+  cl.append(fld('nbClient')); fld('nbClient').querySelector('.fld-l').hidden=true;
   mk.append(g('nmZipRow'), g('nmName').closest('.fld-row'));
-  jb.append(fld('nbJob'), fld('nbProp'));
+  { const pr=document.createElement('div'); pr.className='fld-row'; pr.append(fld('nbProp'), g('nbUnitsF')); jb.append(fld('nbJob'), pr); }
   { const sel=g('nbJob'), r=document.createElement('div'); r.className='wz-radio'; r.id='nbJobR'; r.setAttribute('role','radiogroup'); r.setAttribute('aria-label','Job type');
     r.innerHTML=[...sel.options].filter(o=>o.value).map(o=>`<label class="wz-ro"><input type="radio" name="nbJobR" value="${esc(o.value)}"><span>${esc(o.text)}</span></label>`).join('');
     r.addEventListener('change',e=>{ sel.value=e.target.value; sel.dispatchEvent(new Event('change')); });
@@ -59660,7 +59796,7 @@ function wzBuild(){
   /* 3 · The matches. */
   const mt=document.createElement('div'); mt.id='wzMatch'; put(2, mt);
   g('wzNext').after(g('nbGo'));
-  g('wzMain').addEventListener('keydown',e=>{ if(e.key==='Enter' && e.target.matches('input:not(#nmZip)')){ e.preventDefault(); wzNext(); } });
+  g('wzMain').addEventListener('keydown',e=>{ if(e.key==='Enter' && e.target.matches('input:not(#nmZip):not(#nbClient)')){ e.preventDefault(); wzNext(); } });
 }
 /* The match results for the files, before the book exists. Same data the book's Review tab uses. */
 function wzMatchData(){
@@ -59692,10 +59828,10 @@ function wzSync(){
     return `<button type="button" class="wz-pi${k===i?' is-on':k<i||(reach&&k<=WZ.max)?' is-done':''}" ${k!==i&&reach&&k<=WZ.max?`onclick="wzGo(${k})"`:'disabled'}><i></i><span>${st.lbl}</span></button>`; }).join('');
   /* Step 2 reads like a confirmation when Kai found things, and like a question when it had nothing to read. */
   const read=wzReads(), any=!!(F.mkt||F.job);
-  g('wzQ1').textContent = nb.reading ? 'Reading what you gave Kai' : read&&any ? 'Here’s what Kai found' : read ? 'Kai couldn’t find a market or job type' : 'Which market and job type is it for?';
-  g('wzH1').textContent = nb.reading ? '' : read&&any ? 'Check it, and change anything Kai got wrong.' : read ? 'Add them below. Each price book covers one market and one job type.' : 'Prices and contractors vary by market and job type, so each price book covers one of each.';
+  g('wzQ1').textContent = nb.reading ? 'Finding the market, client & job type' : read&&any ? 'Check the market, client & job type' : 'Add the market, client & job type';
+  g('wzH1').textContent = nb.reading ? '' : read&&any ? 'Kai filled these in from your starting point. Change anything that’s wrong.' : read ? 'Kai couldn’t find them in your starting point. Each price book covers one market and one job type, and can be for one client.' : 'Prices and contractors vary by market and job type, so each price book covers one of each. It can also be for one client.';
   g('wzH1').hidden=!g('wzH1').textContent;
-  g('wzRead').hidden=!nb.reading; ['wzMkt','wzJob','wzName'].forEach(id=>g(id).hidden=!!nb.reading);
+  g('wzRead').hidden=!nb.reading; ['wzMkt','wzClient','wzJob','wzName'].forEach(id=>g(id).hidden=!!nb.reading);
   g('wzBack').style.visibility=i?'visible':'hidden';
   g('wzNext').hidden=last; g('wzNext').disabled=!ok; g('nbGo').hidden=!last; g('nbGo').disabled=!ok||!wzOk(1)||!nb.formOk;
   g('nbGo').textContent = 'Create price book';
@@ -59729,7 +59865,7 @@ function wzNext(){ if(!wzOk(WZ.i)) return; WZ.i===WZ.steps.length-1 ? wzMaking()
 /* A short "making your price book" screen between Create and the new book. */
 function wzMaking(){
   if(document.getElementById('wzBuild')) return;
-  const S=nb.srcs, src = S.has('scan') ? `${nb.scans.size} past ${nb.scans.size===1?'scope':'scopes'}` : S.has('files') ? (nb.files.length===1?nb.files[0].name:`${nb.files.length} files`) : S.has('clone') ? 'the book you picked' : 'Kai’s tasks';
+  const S=nb.srcs, src = S.has('scan') ? `${nb.scans.size} past ${nb.scans.size===1?'scope':'scopes'}` : S.has('files') ? (nb.files.length===1?nb.files[0].name:`${nb.files.length} files`) : S.has('clone') ? (cloneList().length===1?cloneList()[0].nm:`${cloneList().length} price books and templates`) : 'Kai’s tasks';
   const name=(document.getElementById('nbName')||{}).value||'your price book';
   const steps=[`Reading ${src}`, 'Matching lines to Kai’s tasks', 'Setting trade defaults and contractors', 'Finding what needs you'];
   const o=document.createElement('div'); o.id='wzBuild'; o.className='wzb'; o.setAttribute('role','status');
@@ -59741,7 +59877,7 @@ function wzMaking(){
 }
 /* The book exists now, as a draft: say so loudly, then hand over to the review. */
 function wzbDone(o){ const b=BOOKS.find(x=>x.id===L.book); if(!b||b.status!=='draft'){ o.classList.add('is-out'); setTimeout(()=>o.remove(),250); return; }
-  const left=taskLeft(b), pl=prodLeft(b), c=b.chk||{trades:[0,0]}, noCo=c.trades[1]-c.trades[0], jobs=`${esc(b.label||b.job)} jobs${b.market&&b.market!=='No market yet'?' in '+esc(b.market):''}`;
+  const left=taskLeft(b), pl=prodLeft(b), c=b.chk||{trades:[0,0]}, noCo=c.trades[1]-c.trades[0], jobs=`${esc(jobLbl(b))} jobs${b.market&&b.market!=='No market yet'?' in '+esc(b.market):''}`;
   o.setAttribute('role','dialog'); o.setAttribute('aria-label','Price book created');
   o.innerHTML=`<div class="wzb-c wzb-done"><span class="wzb-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
     <span class="wzb-eb">Draft created · ${esc(b.draft||'v1')}</span>
@@ -59751,7 +59887,7 @@ function wzbDone(o){ const b=BOOKS.find(x=>x.id===L.book); if(!b||b.status!=='dr
       <div class="wzb-st"><i>01</i><b>Trades</b><span>${noCo?`Who does each trade. ${noCo} ${noCo===1?'has':'have'} no contractor yet.`:'Who does each trade, and how it’s priced.'}</span></div>
       <div class="wzb-st"><i>02</i><b>Departments</b><span>The GL code for each Department.</span></div>
       <div class="wzb-st"><i>03</i><b>Tasks${left?`<em>${left}</em>`:''}</b><span>${left?`Things Kai wasn’t sure about. Decide them before publishing.`:'Nothing. Kai was sure about everything.'}</span></div>
-      <div class="wzb-st"><i>04</i><b>Shop${pl?`<em>${pl}</em>`:''}</b><span>${pl?'Products Kai wasn’t sure about. Choose one for each.':'Nothing to choose. You can browse the default products.'}</span></div>
+      <div class="wzb-st"><i>04</i><b>Products${pl?`<em>${pl}</em>`:''}</b><span>${pl?'Products Kai wasn’t sure about. Choose one for each.':'Nothing to choose. You can browse the default products.'}</span></div>
       <div class="wzb-st"><i>05</i><b>Overview</b><span>A last look, then publish it for ${jobs}.</span></div></div>
     <div class="wzb-acts"><button type="button" class="wzb-go" id="wzbGo">Start review <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
       <button type="button" class="wzb-later" id="wzbLater">Review later</button></div></div>`;
@@ -59780,22 +59916,26 @@ function createBook(){
   const isNewMkt=!!nbCity() && !marketsAll().some(x=>x.toLowerCase()===m.toLowerCase());
   const id=nb.id||('nb-'+Date.now()), today='Nov 22, 2026', T=TEMPLATE_TASKS;
   const tplId=tplDefault().id, sup=SUPPLIERS.map(x=>x[0]).filter(n=>nb.sup.has(n)).join(', ');
-  const base={ id, tpl:tplId, market:m, job, label: label!==job?label:null, open:0, closed:0, edited:today, by:'Q. Hoang', clonedTo:[], clonedFrom:null, multi:nb.prop==='mf', live:null, draft:null };
-  const cv=document.getElementById('nbClone').value||'', fromTpl=nb.srcs.has('clone')&&cv.startsWith('tpl:')?TEMPLATES.find(t=>'tpl:'+t.id===cv):null;
+  const base={ id, tpl:tplId, market:m, job, label: label!==job?label:null, open:0, closed:0, edited:today, by:'Q. Hoang', clonedTo:[], clonedFrom:null, multi:nb.prop==='mf', live:null, draft:null, client:nbClient()||null, units:nb.prop==='mf'?nb.units.map(u=>({...u})):null };
+  const cl=nb.srcs.has('clone')?cloneList():[], cb=cl.filter(x=>x.book).map(x=>x.book), tpls=cl.filter(x=>x.tpl).map(x=>x.tpl), fromTpl=tpls[0]||null;
   if(fromTpl) base.tpl=fromTpl.id;
-  let b; const S=nb.srcs, scs=SCANS.filter(x=>nb.scans.has(x.id)), src=S.has('clone')&&!fromTpl?BOOKS.find(x=>x.id===cv):null;
+  let b; const S=nb.srcs, scs=SCANS.filter(x=>nb.scans.has(x.id)), src=cb[0]||null;
   if(S.has('tpl')){
     b={...base, status:'draft', draft:'v1', sup, from:`Scratch`, chk:{trades:[0,14,'No contractors assigned yet'], pricing:[0,T], durations:[0,T], shop:T}};
   } else {
     const parts=[], mix=[];
-    if(src){ parts.push(`Cloned from ${src.market} · ${title(src)} ${src.live||src.draft}`); mix.push({lbl:`${src.market} · ${title(src)}`, note:'Cloned book'}); }
-    if(fromTpl){ parts.push(`Your ${fromTpl.name} template`); mix.push({lbl:`${fromTpl.name} template`, note:'Template'}); }
-    if(S.has('scan')&&scs.length){ parts.push(scs.length>1?`${scs.length} past scopes (${scs.map(x=>x.addr.split(',')[0]).join(', ')})`:`Your scope at ${scs[0].addr.split(',')[0]}`); scs.forEach(x=>mix.push({lbl:x.addr.split(',')[0], note:'Approved '+x.date})); }
+    if(src){ parts.push(`Cloned from ${cb.map(x=>`${x.market} · ${title(x)} ${x.live||x.draft}`).join(', ')}`); cb.forEach(x=>mix.push({lbl:`${x.market} · ${title(x)}`, note:'Cloned book'})); }
+    tpls.forEach(t=>{ parts.push(`Your ${t.name} template`); mix.push({lbl:`${t.name} template`, note:'Template', labor:false}); });
+    if(S.has('scan')&&scs.length){ parts.push(scs.length>1?`${scs.length} past scopes (${scs.map(x=>x.addr.split(',')[0]).join(', ')})`:`Your scope at ${scs[0].addr.split(',')[0]}`); scs.forEach(x=>mix.push({lbl:x.addr.split(',')[0], note:'Approved '+x.date, labor:cpSet('s:'+x.id).has('labor')})); }
     if(S.has('files')){ parts.push(`Partner files (${nb.files.map(f=>f.name).join(', ')})`); mix.push({lbl:'Your files', note:nb.files.length+' files'}); }
     const n=Math.min(T, scs.reduce((a,x)=>a+x.tasks,0));
     const chk = src ? JSON.parse(JSON.stringify(src.chk)) : fromTpl&&!scs.length&&!S.has('files') ? {trades:[0,14,'No contractors assigned yet'], pricing:[0,T], durations:[0,T], shop:T} : scs.length ? {trades:[8,14,'6 trades have no contractor'], pricing:[n,T], durations:[n,T], shop:T-n} : undefined;
     b={...base, status:'draft', draft:'v1', sup, from:parts.join(' + '), chk, mix:{srcs:mix, scopes:scs.length>1&&mix.length===scs.length}};
-    if(src){ b.clonedFrom=`${src.market} · ${title(src)}`; const tag=m+' · '+(base.label||job); if(!src.clonedTo.includes(tag)) src.clonedTo.push(tag); }
+    if(src){ b.clonedFrom=cb.length>1?`${cb.length} price books`:`${src.market} · ${title(src)}`; b.clonedN=cb.length; const tag=m+' · '+(base.label||job); cb.forEach(x=>{ if(!x.clonedTo.includes(tag)) x.clonedTo.push(tag); }); }
+    /* Keep only what the sources were asked to bring. A kind stays if any source brings it. */
+    { const keys=cpKeys(), all=[...new Set(keys.flatMap(k=>cpKinds(k).map(c=>c[0])))], got=[...new Set(keys.flatMap(k=>[...cpSet(k)]))];
+      if(got.length<all.length){ b.cp=got; b.from+=` · without ${COPY.filter(c=>all.includes(c[0])&&!got.includes(c[0])).map(c=>c[1].toLowerCase()).join(', ')}`; } }
+    if(src){ const mg=mergeClones(cl,m); b.copyTp=mg.tp; b.copyOf=JSON.stringify(mg.d); b.cf=mg.cf; }
     if(S.has('files')){ b.match={ok:0,review:0,none:0}; b.files=nb.files.map(f=>({name:f.name, kind:f.kind})); }
   }
   if(nb.kaiEdit){ const ki=BOOKS.findIndex(x=>x.id==='kai-base'); if(ki>=0) BOOKS.splice(ki,1); b.from=S.has('tpl')?'Kai’s tasks · no prices yet':fromTpl?b.from:'Kai’s tasks + '+b.from; nb.kaiEdit=false; }
@@ -59809,7 +59949,8 @@ function createBook(){
   render();
   const el=document.querySelector('.shelf-mkt[data-mkt="'+m.replace(/"/g,'')+'"]');
   if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); el.classList.add('is-flash'); setTimeout(()=>el.classList.remove('is-flash'),1600); }
-  if(!isMatching(b)){ const scs=SCANS.filter(x=>nb.scans.has(x.id)), ms=(b.mix&&b.mix.srcs.length)||0; b.dec=makeDec(b, nb.srcs.has('scan')?'scope':nb.srcs.has('clone')&&!fromTpl?'clone':'kai', ms>1?(b.mix.scopes?`${scs.length} past scopes`:'your sources'):nb.srcs.has('scan')&&scs[0]?scs[0].addr.split(',')[0]:nb.srcs.has('clone')?b.clonedFrom:''); rvStart(b.id); toast(`${isNewMkt?m+' added to Markets. ':''}${name} created. ${decItems(b.dec).length} decisions need you.`); return; }
+  if(!isMatching(b)&&(b.cp||b.copyOf)) syncChk(b);
+  if(!isMatching(b)){ const scs=SCANS.filter(x=>nb.scans.has(x.id)), ms=(b.mix&&b.mix.srcs.length)||0; b.dec=makeDec(b, nb.srcs.has('scan')?'scope':cb.length?'clone':'kai', ms>1?(b.mix.scopes?`${scs.length} past scopes`:'your sources'):nb.srcs.has('scan')&&scs[0]?scs[0].addr.split(',')[0]:nb.srcs.has('clone')?b.clonedFrom:''); rvStart(b.id); toast(`${isNewMkt?m+' added to Markets. ':''}${name} created. ${decItems(b.dec).length} decisions need you.`); return; }
   if(isMatching(b)){ revData(b); toDecide(b); const later=nb.later; nb.later=false; const nLook=revData(b).lines.filter(l=>!l.res).length; L.pr.show='all'; if(later) openBook(b.id,'overview'); else rvStart(b.id); toast(`${isNewMkt?m+' added to Markets. ':''}${name} created.${nLook?` ${nLook} lines from your files need a look.`:''}`); return; }
   toast(`${isNewMkt?m+' added to Markets. ':''}${name} created`);
 }
@@ -59932,6 +60073,27 @@ const TRADE_DEF = {
  Drywall:['Fixed',false,null,'Org','Contractor','Contractor',2], Carpentry:['Fixed',false,null,'Org','Org','Contractor',1],
  Landscaping:['Fixed',false,null,'Org','Contractor','Contractor',1], Cleaning:['Fixed',false,null,'Org','Contractor','Contractor',1],
 };
+/* Project phases, in build order. Starting proposal (Dec 22 sync): the final list is Tov's and Chad's to define.
+   Order follows NAHB's outline of major construction phases; day counts sit inside published rehab ranges. */
+const PHASES=['Demo & prep','Rough-in & exterior','Drywall & paint','Cabinets & floors','Fixtures & trim','Clean & punch list'];
+/* Each trade's own phases: name, project phase (1 to 6), typical duration on one house. */
+const TRADE_PH={
+ 'Demo & Clean-out':[['Demo & haul-off',1,'2d'],['Final haul-off',6,'4h']],
+ Plumbing:[['Rough-in',2,'2d'],['Finish',5,'1d']],
+ Electrical:[['Rough-in',2,'2d'],['Finish',5,'1d']],
+ HVAC:[['Rough-in',2,'3d'],['Finish & start-up',5,'1d']],
+ Paint:[['Prep & prime',3,'1d'],['Walls & ceilings',3,'2d'],['Trim & touch-up',5,'1d']],
+ Flooring:[['Subfloor prep',4,'1d'],['Install',4,'3d']],
+ Cabinetry:[['Install',4,'2d'],['Hardware & adjust',5,'4h']],
+ Countertops:[['Template',4,'1d'],['Fabrication (off site)',4,'8d'],['Install',4,'1d']],
+ Appliances:[['Set & connect',5,'4h']],
+ Roofing:[['Tear-off & dry-in',2,'1d'],['Roofing & flashing',2,'2d']],
+ Drywall:[['Hang',3,'1d'],['Tape & mud',3,'3d'],['Sand & texture',3,'1d']],
+ Carpentry:[['Rough & exterior',2,'3d'],['Doors & trim',5,'3d']],
+ Landscaping:[['Clear & grade',5,'4h'],['Plant & sod',6,'4h']],
+ Cleaning:[['Rough clean',3,'4h'],['Final clean',6,'1d'],['Touch-up clean',6,'2h']],
+};
+const phOf=(tr,t)=>tr.ph||(tr.ph=TRADE_PH[t].map(x=>({n:x[0],p:x[1],dur:x[2]})));
 const round2 = v => Math.round(v*100)/100;
 const fmt = v => v==null ? '—' : '$'+(v>=100 ? Math.round(v).toLocaleString() : v.toFixed(2).replace(/\.00$/,''));
 const LIB = {};   // book id → { trades:{}, tasks:{key:{...}} }
@@ -59963,6 +60125,21 @@ const NONSTD = { 'atl-turn':[
 let _rank=null;
 function TASK_RANK(){ if(_rank) return _rank; const seen={}, order=TASKS.map((t,i)=>{ const p=seen[t.n.trade]=(seen[t.n.trade]||0)+1; return {i,p,tr:TRADES2.indexOf(t.n.trade)}; });
   order.sort((a,b)=>a.p-b.p||a.tr-b.tr); _rank=[]; order.forEach((o,r)=>_rank[o.i]=r); return _rank; }
+/* A copied book starts from its source's own data, then drops what wasn't picked under "what to copy". */
+function applyCopy(b,d){
+  if(b.copyOf) Object.assign(d, JSON.parse(b.copyOf));
+  if(!b.cp) return d;
+  const has=k=>b.cp.includes(k), base=tplData(tplDefault().id);
+  TASKS.forEach(t=>{ const a=d.tasks[t.key]; if(!a.answered||t.verb==='Document') return; const al=isAllow(a.ov.setup||d.trades[t.n.trade].setup);
+    if(!has('products')){ a.product=false; delete a.pick; delete a.pickI; delete a.lines; }
+    if(!has('labor')) a.labor=null;
+    if(!has(al?'allow':'products')){ a.mat=null; a.allowance=null; }
+    if(a.labor==null&&!a.mat){ a.answered=false; a.missing=null; const r=kaiRec(t,b.market); a.labor=r.labor; a.mat=r.mat; delete a.lines; }
+    else if(a.labor==null||(al&&a.mat==null)){ a.missing=a.labor==null?'labor':'allowance'; delete a.lines; } });
+  if(!has('trades')) TRADES2.forEach(t=>{ d.trades[t]={...base.trades[t], cos:[]}; });
+  if(!has('depts')){ DEPTS.forEach(dp=>{ d.depts[dp]={...base.depts[dp]}; }); Object.values(d.nouns).forEach(n=>{ n.gl=null; }); }
+  return d;
+}
 function bookData(b){
   if(LIB[b.id]) return LIB[b.id];
   const gaps = TRADES2.filter(t=> b.chk && b.chk.trades[2] && (b.chk.trades[2].includes(t) || /No contractors/.test(b.chk.trades[2])));
@@ -59995,7 +60172,7 @@ function bookData(b){
     tasks[t.key]=o;
   });
   const nonstd=(NONSTD[b.id]||[]).map(x=>({...x}));
-  return (LIB[b.id]={trades, depts, nouns, tasks, nonstd});
+  return (LIB[b.id]=applyCopy(b,{trades, depts, nouns, tasks, nonstd}));
 }
 /* What applies to a task: its own answer, else its Department (product roles,
    GL) or its trade (setup, cost, performed by, duration). */
@@ -60016,7 +60193,7 @@ function eff(b, t){
 /* Document takes no price by Kai's rule, so that alone isn't the org setting it differently. */
 /* The fields set differently from their default, and what that default is. No default means nothing to differ from. */
 function ovDiff(t,a,tr,dp){ const out={}, nm=(k,v)=>k==='setup'&&v==='Budget'?'Allowance':k==='dur'?durFmt(v):v;
-  Object.keys(a.ov).forEach(k=>{ if(k==='setup'&&t.verb==='Document') return; if(k==='cost'&&!['Split','Blended'].includes(a.ov[k])) return;
+  Object.keys(a.ov).forEach(k=>{ if(k==='dur') return; /* a task's duration is its own; trades have phases */ if(k==='setup'&&t.verb==='Document') return; if(k==='cost'&&!['Split','Blended'].includes(a.ov[k])) return;
     const dept=false, def=nm(k,tr[k]); if(def==null||def===''||def===nm(k,a.ov[k])) return;
     out[k]=`${dept?t.n.dept:t.n.trade} default: ${k==='bidReq'?(def?'bid required':'bid not required'):def}`; });
   return out; }
@@ -60039,8 +60216,8 @@ const $ = id => document.getElementById(id);
 const XSV='<svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8"/></svg>';
 const LOCK='<svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>';
 
-/* Review before publishing: a new draft walks through Trades & Departments, then what Kai asked about, then the Overview. */
-const RV=[{k:'trades',by:'trade',lbl:'Trades'},{k:'trades',by:'dept',lbl:'Departments'},{k:'pricing',lbl:'Tasks'},{k:'shop',lbl:'Shop'},{k:'overview',lbl:'Overview'}];
+/* Review before publishing: a new draft walks through Trades, Departments, then what Kai asked about, then the Overview. */
+const RV=[{k:'trades',lbl:'Trades'},{k:'depts',lbl:'Departments'},{k:'pricing',lbl:'Tasks'},{k:'shop',lbl:'Products'},{k:'overview',lbl:'Overview'}];
 const RV_NEED=2, RV_SHOP=3, RV_LAST=4;
 const rvOn = b => !!(L.rv && b && L.rv.id===b.id && b.status==='draft');
 const rvLeft = b => b.dec&&!b.dec.done ? decOpen(b.dec) : 0;
@@ -60051,15 +60228,15 @@ const prodLeft = b => askProds(b).filter(x=>!prodSet(b,x)).length;
 const taskLeft = b => rvLeft(b) ? decOpen(b.dec)-b.dec.prods.filter(x=>x.res==null).length : 0;
 /* The step that has to be finished before step i opens. */
 const rvBlock = (b,i) => i>RV_NEED&&taskLeft(b) ? RV_NEED : i>RV_SHOP&&prodLeft(b) ? RV_SHOP : null;
-function rvStart(id){ const b=BOOKS.find(x=>x.id===id); if(!b) return; L.rv={id, i:0, max:0}; L.tr='trade'; openBook(id,'trades'); }
+function rvStart(id){ const b=BOOKS.find(x=>x.id===id); if(!b) return; L.rv={id, i:0, max:0}; openBook(id,'trades'); }
 function rvGo(i){ const b=BOOKS.find(x=>x.id===L.book); if(!rvOn(b)) return; i=Math.max(0,Math.min(RV.length-1,i)); { const w=rvBlock(b,i); if(w!=null) i=w; }
-  L.rv.i=i; L.rv.max=Math.max(L.rv.max,i); if(RV[i].by) L.tr=RV[i].by; if(i===RV_NEED) L.pr.show='need'; if(i===RV_SHOP) shopAskFirst(b); bookTab(RV[i].k,true); }
+  L.rv.i=i; L.rv.max=Math.max(L.rv.max,i); if(i===RV_NEED) L.pr.show='need'; if(i===RV_SHOP) shopAskFirst(b); bookTab(RV[i].k,true); }
 addEventListener('resize',()=>{ const f=document.getElementById('rvFt'), w=document.querySelector('.work'); if(f&&w) f.style.left=w.getBoundingClientRect().left+'px'; });
 function rvExit(done){ L.rv=null; rvSettle(BOOKS.find(x=>x.id===L.book)); showView(); renderBook(); if(done) toast('Review done. Publish the book when you’re ready.'); }
 function rvBar(b){ const i=L.rv.i;
   const sub=['Check who does each trade, who picks and buys, and how it’s priced','Check each Department’s GL code','Decide what Kai wasn’t sure about','Choose the products Kai wasn’t sure about','Take a last look, then publish'][i];
   return `<div class="rvw-bar"><span class="rvw-tag" title="Draft ${esc(b.draft||'v1')}: jobs can’t use it until you publish">Draft · ${esc(b.draft||'v1')}</span>
-      <div class="rvw-hd" title="Step ${i+1} of ${RV.length} · ${sub}"><b>Reviewing ${esc(b.market)} · ${esc(title(b))}</b></div><div class="wz-prog rvw-prog">${RV.map((st,k)=>{ const can=k!==i&&rvBlock(b,k)==null&&(k<=L.rv.max||k===i+1);
+      <div class="rvw-hd" title="Step ${i+1} of ${RV.length} · ${sub}"><b>${esc(b.market)} · ${esc(title(b))}</b></div><div class="wz-prog rvw-prog">${RV.map((st,k)=>{ const can=k!==i&&rvBlock(b,k)==null&&(k<=L.rv.max||k===i+1);
     return `<button type="button" class="wz-pi${k===i?' is-on':k<i||k<=L.rv.max?' is-done':''}" ${can?`onclick="rvGo(${k})"`:'disabled'}><i></i><span>${k+1} · ${st.lbl}</span></button>`; }).join('')}</div><button class="rvw-x" type="button" onclick="rvExit()">Exit review</button></div>`; }
 function rvFoot(b){ let f=document.getElementById('rvFt'); const on=L.view==='book'&&rvOn(b);
   if(!on){ if(f) f.remove(); return; }
@@ -60068,7 +60245,7 @@ function rvFoot(b){ let f=document.getElementById('rvFt'); const on=L.view==='bo
   const i=L.rv.i, left=i===RV_NEED?taskLeft(b):i===RV_SHOP?prodLeft(b):0, c=b.chk||{trades:[0,0]}, noCo=c.trades[1]-c.trades[0];
   const note=[ noCo?`Check each trade’s contractor. ${noCo} ${noCo===1?'trade has':'trades have'} none yet; you can add them later.`:'Every trade has a contractor.',
     'Check each Department’s GL code. Items can use their own in Pricing.',
-    left?`Decide the ${left} ${left===1?'thing':'things'} Kai asked about to continue.`:prodLeft(b)?'Every task is decided. Next, choose products in Shop.':'Everything Kai asked about is decided.',
+    left?`Decide the ${left} ${left===1?'thing':'things'} Kai asked about to continue.`:prodLeft(b)?'Every task is decided. Next, choose products.':'Everything Kai asked about is decided.',
     left?`Choose ${left} more ${left===1?'product':'products'} to continue.`:'Every product Kai asked about is chosen.',
     'Looks right? Publish it so new jobs can start from it.' ][i];
   f.innerHTML=`<div class="wz-ft-in"><span class="wz-need">${note}${left?` <button type="button" class="demo-fill" onclick="${i===RV_SHOP?'demoShop':'demoFill'}('${b.id}')" title="Demo only: answers everything with Kai’s picks">Fill in for demo</button>`:''}</span>
@@ -60094,8 +60271,8 @@ function showView(){
   $('bkCrumb').hidden = true;
   document.body.classList.toggle('is-lib', lib);
   $('workTabs').innerHTML = lib ? ''
-    : isMatching(b) ? tabsHtml([['review','Review'],['overview','Overview'],['trades','Trades & Departments','After review'],['pricing','Pricing','After review'],['shop','Shop','After review']], L.bookTab, 'bookTab')
-    : tabsHtml([['overview','Overview'],['trades','Trades & Departments'],['groups','Groups'],['pricing',taskLeft(b)?`Pricing <i class="wmode-n">${taskLeft(b)}</i>`:'Pricing'],['shop',rvLeft(b)&&prodLeft(b)?`Shop <i class="wmode-n">${prodLeft(b)}</i>`:'Shop']], L.bookTab==='decide'?'pricing':L.bookTab, 'bookTab');
+    : isMatching(b) ? tabsHtml([['review','Review'],['overview','Overview'],['trades','Trades','After review'],['depts','Departments','After review'],['pricing','Pricing','After review'],['shop','Shop','After review']], L.bookTab, 'bookTab')
+    : tabsHtml([['overview','Overview'],['trades','Trades'],['depts','Departments'],['groups','Groups'],['pricing',taskLeft(b)?`Pricing <i class="wmode-n">${taskLeft(b)}</i>`:'Pricing'],['shop',rvLeft(b)&&prodLeft(b)?`Shop <i class="wmode-n">${prodLeft(b)}</i>`:'Shop']], L.bookTab==='decide'?'pricing':L.bookTab, 'bookTab');
   if(!lib&&rvOn(b)) $('workTabs').innerHTML=rvBar(b);
   rvFoot(b);
   $('tbBack').hidden = true;
@@ -60119,7 +60296,7 @@ function showView(){
 }
 const nextV = v => 'v'+((parseInt((v||'v0').slice(1))||0)+1);
 function libTab(k){ L.libTab=k; if(k==='template'){ L.tpl.id=null; closeSide(); } showView(); if(k==='template') renderTemplate(); else render(); }
-function bookTab(k,fromRv){ { const bb=BOOKS.find(x=>x.id===L.book); if(!fromRv&&rvOn(bb)){ let j=RV.findIndex(x=>x.k===k); if(k==='trades'&&L.rv.i===1) j=1; if(j<0||rvBlock(bb,j)!=null) L.rv=null; else { L.rv.i=j; L.rv.max=Math.max(L.rv.max,j); if(RV[j].by) L.tr=RV[j].by; } } }
+function bookTab(k,fromRv){ { const bb=BOOKS.find(x=>x.id===L.book); if(!fromRv&&rvOn(bb)){ let j=RV.findIndex(x=>x.k===k); if(j<0||rvBlock(bb,j)!=null) L.rv=null; else { L.rv.i=j; L.rv.max=Math.max(L.rv.max,j); if(RV[j].by) L.tr=RV[j].by; } } }
   rvSettle(BOOKS.find(x=>x.id===L.book));
   if(SC.on||L.pr.sku) closeSide(); if(L.grp&&k!=='groups'){ L.grp=null; closeSide(); } const moved=L.bookTab!==k; L.bookTab=k; showView(); renderBook(); if(moved) document.querySelector('.work-body').scrollTop=0; }
 function openBook(id, tab){ if(SC.on) closeSide(); if(!tab||tab==='review'){ const bb=BOOKS.find(x=>x.id===id); if(bb&&isMatching(bb)){ if(bb.reading) tab='review'; else { toDecide(bb); tab='decide'; } } } L.fromTpl = L.view==='library' && L.libTab==='template' ? L.tpl.id : (L.view==='book' ? L.fromTpl : null); L.view='book'; L.book=id; L.bookTab=tab||'overview'; L.pr.key=null; showView(); renderBook(); }
@@ -60135,14 +60312,14 @@ function publish(b){
   let ns=0; if(typeof REV!=='undefined' && REV[b.id]) REV[b.id].lines.forEach(l=>{ if(!l.res){ l.res={how:'ns'}; ns++; } });
   L.rv=null; const first=!b.live; logChange(b,`Published ${b.draft}`); b.live=b.draft; b.draft=null; b.status='pub'; b.edited='Nov 23, 2026';
   if(first){ kaiMarkets('kaiPubBook',`${b.market} · ${b.label||b.job}`); const d=(DEMO.books||[]).find(x=>x.name===`${b.market} · ${b.label||b.job}`); if(d) d.status='pub'; }
-  if(first){ toast(`${b.market} · ${title(b)} is published. New ${b.label||b.job} jobs in ${b.market} start from it.`); showView(); renderBook(); return; }
+  if(first){ toast(`${b.market} · ${title(b)} is published. New ${jobLbl(b)} jobs in ${b.market} start from it.`); showView(); renderBook(); return; }
   toast(`${b.live} published.${ns?` ${ns} file ${ns===1?'line nobody reviewed was':'lines nobody reviewed were'} added as non-standard tasks.`:''} Open scopes keep their version until they choose to update.`); showView(); renderBook();
 }
 /* Publishing a draft: a small pop-up under the button says who can use the book from now on. */
 function pubClose(){ const o=document.getElementById('pubPop'); if(o) o.remove(); }
 function pubAsk(b,btn){
   if(document.getElementById('pubPop')){ pubClose(); return; }
-  const open=b.dec&&!b.dec.done?decOpen(b.dec):0, c=b.chk||{trades:[0,0]}, noCo=c.trades[1]-c.trades[0], jobs=`${esc(b.label||b.job)} jobs${b.market&&b.market!=='No market yet'?' in '+esc(b.market):''}`;
+  const open=b.dec&&!b.dec.done?decOpen(b.dec):0, c=b.chk||{trades:[0,0]}, noCo=c.trades[1]-c.trades[0], jobs=`${esc(jobLbl(b))} jobs${b.market&&b.market!=='No market yet'?' in '+esc(b.market):''}`;
   const o=document.createElement('div'); o.id='pubPop'; o.className='pub-pop'; o.setAttribute('role','dialog'); o.setAttribute('aria-label','Publish price book');
   o.innerHTML = open ? `<b>Decide what Kai asked about first</b><p>${open} ${open===1?'thing still needs':'things still need'} you. Once they’re decided, you can publish.</p>
       <div class="pub-a"><button type="button" class="btn-s" onclick="pubClose()">Not now</button><button type="button" class="btn-s is-ink" onclick="pubClose();${taskLeft(b)?`L.pr.show='need';bookTab('pricing')`:`shopAsk('${b.id}',true)`}">Show them</button></div>`
@@ -60160,7 +60337,7 @@ function confirm2(b,n){ return window.__forcePublish || (toast(`${n} setup items
    Price books copy a template when they're created; later template edits
    only reach new price books. */
 /* Info tips: a small (i) beside a label explains what it does. */
-const TIP={"tasks": "Each task is an action on this item, like Replace refrigerator. Leave one out and it isn’t offered when someone scopes this item.", "details": "Where this item sits and who does it by default. Changes reach new price books built on this template, not ones already built.", "dept": "How products are grouped and shopped across the house, like Appliances. Price books set the GL code and who picks and buys by Department.", "trade": "Who does the work by default, like Plumbing. Price books assign contractors and set pricing by trade.", "unit": "How the item is counted and priced: EA each, SF square feet, LF linear feet, SY square yards, SQ roofing squares.", "ptype": "The kind of product this needs, like LVP or ceiling fan. Never a brand or SKU. Shop matches products to tasks by it.", "measure": "Where the quantity comes from on a scope’s Measurements tab. It follows the unit.", "rooms": "Groups where this item is offered when someone scopes. Solid groups are on; click one to remove it, or click a dashed group to add it. Its settings are the same in every group.", "budget": "Kai’s starting budget from market data, used until a price book sets its own price. Pick a market to compare.", "across": "How each price book on this template prices the chosen task. Click a price book to change its answer.", "name": "What people call it on site, like Mailbox. Tasks are named from it, like Replace mailbox.", "usedby": "Price books built from this template. They copied it when they were created, so later edits here don’t change them.", "setup": "How a task is priced: Fixed, Allowance or Bid.\nAllowance: an amount to stay within; in Shop, Kai recommends products that fit it.\nBid: the contractor returns a price.\nDocument tasks need no price.", "bidreq": "Whether tasks in this trade require a bid prior to scope approval.", "cost": "What contractors bid on, for trades that go to bid.\nBlended: one price for labor and material.\nSplit: labor and material priced separately.", "perf": "Who does the work: your own crew (Org) or a contractor.", "dur": "How long tasks in this trade take, in hours, days or weeks. A task can be set differently in Pricing.", "ovr": "Tasks set differently in Pricing. They don’t follow these defaults.", "cos": "The default contractor for this trade. The list shows contractors assigned to this market. If none is picked, the General Contractor is used.", "gl": "The accounting code for purchases in this Department. Each item can use its own.", "sel": "Who picks the product: your org or the contractor.", "pur": "Who buys the product: your org or the contractor.", "roles": "Selected by: picks the product.\nPurchased by: buys it.\nPerformed by: does the work.\nEach is Org or Contractor.", "sees": "What shows on the Scope of Work and the bid request for this task.", "shelf": "The products and labor that make up this task. Picks here become the defaults for new scopes.", "timing": "How long this task takes, in hours, days or weeks. Set by trade; a task can be set differently.", "thresh": "How far a job’s price can go below or above this before someone has to approve it.", "tpl": "The items, tasks and groups this price book starts from. Kai suggests one that fits the property type, job type or market."};
+const TIP={"tasks": "Each task is an action on this item, like Replace refrigerator. Leave one out and it isn’t offered when someone scopes this item.", "details": "Where this item sits and who does it by default. Changes reach new price books built on this template, not ones already built.", "dept": "How products are grouped and shopped across the house, like Appliances. Price books set the GL code and who picks and buys by Department.", "trade": "Who does the work by default, like Plumbing. Price books assign contractors and set pricing by trade.", "unit": "How the item is counted and priced: EA each, SF square feet, LF linear feet, SY square yards, SQ roofing squares.", "ptype": "The kind of product this needs, like LVP or ceiling fan. Never a brand or SKU. Shop matches products to tasks by it.", "measure": "Where the quantity comes from on a scope’s Measurements tab. It follows the unit.", "rooms": "Groups where this item is offered when someone scopes. Solid groups are on; click one to remove it, or click a dashed group to add it. Its settings are the same in every group.", "budget": "Kai’s starting budget from market data, used until a price book sets its own price. Pick a market to compare.", "across": "How each price book on this template prices the chosen task. Click a price book to change its answer.", "name": "What people call it on site, like Mailbox. Tasks are named from it, like Replace mailbox.", "usedby": "Price books built from this template. They copied it when they were created, so later edits here don’t change them.", "setup": "How a task is priced: Fixed, Allowance or Bid.\nAllowance: an amount to stay within; in Shop, Kai recommends products that fit it.\nBid: the contractor returns a price.\nDocument tasks need no price.", "bidreq": "Whether tasks in this trade require a bid prior to scope approval.", "cost": "What contractors bid on, for trades that go to bid.\nBlended: one price for labor and material.\nSplit: labor and material priced separately.", "perf": "Who does the work: your own crew (Org) or a contractor.", "phases": "When this trade comes in on a job, what they do, and how long it takes. The number is when in the job: 1 Demo & prep, 2 Rough-in & exterior, 3 Drywall & paint, 4 Cabinets & floors, 5 Fixtures & trim, 6 Clean & punch list. Click a cell to edit.", "ovr": "Tasks set differently in Pricing. They don’t follow these defaults.", "cos": "The default contractor for this trade. The list shows contractors assigned to this market. If none is picked, the General Contractor is used.", "gl": "The accounting code for purchases in this Department. Each item can use its own.", "sel": "Who picks the product: your org or the contractor.", "pur": "Who buys the product: your org or the contractor.", "roles": "Selected by: picks the product.\nPurchased by: buys it.\nPerformed by: does the work.\nEach is Org or Contractor.", "sees": "What shows on the Scope of Work and the bid request for this task.", "shelf": "The products and labor that make up this task. Picks here become the defaults for new scopes.", "timing": "How long this one task takes, in hours, days or weeks. A trade’s phases cover its work on the whole job.", "thresh": "How far a job’s price can go below or above this before someone has to approve it.", "tpl": "The items, tasks and groups this price book starts from. Kai suggests one that fits the property type, job type or market."};
 const ti = t => `<span class="itip" tabindex="0" role="img" aria-label="${esc(t)}" data-tip="${esc(t)}"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".7" fill="currentColor" stroke="none"/></svg></span>`;
 const TPL = {};
 function tplData(id){
@@ -60610,18 +60787,18 @@ function makeDec(b, kind, srcName){
   const h=k=>hash(b.id+k);
   if(kind==='update') return updDec(b, srcName);
   const used=usedTrades(b);
-  const co=used.filter(t=>CONTRACTORS[t].length>1).map(t=>({id:'c-'+t, t, opts:CONTRACTORS[t], res:null}));
+  const co=used.filter(t=>CONTRACTORS[t].length>1&&!(b.copyOf&&bookData(b).trades[t].cos.length)).map(t=>({id:'c-'+t, t, opts:CONTRACTORS[t], res:null}));
   const auto=used.filter(t=>CONTRACTORS[t].length===1).length;
   const priced=TASKS.filter(t=>t.verb==='Replace' && t.n.lab>20);
   const pick=(arr,n,salt)=>{ const out=[]; let i=h(salt)%arr.length; while(out.length<n && out.length<arr.length){ const x=arr[i%arr.length]; if(!out.includes(x)) out.push(x); i+=7; } return out; };
   const deltas=[.18,-.14,.22,.09];
   const rates = [] && pick(priced, 0, 'r').map((t,i)=>{ const k=kaiRec(t,b.market); const kai=round2(k.labor); return {id:'r'+i, key:t.key, kai, yours:round2(kai*(1+deltas[i])), res:null}; });
-  const prods = pick(shopNouns(), 3, 'p').map((n,i)=>{ const o=options(b,n); const rank=[o[1],o[0],o[2]].map((x,j)=>({...x, why:['Kai pick · best value','Most stocked nearby','Higher grade'][j]}));
+  const prods = pick(shopNouns(), b.copyOf&&(!b.cp||b.cp.includes('products'))?0:3, 'p').map((n,i)=>{ const o=options(b,n); const rank=[o[1],o[0],o[2]].map((x,j)=>({...x, why:['Kai pick · best value','Most stocked nearby','Higher grade'][j]}));
     return {id:'p'+i, noun:n.noun, ptype:n.ptype, unit:n.unit, key:(nounTask(n)||{}).key, why:(kind==='scope'?['Two products fit equally well.','Your scope named a brand Kai couldn’t find.','Your scope used a pricier product than Kai would.']:['Two products fit equally well.','Close options vary a lot in price.','Kai has little price history for this in '+b.market+'.'])[i], opts:rank, res:null}; });
   const ns = kind==='scope' ? [{id:'n0', said:'swap out the mailbox post', near:'Replace fence', res:null}] : [];
   /* More than one source: the same task priced differently. One pick per task. */
-  const mx=(b.mix&&b.mix.srcs)||[], dl=[0,.16,-.12,.09,.21,-.07];
-  const cf = mx.length>1 ? pick(priced, mx.length>2?4:3, 'f').map((t,i)=>{ const k=round2(kaiRec(t,b.market).labor||40);
+  const mx=((b.mix&&b.mix.srcs)||[]).filter(s=>s.labor!==false&&(!b.cp||b.cp.includes('labor'))), dl=[0,.16,-.12,.09,.21,-.07];
+  const cf = b.copyOf ? (b.cf||[]) : mx.length>1 ? pick(priced, mx.length>2?4:3, 'f').map((t,i)=>{ const k=round2(kaiRec(t,b.market).labor||40);
     return {id:'f'+i, key:t.key, multi:!!b.mix.scopes, opts:mx.map((s,j)=>({lbl:s.lbl, note:s.note, price:round2(k*(1+dl[(i+j)%dl.length]))})), res:null}; }) : [];
   const ct=tk('Countertop','Replace');
   const bd = kind==='files' && ct ? [{id:'b0', key:ct.key, said:'Quartz tops – bid per job', gc:'Stone Bros', res:null}] : [];
@@ -61009,6 +61186,9 @@ if(APP==='pricebooks' && FLOW==='H') setTimeout(()=>openScx(SCANS[0].id),0);
    single-family books have no floor plan. */
 const SHOPS = {};
 const UNIT_TYPES = { A2:{label:'A2 · 2BR/2BA', units:48}, B1:{label:'B1 · 1BR/1BA', units:24} };
+/* The unit types to shop: the book's own when it has them. Each uses the closest sample plan. */
+const unitsOf=b=>b.units&&b.units.length?Object.fromEntries(b.units.map((u,i)=>['u'+i,{label:uLbl(u), short:u.n||uLbl(u), plan:u.bd>=2?'A2':'B1'}])):{A2:{label:UNIT_TYPES.A2.label,short:'A2',plan:'A2'},B1:{label:UNIT_TYPES.B1.label,short:'B1',plan:'B1'}};
+const unitOf=(b,S)=>{ const U=unitsOf(b); return U[S.unit]||Object.values(U)[0]; };
 /* Reference unit plans, in plan units (1 = 1 ft). */
 const UNIT_PLANS = {
   A2:{w:40, h:34, rooms:[
@@ -61040,7 +61220,7 @@ const shopNouns = () => NOUNS.filter(n=>n.ptype && n.verbs.some(v=>v==='Replace'
 const nounTask = n => TASKS.find(t=>t.n.i===n.i && t.verb==='Replace') || TASKS.find(t=>t.n.i===n.i && t.verb==='Install new');
 function roomsFor(b,n,S){
   if(!isMF(b)) return n.rooms.slice();
-  const plan=UNIT_PLANS[S.unit], have=new Set(plan.rooms.map(r=>r.n)), out=[];
+  const plan=UNIT_PLANS[unitOf(b,S).plan], have=new Set(plan.rooms.map(r=>r.n)), out=[];
   n.rooms.forEach(r=>(UNIT_ROOMS[r]||[]).forEach(x=>{ if(have.has(x) && !out.includes(x)) out.push(x); }));
   (EXTRA_ROOMS[n.noun]||[]).forEach(x=>{ if(have.has(x) && !out.includes(x)) out.push(x); });
   const order=plan.rooms.map(r=>r.n); return out.sort((a,c)=>order.indexOf(a)-order.indexOf(c));
@@ -61320,10 +61500,11 @@ function shopState(b){
   const d=bookData(b), S={focus:null, sel:null, view:'depts', right:'mood', unit:'A2', tp:{}};
   shopNouns().forEach(n=>nounTasks(n).filter(prodTask).forEach(t=>{ const a=d.tasks[t.key]; if(a && a.answered && a.product && t.verb!=='Repair') S.tp[t.key]=a.pickI!=null?a.pickI:0; }));
   /* A new book made from an org's files starts with the products those files name (made up here). Some lines stay empty, and so do the ones Kai asks about. */
-  if(/^nb-/.test(b.id)){ const ask=new Set(((b.dec&&b.dec.prods)||[]).map(x=>x.noun));
+  if(b.copyTp&&(!b.cp||b.cp.includes('products'))) Object.assign(S.tp,b.copyTp);
+  if(/^nb-/.test(b.id)&&!b.copyOf&&(!b.cp||b.cp.includes('products'))){ const ask=new Set(((b.dec&&b.dec.prods)||[]).map(x=>x.noun));
     shopNouns().filter(n=>!ask.has(n.noun)&&INFO[n.noun]).forEach(n=>{ const h=hash('seed'+n.noun); if(n.i>2&&h%10>6) return; const pick=[0,1,2,0,6][h%5];
       nounTasks(n).filter(prodTask).forEach(t=>{ const a=d.tasks[t.key]; if(!a.answered||a.product||a.lines||S.tp[t.key]!=null) return; const rp=t.verb==='Repair'; if(rp&&h%2) return;
-        S.tp[t.key]=rp?0:pick; a.product=true; a.mat=rp?partPrice(n):round2(prodPrice(n,pick)+supPrice(n)); }); }); }
+        S.tp[t.key]=rp?0:pick; a.product=true; if(a.missing!=='allowance'&&!(b.cp&&!b.cp.includes('allow')&&isAllow(eff(b,t).setup))) a.mat=rp?partPrice(n):round2(prodPrice(n,pick)+supPrice(n)); }); }); }
   const open=shopNouns().find(n=>nounTasks(n).some(t=>prodTask(t)&&S.tp[t.key]==null)) || shopNouns()[0];
   S.focus=open.i; S.sel=(nounTasks(open).find(t=>prodTask(t)&&S.tp[t.key]==null)||nounTasks(open).find(prodTask)).key;
   SHOPS[b.id]=S; syncChk(b); return S;
@@ -61362,7 +61543,7 @@ function renderShop(b,V){
     return `<div class="sh-grp"><div class="sh-grp-h">${esc(k)}<i>${left?left+' to set':'Done'}</i></div>${rows.map(tRow).join('')}</div>`; }).join('');
   const left = `<aside class="sh-l">
     ${ask?'':`<div class="pb-seg sh-seg"><button class="${S.view==='depts'?'active':''}" onclick="shopSet('${b.id}','view','depts')">Departments</button><button class="${S.view==='contractors'?'active':''}" onclick="shopSet('${b.id}','view','contractors')">Contractors</button></div>`}
-    ${ask?`<div class="sh-sum is-ask"><b>Products to choose</b><span>${asks.length-prodLeft(b)} of ${asks.length} chosen</span></div>`:`<div class="sh-sum"><b>${mf?`Unit type ${S.unit}`:'Default products'}</b><span>${c.set} of ${c.tasks} tasks set</span></div>`}
+    ${ask?`<div class="sh-sum is-ask"><b>Products to choose</b><span>${asks.length-prodLeft(b)} of ${asks.length} chosen</span></div>`:`<div class="sh-sum"><b>${mf?`Unit type ${esc(unitOf(b,S).short)}`:'Default products'}</b><span>${c.set} of ${c.tasks} tasks set</span></div>`}
     <div class="sh-list">${list}${asks.length&&(rvOn(b)||prodLeft(b)&&rvLeft(b))?`<div class="sh-more"><button type="button" class="link" onclick="shopAsk('${b.id}',${!ask})">${ask?`Show all ${c.tasks} tasks`:`Show only the ${asks.length} Kai asked about`}</button></div>`:''}</div></aside>`;
   /* ── center: the item and its product options; each card says which tasks use it ── */
   const t0=selT||ts[0], e=eff(b,t0), allow=isAllow(e.setup)?e.allowance:null, tr=d.trades[n.trade], perfBy=e.perf==='Org'?'Org':(tr.cos[0]||'Contractor');
@@ -61394,7 +61575,7 @@ function renderShop(b,V){
   /* ── right: mood board only. A price book has no house, so no floor plan or measurements; each job's floor plan is different. ── */
   const right = rvOn(b) ? '' : `<aside class="sh-r">${moodHtml(b,S,n)}</aside>`;   // no mood board in the review, for now
   V.innerHTML = `<div class="sh">
-    ${mf?`<div class="sh-top"><label class="sh-unit">Unit type <select class="mini-sel" onchange="shopSet('${b.id}','unit',this.value)">${Object.entries(UNIT_TYPES).map(([k,u])=>`<option value="${k}"${k===S.unit?' selected':''}>${u.label} · ${u.units} units</option>`).join('')}</select></label></div>`:''}
+    ${mf?`<div class="sh-top"><label class="sh-unit">Unit type <select class="mini-sel" onchange="shopSet('${b.id}','unit',this.value)">${Object.entries(unitsOf(b)).map(([k,u])=>`<option value="${k}"${k===S.unit?' selected':''}>${esc(u.label)}</option>`).join('')}</select></label></div>`:''}
     <div class="sh-cols${right?'':' no-r'}">${left}${center}${right}</div></div>`;
 }
 const CHECK_SM='<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5 5 9l4.5-6"/></svg>';
@@ -61411,7 +61592,7 @@ const SF_PLAN = {w:48, h:34, label:'Kai standard plan · 3 bed, 2 bath', rooms:[
   {n:'Primary bath',g:'Primary bath',x:20,y:23,w:9,h:11},{n:'Primary bed',g:'Primary bed',x:29,y:24,w:19,h:10}],
   outside:[{n:'Exterior',g:'Exterior',x:0,y:34,w:48,h:5}]};
 function planFor(b,S){
-  if(isMF(b)){ const P=UNIT_PLANS[S.unit]; return {w:P.w,h:P.h,label:`Reference unit ${UNIT_TYPES[S.unit].label} · ${UNIT_TYPES[S.unit].units} units`,
+  if(isMF(b)){ const P=UNIT_PLANS[unitOf(b,S).plan]; return {w:P.w,h:P.h,label:`${unitOf(b,S).label} · closest sample plan`,
     rooms:P.rooms.filter(r=>r.n!=='Patio').map(r=>({...r,g:r.n})), outside:P.rooms.filter(r=>r.n==='Patio').map(r=>({...r,g:r.n}))}; }
   return SF_PLAN;
 }
@@ -61509,7 +61690,7 @@ function renderBook(){
   if(L.bookTab==='decide'){ L.bookTab='pricing'; L.pr.show='all'; }
   if(isMatching(b) && L.bookTab!=='overview'){ V.innerHTML=`<div class="ov"><div class="ph"><b>Still matching</b><span>${bookName(b)} is matching its sources to Kai’s tasks. ${b.match.review+b.match.none} lines need review before its trades and pricing can be set.</span><button class="btn-s is-ink" type="button" onclick="toast('Continue building — 5.1 comes next')">Continue building</button></div></div>`; return; }
   if(L.bookTab==='overview') return renderBookOverview(b,V);
-  if(L.bookTab==='trades') return renderTrades(b,V);
+  if(L.bookTab==='trades'||L.bookTab==='depts') return renderTrades(b,V);
   if(L.bookTab==='groups') return renderGroups(b,V);
   if(L.bookTab==='pricing') return renderPricing(b,V);
   if(L.bookTab==='shop') return renderShop(b,V);
@@ -61610,14 +61791,14 @@ function renderBookOverview(b,V){
   syncChk(b); const S=overviewStats(b), T=TASKS.length, A=S.ans.length;
   /* 1 · identity — the index's property card, for a book */
   const relFull=[b.clonedFrom?`Cloned from ${b.clonedFrom}`:'', b.clonedTo.length?`Cloned to ${b.clonedTo.join(', ')}`:''].filter(Boolean).join('. ');
-  const relShort=[b.clonedFrom?'Cloned from 1':'', b.clonedTo.length?`Cloned to ${b.clonedTo.length}`:''].filter(Boolean).join(' · ');
-  const rel = relFull ? `<span class="v-tip" data-tip="${esc(relFull)}">${relShort} ${b.clonedTo.length+(b.clonedFrom?1:0)===1&&!b.clonedTo.length?'price book':(b.clonedTo.length===1?'price book':'price books')}</span>` : '<span class="muted">None</span>';
+  const relShort=[b.clonedFrom?`Cloned from ${b.clonedN||1}`:'', b.clonedTo.length?`Cloned to ${b.clonedTo.length}`:''].filter(Boolean).join(' · ');
+  const rel = relFull ? `<span class="v-tip" data-tip="${esc(relFull)}">${relShort} ${b.clonedTo.length+(b.clonedFrom?(b.clonedN||1):0)===1&&!b.clonedTo.length?'price book':(b.clonedTo.length===1?'price book':'price books')}</span>` : '<span class="muted">None</span>';
   const band=`<div class="bk-hero">
     <div class="bk-ver"><span class="bk-ver-k${b.status==='prog'?' is-red':''}" data-tip="${ST_TIP[b.status]}">${b.status==='prog'?'Unpublished changes':ST_LABEL[b.status]}</span><span class="bk-ver-v">${esc(b.draft||b.live||'v1')}</span>
       <span class="bk-ver-s">${b.status==='prog'?esc(b.live)+' is published':b.status==='pub'?'':'Jobs can’t use it until you publish'}</span>${b.status==='draft'&&!rvOn(b)?`<button type="button" class="bk-rv" onclick="rvStart('${b.id}')">Review step by step</button>`:''}</div>
     <div class="bk-hero-b">
       <div class="bk-hero-top"><div class="bk-hero-t">${bookName(b)}</div></div>
-      <div class="bk-hero-s">${b.multi?'Multifamily':'Single-family'} · <i>${S.inB.length} tasks in this book</i></div>
+      <div class="bk-hero-s">${b.client&&!title(b).includes(b.client)?`For ${esc(b.client)} · `:''}${b.multi?'Multifamily':'Single-family'}${b.units&&b.units.length?` <span title="${esc(b.units.map(uLbl).join(' · '))}">(${esc(b.units.slice(0,3).map(uLbl).join(' · '))}${b.units.length>3?` · ${b.units.length-3} more`:''})</span>`:''} · <i>${S.inB.length} tasks in this book</i></div>
       <div class="bk-hero-f${relFull?'':' is-3'}">
         <div><span class="k">Started from</span><span class="v">${fromShort(b)===b.from?esc(b.from):`<span class="v-tip" data-tip="${esc(b.from)}">${esc(fromShort(b))}</span>`}</span></div>
         ${relFull?`<div><span class="k">Related</span><span class="v">${rel}</span></div>`:''}
@@ -61670,7 +61851,7 @@ function renderBookOverview(b,V){
   const useCard=!all?`<div class="card card-pad vz use-empty">
     <div class="vz-h"><span class="vz-t">Scopes using this book</span><span class="vz-s">None yet</span></div>
     <p class="use-empty-t">No scopes use ${esc(b.live||b.draft||'v1')} yet.</p>
-    <p class="inh">${b.live?`New ${b.multi?'multifamily':'single-family'} scopes${b.market&&b.market!=='No market yet'?' in '+esc(b.market):''} start from it once trades and pricing are set.`:`Publish it so new ${esc(b.label||b.job)} jobs${b.market&&b.market!=='No market yet'?' in '+esc(b.market):''} can start from it.`} Publishing a new version later doesn’t change existing scopes.</p>
+    <p class="inh">${b.live?`New ${b.multi?'multifamily':'single-family'} scopes${b.market&&b.market!=='No market yet'?' in '+esc(b.market):''} start from it once trades and pricing are set.`:`Publish it so new ${esc(jobLbl(b))} jobs${b.market&&b.market!=='No market yet'?' in '+esc(b.market):''} can start from it.`} Publishing a new version later doesn’t change existing scopes.</p>
   </div>`:`<div class="card card-pad vz">
     <div class="vz-h"><span class="vz-t">Scopes using this book</span><span class="vz-s">${all} ${all===1?'scope':'scopes'}</span></div>
     <div class="sst">${SST.map((k,i)=>`<button type="button" class="sst-i is-${k.toLowerCase().replace(' ','-')}${SC.on&&SC.st===k?' is-sel':''}" onclick="openScopes('${k}')"${tot[i]?'':' disabled'}><span class="k">${k}</span><span class="hv">${tot[i]}</span></button>`).join('')}</div>
@@ -61726,7 +61907,7 @@ const OV_LBL={setup:'Price source',cost:'Bid on',bidReq:'Bid required',perf:'Per
 const ovFmt=(k,v)=>k==='bidReq'?(v?'Yes':'No'):k==='dur'?durFmt(v):String(v);
 function openOvr(scope,name){
   const b=BOOKS.find(x=>x.id===L.book), d=bookData(b), def=d[scope][name];
-  const keys=scope==='trades'?['setup','cost','bidReq','sel','pur','perf','dur']:[];
+  const keys=scope==='trades'?['setup','cost','bidReq','sel','pur','perf']:[];
   const list=TASKS.filter(x=>(scope==='trades'?x.n.trade:x.n.dept)===name && d.tasks[x.key].answered && keys.some(k=>d.tasks[x.key].ov[k]!==undefined && !(k==='setup'&&x.verb==='Document'&&d.tasks[x.key].ov[k]==='None')));
   $('side').innerHTML=`<div class="side-hd"><div><div class="side-eb">${scope==='trades'?'Trade':'Department'} · ${esc(name)}</div><div class="side-t">${list.length} ${list.length===1?'override':'overrides'}</div>
       <div class="side-s">Tasks set differently from ${esc(name)}’s defaults</div></div><button class="side-x" type="button" aria-label="Close" onclick="closeSide()">${XSV}</button></div>
@@ -61737,16 +61918,16 @@ function openOvr(scope,name){
   openPane();
 }
 
-/* ── Trades & Departments (bulk defaults) ── */
+/* ── Trades, and Departments: two tabs, one renderer (bulk defaults) ── */
 function renderTrades(b,V){
-  const d=bookData(b), by=L.tr||'trade', used=usedTrades(b);
+  const d=bookData(b), by=L.bookTab==='depts'?'dept':'trade', used=usedTrades(b), inRv=rvOn(b);   /* nobody has set a task differently yet during review, so no Overrides there */
   const selSrc=(scope,name)=>`<select class="mini-sel" onchange="setDef('${scope}','${name}','setup',this.value)">${['Fixed','Allowance','Bid'].map(o=>`<option value="${o}"${d[scope][name].setup===o?' selected':''}>${SRC_LBL[o]}</option>`).join('')}</select>`;
   const sel=(scope,name,k,opts,dis)=>`<select class="mini-sel" ${dis?'disabled':''} onchange="setDef('${scope}','${name}','${k}',this.value)">${opts.map(o=>`<option${String(d[scope][name][k])===String(o)?' selected':''}>${o}</option>`).join('')}</select>`;
   const overrides=(filter,keys)=>TASKS.filter(x=>filter(x) && d.tasks[x.key].answered && keys.some(k=>d.tasks[x.key].ov[k]!==undefined && !(k==='setup'&&x.verb==='Document'&&d.tasks[x.key].ov[k]==='None'))).length;
   let table;
   if(by==='trade'){
-    table=`<table class="tt"><thead><tr><th>Trade</th><th>Tasks in book</th><th>Contractors in ${esc(b.market)} ${ti(TIP.cos)}</th><th>Price source ${ti(TIP.setup)}</th><th>Bid required ${ti(TIP.bidreq)}</th><th>Bid on ${ti(TIP.cost)}</th><th>Selected by ${ti(TIP.sel)}</th><th>Purchased by ${ti(TIP.pur)}</th><th>Performed by ${ti(TIP.perf)}</th><th>Duration ${ti(TIP.dur)}</th><th>Overrides ${ti(TIP.ovr)}</th></tr></thead><tbody>
-    ${TRADES2.map(t=>{ const tr=d.trades[t], n=TASKS.filter(x=>x.n.trade===t).length, ov=overrides(x=>x.n.trade===t,['setup','cost','bidReq','sel','pur','perf','dur']);
+    table=`<table class="tt"><thead><tr><th>Trade</th><th># of tasks</th><th>Default contractor ${ti(TIP.cos)}</th><th>Price source ${ti(TIP.setup)}</th><th>Bid required? ${ti(TIP.bidreq)}</th><th>Bid on ${ti(TIP.cost)}</th><th>Selected by ${ti(TIP.sel)}</th><th>Purchased by ${ti(TIP.pur)}</th><th>Performed by ${ti(TIP.perf)}</th><th>Phases ${ti(TIP.phases)}</th>${inRv?'':`<th>Overrides ${ti(TIP.ovr)}</th>`}</tr></thead><tbody>
+    ${TRADES2.map(t=>{ const tr=d.trades[t], n=TASKS.filter(x=>x.n.trade===t).length, ov=overrides(x=>x.n.trade===t,['setup','cost','bidReq','sel','pur','perf']);
       const inUse=used.includes(t), nb=TASKS.filter(x=>x.n.trade===t&&d.tasks[x.key].inBook).length;
       return `<tr class="${inUse?'':'is-unused'}"><td class="nm">${esc(t)}${inUse?'':'<span class="tt-un">Not in this book</span>'}</td><td class="num">${nb}</td>
         <td><select class="mini-sel co-sel${tr.cos.length||!inUse?'':' is-gap'}" aria-label="Contractor for ${esc(t)}" onchange="if(this.value==='__new')coAsk(this,'${t}',v=>setCo('${t}',v),()=>renderTrades(BOOKS.find(x=>x.id===L.book),$('vBook')));else setCo('${t}',this.value)"><option value="">None assigned</option>${[...new Set([...CONTRACTORS[t],...tr.cos])].map(c=>`<option${tr.cos[0]===c?' selected':''}>${esc(c)}</option>`).join('')}<option value="__new">+ New contractor…</option></select></td>
@@ -61756,8 +61937,8 @@ function renderTrades(b,V){
         <td>${sel('trades',t,'sel',['Org','Contractor'])}</td>
         <td>${sel('trades',t,'pur',['Org','Contractor'])}</td>
         <td>${sel('trades',t,'perf',['Org','Contractor'])}</td>
-        <td>${durCtl(tr.dur,`(v=>setDef('trades','${t}','dur',v))`,'is-mini')}</td>
-        <td class="num ovr${ov?' has':''}">${ov?`<button type="button" class="ovr-n" onclick="openOvr('trades','${t}')">${ov}</button>`:ov}</td></tr>`; }).join('')}
+        <td class="ph-td"><button type="button" class="ph-c" data-ph="${esc(t)}" aria-label="Edit phases for ${esc(t)}" aria-haspopup="dialog" onclick="phOpen('${t}')">${phCell(tr,t)}</button></td>
+        ${inRv?'':`<td class="num ovr${ov?' has':''}">${ov?`<button type="button" class="ovr-n" onclick="openOvr('trades','${t}')">${ov}</button>`:ov}</td>`}</tr>`; }).join('')}
     </tbody></table>`;
   } else {
     const half=Math.ceil(DEPTS.length/2), dCell=dp=>{ if(!dp) return '<td class="nm"></td><td></td><td></td>'; const x=d.depts[dp], n=TASKS.filter(t=>t.n.dept===dp).length;
@@ -61767,14 +61948,11 @@ function renderTrades(b,V){
     ${DEPTS.slice(0,half).map((dp,k)=>`<tr>${dCell(dp)}${dCell(DEPTS[half+k])}</tr>`).join('')}
     </tbody></table>`;
   }
-  const inRv=rvOn(b);
   V.innerHTML=`<div class="ov">
-    <header class="art-sec-hdr"><div class="art-sec-hdr-l"><h2 class="art-sec-title">${inRv?(by==='trade'?'Trades':'Departments'):'Trades & Departments'}</h2>
+    <header class="art-sec-hdr"><div class="art-sec-hdr-l"><h2 class="art-sec-title">${by==='trade'?'Trades':'Departments'}</h2>
       <p class="art-sec-desc">Defaults for every task in a ${by==='trade'?'trade':'Department'}. You can change any single task in Pricing.</p></div></header>
-    <div class="sec-tools"${inRv?' style="display:none"':''}><div class="pb-seg"><button class="${by==='trade'?'active':''}" onclick="L.tr='trade';renderBook()">By trade <i>${TRADES2.length}</i></button><button class="${by==='dept'?'active':''}" onclick="L.tr='dept';renderBook()">By Department <i>${DEPTS.length}</i></button></div>
-</div>
     <div style="overflow:auto">${table}</div>
-    ${by==='trade'?`<p class="tt-note">Pick each trade’s default contractor from the ones assigned to ${esc(b.market)}. Tasks with no trade fall back to General Contractor. Overrides counts the tasks set differently.</p>`:''}
+    ${by==='trade'?`<p class="tt-note">Pick each trade’s default contractor from the ones assigned to ${esc(b.market)}. Tasks with no trade fall back to General Contractor.${inRv?'':' Overrides counts the tasks set differently.'}</p>`:''}
   </div>`;
 }
 function setDef(scope,name,k,v){
@@ -61811,6 +61989,43 @@ function coAsk(sel,t,done,cancel){
   coClose.off=e=>{ if(!o.contains(e.target)) no(); };
   setTimeout(()=>{ document.addEventListener('mousedown',coClose.off,true); inp.focus(); },0);
 }
+/* Phases: the cell lists them; clicking it opens a small editor at the click. Edits save as you go. */
+const phCell=(tr,t)=>phOf(tr,t).map(x=>`<span class="ph-l"><i title="When in the job: ${esc(PHASES[x.p-1])}">${x.p}</i><span>${esc(x.n)}</span><em>${durFmt(x.dur)||'—'}</em></span>`).join('')||'<span class="muted">Add phases</span>';
+const phBook=()=>BOOKS.find(x=>x.id===L.book);
+function phSave(t,msg){ const b=phBook(), tr=bookData(b).trades[t]; tr.ph.sort((x,y)=>x.p-y.p); markEdited(b);
+  logChange(b,msg,`${t} phases`,[]); const c=document.querySelector(`[data-ph="${t}"]`); if(c) c.innerHTML=phCell(tr,t); }
+/* A new row waits until "When in the job" is picked. Then Kai suggests the trade's usual work there; typing over it keeps yours. */
+const PH_ANY=['Prep','Rough-in','Prep & patch','Install','Finish','Final touch-up'];
+function phSuggest(t,p,l){ const used=l.map(x=>x.n.toLowerCase()), c=(TRADE_PH[t]||[]).find(x=>x[1]===p&&!used.includes(x[0].toLowerCase())); return c?{n:c[0],dur:c[2]}:{n:PH_ANY[p-1],dur:'1d'}; }
+function phSet(id,k,v){ const o=document.getElementById('phPop'), x=o&&o._l[id]; if(!x) return; const row=o.querySelectorAll('.ph-r:not(.ph-h)')[id], isNew=!x.p;
+  if(k==='n'){ v=v.trim().replace(/\s+/g,' '); if(!v&&!isNew){ row.querySelector('.ph-n').value=x.n; return; } }
+  if(x[k]===v) return; x[k]=v;
+  if(k==='n') x.ownN=!!v; if(k==='dur') x.ownD=true;
+  if(k==='p'&&x.fresh){ const g=phSuggest(o._t,v,o._l.filter(y=>y!==x));
+    if(!x.ownN){ x.n=g.n; row.querySelector('.ph-n').value=g.n; }
+    if(!x.ownD){ x.dur=g.dur; row.querySelector('.dur-c input').value=parseFloat(g.dur); row.querySelector('.dur-c select').value=g.dur.slice(-1); }
+    const z=row.querySelector('option[value="0"]'); if(z) z.remove(); }
+  if(!x.p) return;
+  if(isNew){ phOf(bookData(phBook()).trades[o._t],o._t).push(x); phSave(o._t,`Added ${o._t} phase ${x.n}`); }
+  else phSave(o._t,`Changed ${o._t} phase ${x.n}`); }
+function phAdd(){ const o=document.getElementById('phPop'), w=o._l.findIndex(x=>!x.p); if(w<0){ o._l.push({n:'',p:0,dur:'1d',fresh:true}); phDraw(); } const r=[...o.querySelectorAll('.ph-r:not(.ph-h)')]; r[w<0?r.length-1:w].querySelector('.ph-w').focus(); }
+function phDel(id){ const o=document.getElementById('phPop'), x=o._l[id], tr=bookData(phBook()).trades[o._t]; o._l.splice(id,1); if(x.p){ tr.ph=tr.ph.filter(y=>y!==x); phSave(o._t,`Removed ${o._t} phase ${x.n}`); } phDraw(); o.querySelector('#phAddB').focus(); }
+function phDraw(){ const o=document.getElementById('phPop');
+  o.innerHTML=`<b>${esc(o._t)} phases</b><p>When this trade comes in, what they do, and how long it takes on a typical job.</p>
+    ${o._l.length?`<div class="ph-r ph-h"><span>When in the job</span><span>What this trade does</span><span>How long</span><span></span></div>`:''}
+    ${o._l.map((x,i)=>`<div class="ph-r"><select class="mini-sel ph-w" aria-label="When in the job${x.n?' for '+esc(x.n):''}" onchange="phSet(${i},'p',+this.value)">${x.p?'':'<option value="0" selected disabled>Choose when</option>'}${PHASES.map((q,j)=>`<option value="${j+1}"${x.p===j+1?' selected':''}>${j+1} ${esc(q)}</option>`).join('')}</select><input class="mini-in ph-n" value="${esc(x.n)}" placeholder="Filled in for you" aria-label="What this trade does" onchange="phSet(${i},'n',this.value)">${durCtl(x.dur,`(v=>phSet(${i},'dur',v))`,'is-mini')}<button type="button" class="side-x" aria-label="Remove ${esc(x.n||'new phase')}" onclick="phDel(${i})">${XSV}</button></div>`).join('')}
+    <div class="ph-f"><button type="button" class="link" id="phAddB" onclick="phAdd()">+ Add phase</button><button type="button" class="btn-s is-ink" onclick="phClose(true)">Done</button></div>`;
+  phPlace(); }
+function phPlace(){ const o=document.getElementById('phPop'), c=o&&document.querySelector(`[data-ph="${o._t}"]`); if(!c) return; const r=c.getBoundingClientRect();
+  o.style.left=Math.max(8,Math.min(r.left,innerWidth-o.offsetWidth-8))+'px';
+  o.style.top=(r.bottom+6+o.offsetHeight>innerHeight-8?Math.max(8,Math.min(r.top-6,innerHeight-8)-o.offsetHeight):r.bottom+6)+'px'; }
+function phClose(back){ const o=document.getElementById('phPop'); if(!o) return; const a=document.activeElement; if(o.contains(a)) a.blur(); /* keeps a half-typed edit */
+  const t=o._t; if(o._l.some(x=>!x.p&&x.n)) toast('New phase not added. It needs a “When in the job”.'); o.remove(); document.removeEventListener('mousedown',phClose.off,true); removeEventListener('resize',phPlace); if(back){ const c=document.querySelector(`[data-ph="${t}"]`); if(c) c.focus(); } }
+function phOpen(t){ phClose(); const o=document.createElement('div'); o.id='phPop'; o.className='pub-pop ph-pop'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',t+' phases');
+  o._t=t; o._l=[...phOf(bookData(phBook()).trades[t],t)]; o._l.forEach(x=>{ delete x.fresh; });   /* only a row added in this visit gets suggestions */ document.body.appendChild(o); phDraw();
+  o.onkeydown=e=>{ if(e.key==='Escape'&&!document.querySelector('.kdd')){ e.stopPropagation(); phClose(true); } };
+  phClose.off=e=>{ if(!o.contains(e.target)&&!e.target.closest('.kdd')) phClose(); };   /* .kdd = the custom dropdown's list, which sits outside this pop-up */ document.addEventListener('mousedown',phClose.off,true); addEventListener('resize',phPlace);
+  (o.querySelector('.ph-w')||o.querySelector('#phAddB')).focus(); }
 function setCo(t,v){ const b=BOOKS.find(x=>x.id===L.book), tr=bookData(b).trades[t]; tr.cos=v?[v]:[]; { const x=b.dec&&!b.dec.done&&b.dec.co.find(y=>y.t===t); if(x){ x.res=v||null; if(v&&!x.opts.includes(v)) x.opts.push(v); } } markEdited(b); syncChk(b);
   logChange(b, v?`Set ${t} contractor to ${v}`:`Removed the ${t} contractor`, `${TASKS.filter(x=>x.n.trade===t).length} tasks`, []);
   renderTrades(b,$('vBook')); toast(v?`${v} now gets ${t} work from this price book`:`${t} has no contractor in this price book`); }
@@ -62394,7 +62609,7 @@ select.kdd-on{border-color:#1A1A1A !important}`;
       if(s && ok(s) && (e.key==='Enter'||e.key===' '||(e.key==='ArrowDown'&&e.altKey))){ e.preventDefault(); open(s); }
       return;
     }
-    if(e.key==='Escape'){ e.preventDefault(); const c=cur; close(); c&&c.focus(); }
+    if(e.key==='Escape'){ e.preventDefault(); e.stopImmediatePropagation(); const c=cur; close(); c&&c.focus(); }   /* Esc closes the list only, not the pop-up around it */
     else if(e.key==='ArrowDown'){ e.preventDefault(); let i=act; do{ i=Math.min(items.length-1,i+1); }while(items[i]&&items[i].disabled&&i<items.length-1); setAct(i); }
     else if(e.key==='ArrowUp'){ e.preventDefault(); let i=act; do{ i=Math.max(0,i-1); }while(items[i]&&items[i].disabled&&i>0); setAct(i); }
     else if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(act); }
@@ -63325,7 +63540,7 @@ function attentionHtml(ms){
 }
 /* ── Fixes ── */
 function fixName(id){ openEdit(id); setTimeout(()=>{ const i=document.getElementById('edName'); i.focus(); i.select(); },200); }
-/* Contractors are picked per trade in each price book's Trades & Departments tab; the market links there. */
+/* Contractors are picked per trade in each price book's Trades tab; the market links there. */
 function contractorLinks(m, inModal){
   const bs=m?PRICEBOOKS.filter(b=>b.mkt===m.id):[];
   if(!m) return `<span class="ct-note">Save the market, then pick contractors in its price books.</span>`;
@@ -63718,7 +63933,7 @@ select.kdd-on{border-color:#1A1A1A !important}`;
       if(s && ok(s) && (e.key==='Enter'||e.key===' '||(e.key==='ArrowDown'&&e.altKey))){ e.preventDefault(); open(s); }
       return;
     }
-    if(e.key==='Escape'){ e.preventDefault(); const c=cur; close(); c&&c.focus(); }
+    if(e.key==='Escape'){ e.preventDefault(); e.stopImmediatePropagation(); const c=cur; close(); c&&c.focus(); }   /* Esc closes the list only, not the pop-up around it */
     else if(e.key==='ArrowDown'){ e.preventDefault(); let i=act; do{ i=Math.min(items.length-1,i+1); }while(items[i]&&items[i].disabled&&i<items.length-1); setAct(i); }
     else if(e.key==='ArrowUp'){ e.preventDefault(); let i=act; do{ i=Math.max(0,i-1); }while(items[i]&&items[i].disabled&&i>0); setAct(i); }
     else if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(act); }
@@ -64488,7 +64703,7 @@ const SCREENS = [
   { t:'No price book yet', go: async w => {},
     what:'Where the org starts. A <b>price book holds the org’s prices, contractors and default products for one market and job type</b>. New scopes start from it; scopes already started don’t change.',
     src:['Design reference §4, §9', 'Dec 9 · price book is the template renamed'] },
-  { t:'What should Kai build your price book from?', go: w => wizard(w, 'open'),
+  { t:'Choose a starting point', go: w => wizard(w, 'open'),
     what:'The admin picks what Kai builds from: <b>past scopes</b>, <b>an existing price book or template</b>, or <b>from scratch</b> with Kai’s tasks and no prices. One source for now.',
     src:['Design reference §5', 'Dec 9 · templates start a book', '~One source only · the doc allows both'] },
   { t:'Past scopes: jobs already in Kai', go: w => wizard(w, 'scopes'),
@@ -64497,20 +64712,20 @@ const SCREENS = [
   { t:'Your own price or cost book, as a file', go: w => wizard(w, 'book'),
     what:'Adds the org’s own cost book spreadsheet. <b>The drop area sets the file’s type</b>, so Kai never has to guess what a file is.',
     src:['Design reference §5 · historical price or cost books'] },
-  { t:'Here’s what Kai found', go: w => wizard(w, 'found'),
+  { t:'Check the market, client & job type', go: w => wizard(w, 'found'),
     what:'Kai reads the <b>market (ZIP codes) and job type</b> from the sources and the admin checks them. Each price book is for one market and job type.',
     src:['Design reference §4'] },
   { t:'Price book created', go: async w => { await wizard(w); w.eval("L.pr.show='all'"); await tab(w, 'pricing'); },
     what:'The book exists as a <b>draft, so no job uses it yet</b>. The admin reviews it in five steps: Trades, Departments, Tasks, Shop and Overview. The counts show <b>what Kai wasn’t sure about</b>.',
     src:['Design reference §5 · match, then fill in the org’s answers', '~Draft and review steps · prototype proposal'] },
   { t:'Tasks to review', go: async w => { await wizard(w); w.eval("L.pr.show='need'"); await tab(w, 'pricing'); },
-    what:'Step 3 of the review lists <b>only what Kai needs answered</b>: contractors, price sources, allowances and lines from the org’s files. Answered rows stay in the table and can be changed. Products are chosen next, in Shop.',
+    what:'Step 3 of the review lists <b>only what Kai needs answered</b>: contractors, price sources, allowances and lines from the org’s files. Answered rows stay in the table and can be changed. Products are chosen next, in step 4.',
     src:['Dec 9 · spreadsheet-like editor', '~Filter view · prototype proposal'] },
   { t:'Overview', go: async w => { await wizard(w); await tab(w, 'overview'); },
     what:'The book at a glance: <b>where it came from, what’s missing and who uses it</b>. Scopes keep the version they started from; a job’s prices freeze once its scope is approved.',
     src:['Design reference frame 4.1', 'Dec 9 · price freeze until scope approval'] },
-  { t:'Trades & Departments', go: async w => { await wizard(w); await tab(w, 'trades'); },
-    what:'Bulk defaults every task inherits: each <b>trade’s contractors, setup (Fixed, Allowance or Bid), roles and typical duration</b>. Each option can override them.',
+  { t:'Trades', go: async w => { await wizard(w); await tab(w, 'trades'); },
+    what:'Bulk defaults every task inherits: each <b>trade’s contractors, setup (Fixed, Allowance or Bid), roles and phases</b>, with a duration for each phase. Any task can be set differently in Pricing.',
     src:['Design reference §4, frame 4.2'] },
   { t:'Groups and their measurements', go: async w => { await wizard(w); await tab(w, 'groups'); try{ w.grpOpen(w.eval("grpData(BOOKS.find(b=>b.id===L.book)).find(g=>g.name==='Kitchen').id")); }catch(e){} await z(300); },
     what:'The rooms and areas a scope is built from: <b>each group’s items, and the measurements their quantities come from</b>.',
