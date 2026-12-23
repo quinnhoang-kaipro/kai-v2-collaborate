@@ -56991,6 +56991,19 @@ body.gnav-float .global-nav-logo:focus-visible ~ .global-nav-body{transform:none
 
 
 /* ── Price books tools: sit with the section they filter ── */
+.bkt-w{overflow-x:auto;background:var(--white)}
+.bkt{width:100%;min-width:860px;border-collapse:collapse;font-size:14px;color:var(--ink)}
+.bkt th{padding:10px 16px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--stroke);font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
+.bkt th button{display:inline-flex;align-items:center;gap:5px;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer}
+.bkt th button:hover,.bkt th[aria-sort="ascending"] button{color:var(--ink)}
+.bkt th svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:1.5;visibility:hidden}.bkt th[aria-sort="ascending"] svg{visibility:visible}
+.bkt td{height:52px;padding:6px 16px;border-bottom:1px solid var(--sunken);white-space:nowrap}
+.bkt tbody tr{cursor:pointer}.bkt tbody tr:hover{background:var(--app-bg)}.bkt tbody tr:last-child td{border-bottom:0}
+.bkt .r{text-align:right;font-variant-numeric:tabular-nums}
+.bkt small{display:block;margin-top:1px;font-size:12px;color:var(--t3)}
+.bkt .muted{color:var(--t3)}
+.bkt-nm{padding:0;border:0;background:none;font-family:var(--display);font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
+.bkt-st{display:inline-flex;align-items:center;gap:7px}.bkt-st::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--success)}.bkt-st.is-draft::before{background:none;box-shadow:inset 0 0 0 1.5px var(--t3)}
 .pb-tools{display:flex;align-items:center;gap:10px;margin:2px 0 4px}
 .pb-tools-sp{flex:1}
 .pb-seg{display:inline-flex;height:36px;border:1px solid var(--stroke);background:var(--white)}
@@ -57353,8 +57366,15 @@ body.pane-collapsed .side{display:none}
 .tt th{position:sticky;top:0;background:var(--sunken);font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);text-align:left;padding:10px 10px;border-bottom:1px solid var(--stroke);white-space:nowrap;z-index:1}
 .tt td{padding:8px 10px;border-bottom:1px solid var(--stroke);vertical-align:middle;color:var(--ink)}
 .tt tr:last-child td{border-bottom:0}
-.tt.is-dept{width:auto}.tt.is-dept td,.tt.is-dept th{padding-right:28px}.tt.is-dept td.num{text-align:right}.tt.is-dept th:nth-child(3n+2){text-align:right}.tt.is-dept td.nm{min-width:170px}.tt.is-dept .mini-in{width:88px}
-.tt.is-dept td:nth-child(4),.tt.is-dept th:nth-child(4){border-left:1px solid var(--stroke);padding-left:20px}
+.tt.is-dept td.nm{width:1%;padding-right:24px}.tt.is-dept td.num{width:90px}.tt.is-dept td:nth-child(3){width:110px}.tt.is-dept .mini-in{width:88px}.tt.is-dept td[data-brs^="src"]{padding-right:28px}
+.br-c{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0;border:0;background:none;font:inherit;font-size:13px;color:var(--ink);white-space:nowrap;cursor:pointer}
+.br-c:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.br-l{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center}
+.br-c i{width:15px;height:15px;box-sizing:border-box;border:1px solid var(--t3);background:var(--white);display:grid;place-items:center}.br-c:hover i{border-color:var(--ink)}
+.br-c svg{width:10px;height:10px;fill:none;stroke:var(--white);stroke-width:1.8;visibility:hidden}.br-c[aria-pressed="true"] i{background:var(--ink);border-color:var(--ink)}.br-c[aria-pressed="true"] svg{visibility:visible}
+.br-lg{display:block;width:auto;max-width:110px}
+.br-add{font-size:12.5px;white-space:nowrap}
+.sh-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}.sh-tags .sh-kai{margin-bottom:0}.sh-pref{padding:1px 5px;border:1px solid var(--ink);font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .tt td.nm{font-family:var(--display);font-size:14px;font-weight:700;white-space:nowrap}
 .tt td.num{font-variant-numeric:tabular-nums;color:var(--t2)}
 .tt .co{max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -58469,7 +58489,8 @@ body:has(#rvFt) .sh{height:calc(100vh - 142px)}
 .slot.is-set path{stroke:var(--success);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .slot.is-x{stroke:var(--error)}.slot.is-x path{stroke-width:1.8;stroke-linecap:round}
 .sh-c{padding:18px 20px 40px;display:flex;flex-direction:column;gap:10px;background:var(--app-bg)}
-.sh-card{background:var(--white);border:1px solid var(--ink);padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.sh-cols.no-r .sh-card{border-color:transparent}   /* the only card in the review: white on cream is enough */
+.sh-card{background:var(--white);border:1px solid var(--stroke);padding:18px 20px;display:flex;flex-direction:column;gap:14px}
 .sh-card-h{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
 .sh-eb{display:block;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:4px}
 .sh-card h3{font-family:var(--display);font-size:22px;font-weight:700;color:var(--ink);line-height:1.15}
@@ -58484,7 +58505,7 @@ body:has(#rvFt) .sh{height:calc(100vh - 142px)}
 @container (max-width:560px){ .sh-opts{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .sh-opt{display:flex;flex-direction:column;border:1px solid var(--stroke);background:var(--white)}
 .sh-opt.is-on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.sh-img{height:96px;border-bottom:1px solid var(--stroke)}
+.sh-img{aspect-ratio:4/3}
 .sh-opt-b{display:flex;flex-direction:column;gap:2px;padding:10px 12px 8px;flex:1}
 .sh-kai{align-self:flex-start;margin-bottom:4px;padding:2px 6px;background:var(--accent);font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .sh-opt-b b{font-size:14px;font-weight:500;color:var(--ink)}
@@ -58758,12 +58779,8 @@ body:has(#rvFt) .sh{height:calc(100vh - 142px)}
             <span class="pb-tools-sp"></span>
             <label class="pb-search">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>
-              <input type="text" id="sbQ" placeholder="Search market or job type" oninput="render()" onkeydown="if(event.key==='Escape'){this.value='';render()}">
+              <input type="text" id="sbQ" placeholder="Search market or client" oninput="render()" onkeydown="if(event.key==='Escape'){this.value='';render()}">
             </label>
-            <div class="pb-view" id="viewSeg" aria-label="View">
-              <button class="active" data-v="grid" title="Grid" aria-label="Grid"><svg viewBox="0 0 14 14"><rect x="1.5" y="1.5" width="4.5" height="4.5"/><rect x="8" y="1.5" width="4.5" height="4.5"/><rect x="1.5" y="8" width="4.5" height="4.5"/><rect x="8" y="8" width="4.5" height="4.5"/></svg></button>
-              <button data-v="list" title="List" aria-label="List"><svg viewBox="0 0 14 14"><path d="M1.5 3.5h11M1.5 7h11M1.5 10.5h11"/></svg></button>
-            </div>
           </div>
           <div id="books"></div>
         </div>
@@ -59084,7 +59101,7 @@ const stTag = b => `<span class="st is-${b.status==='prog'?'pub':b.status}" data
 /* A draft that's still matching its sources to the Foundational Template. */
 const isMatching = b => !!b.match;
 
-const state = { filter:'all', view:'grid', open:new Set() };
+const state = { filter:'all', sort:'market', open:new Set() };
 
 /* What's left to set up, as one count for the row and a list for the detail. */
 function todo(b){
@@ -59102,7 +59119,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&
 function visible(){
   const q=(document.getElementById('sbQ').value||'').trim().toLowerCase();
   return BOOKS.filter(b=>inFilter(b,state.filter)
-    && (!q || (b.market+' '+b.job).toLowerCase().includes(q)));
+    && (!q || (b.market+' '+(b.client||'')+' '+title(b)+' '+b.job).toLowerCase().includes(q)));
 }
 
 /* ── Overview ── */
@@ -59170,34 +59187,9 @@ function needs(){
 }
 
 const PIN='<svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><path d="M12 6.6l3 1.9v3.5l-3 1.9-3-1.9V8.5l3-1.9Z"/></svg>';
-function mktSummary(m){
-  const bs=BOOKS.filter(b=>b.market===m), open=bs.reduce((n,b)=>n+b.open,0);
-  return `<b>${bs.length} ${bs.length===1?'book':'books'}</b> · ${open?open+' open scopes':'no scopes yet'}`;
-}
 const CLONE='<svg viewBox="0 0 14 14"><rect x="4.5" y="4.5" width="7.5" height="7.5"/><path d="M9.5 4.5V2H2v7.5h2.5"/></svg>';
 const ARROW='<svg viewBox="0 0 10 10"><path d="M2 5h6M5.5 2.5 8 5 5.5 7.5"/></svg>';
 const PLUS='<svg viewBox="0 0 14 14"><path d="M7 2v10M2 7h10"/></svg>';
-function bookCard(b){
-  const n=todo(b), p=Math.round(progress(b)*100);
-  const barCls = isMatching(b) ? 'is-build' : (n?'':'is-done');
-  const fresh = isMatching(b) && !!b.reading;
-  const lbl = fresh ? `<b>Matching</b><span>Reading your files</span>` : isMatching(b) ? `<b>Matching</b><span>${n} to review</span>`
-            : (n ? `<b>Setup ${p}%</b><span>${n} ${n===1?'trade needs':'trades need'} a contractor</span>` : `<b>Ready</b><span>Setup complete</span>`);
-  const scopes = b.open||b.closed ? `<span><b>${b.open} open</b> · ${b.closed} closed</span>` : `<span>No scopes yet</span>`;
-  return `<button class="book" type="button" onclick="pickBook('${b.id}')">
-    <div class="book-top">
-      <div><div class="book-nm">${esc(b.label||b.job)}</div>
-        <div class="book-ver">${esc(version(b))}${b.client&&!title(b).includes(b.client)?' · '+esc(b.client):''}${b.multi?' · Multifamily':''}${b.clonedFrom?' · From '+esc(b.clonedFrom.split(' · ')[0]):''}</div></div>
-      <span class="st-wrap">${stTag(b)}</span>
-    </div>
-    <div class="book-prog">
-      <div class="book-prog-l">${lbl}</div>
-      <div class="bar ${barCls}"><i style="width:${p}%"></i></div>
-    </div>
-    <div class="book-foot">${scopes}<span>Edited ${esc(b.edited.replace(', 2026',''))}</span></div>
-  </button>`;
-}
-
 function renderOv(list){
   /* A new org: no price books yet. One clear way in. Kai's own book isn't
      theirs, so on its own it doesn't count as having one. */
@@ -59265,43 +59257,24 @@ function renderOv(list){
       <button class="need-go" type="button" onclick="${x.fn}">${esc(x.go)}${ARROW}</button>
     </div>`).join('')}</div>` : '';
 
-  /* Price books: grid (bookshelf) or list (table) */
-  let body;
-  if(state.view==='grid'){
-    const ms=[...new Set(list.map(b=>b.market))];
-    body = ms.length ? `<div class="shelf">${ms.map(m=>{
-      const bs=list.filter(b=>b.market===m);
-      return `<div class="shelf-mkt" data-mkt="${esc(m)}">
-        <div class="shelf-hd"><span class="shelf-nm">${esc(m)}</span><span class="shelf-ct">${mktSummary(m)}</span></div>
-        <div class="shelf-row">${bs.map(bookCard).join('')}</div>
-      </div>`;}).join('')}</div>` : '<div class="shelf-none">No price books match these filters.</div>';
-  } else {
-    const rows = list.length ? list.map(b=>{
-      const n=todo(b), isOpen=state.open.has(b.id);
-      const setup = isMatching(b)
-        ? `<span class="rec-v is-todo">${n} to review</span>`
-        : (n ? `<span class="rec-v is-todo">${n} ${n===1?'trade needs':'trades need'} a contractor</span>` : `<span class="rec-v is-done">Complete</span>`);
-      return `<div class="rec-item${isOpen?' is-open':''}">
-        <div class="rec-row${isOpen?' is-open':''}" onclick="toggleRow('${b.id}')">
-          <button class="rec-caret" type="button" aria-label="Details"><svg viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3"/></svg></button>
-          <span data-lbl="Price book"><button type="button" class="rec-nm" data-tip="Open price book" onclick="event.stopPropagation();openBook('${b.id}')">${bookName(b)}</button><span class="rec-sub">${b.client&&!title(b).includes(b.client)?esc(b.client)+' · ':''}${b.multi?'Multifamily · ':''}Edited ${esc(b.edited)}</span></span>
-          <span data-lbl="Status"><span class="st-wrap">${stTag(b)}</span></span>
-          <span data-lbl="Version"><span class="rec-v${isMatching(b)?' is-muted':''}">${esc(version(b))}</span></span>
-          <span data-lbl="Scopes"><span class="rec-v${b.open||b.closed?'':' is-muted'}">${b.open||b.closed?`${b.open} open<small>${b.closed} closed</small>`:'None yet'}</span></span>
-          <span data-lbl="Setup">${setup}</span>
-          <span data-lbl="Cloned" class="rec-c-r"><span class="rec-v${b.clonedFrom||b.clonedTo.length?'':' is-muted'}">${b.clonedFrom?'From '+esc(b.clonedFrom.split(' · ')[0]):(b.clonedTo.length?'To '+b.clonedTo.length+' markets':'—')}</span></span>
-        </div>
-        <div class="rec-dt">${detail(b)}</div>
-      </div>`;
-    }).join('') : '<div class="rec-none">No price books match these filters.</div>';
-    body = `<div class="rec-table">${rows}</div>`;
-  }
+  /* Price books: one table row per book, since an org is likely to have one per market and client. */
+  const by={market:b=>b.market, client:b=>b.client||'\uffff'}, other=state.sort==='client'?'market':'client';
+  const rows=[...list].sort((a,b)=>by[state.sort](a).localeCompare(by[state.sort](b))||by[other](a).localeCompare(by[other](b))||a.job.localeCompare(b.job));
+  const th=(k,l)=>`<th aria-sort="${state.sort===k?'ascending':'none'}"><button type="button" onclick="state.sort='${k}';render()">${l}<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5v7M2 5.5l3 3 3-3"/></svg></button></th>`;
+  const body = rows.length ? `<div class="bkt-w"><table class="bkt"><thead><tr>${th('market','Market')}${th('client','Client')}<th>Job type</th><th>Status</th><th>Setup</th><th class="r">Open scopes</th><th class="r">Edited</th></tr></thead><tbody>${rows.map(b=>{
+      const n=todo(b), own=b.label&&![b.job,`${b.client} · ${b.job}`].includes(b.label);   /* a name someone typed; the usual name just repeats the columns */
+      const setup=isMatching(b)?`${n} to review`:b.dec&&!b.dec.done&&decOpen(b.dec)?`${decOpen(b.dec)} to review`:n?`${n} ${n===1?'trade needs':'trades need'} a contractor`:'';
+      return `<tr onclick="pickBook('${b.id}')"><td><button type="button" class="bkt-nm" aria-label="Open ${bookName(b)}" onclick="event.stopPropagation();pickBook('${b.id}')">${esc(b.market)}</button>${own?`<small>${esc(b.label)}</small>`:''}</td>
+        <td>${b.client?esc(b.client):'<span class="muted">Any client</span>'}</td><td>${esc(b.job)}</td>
+        <td><span class="bkt-st is-${b.status==='draft'?'draft':'pub'}">${b.status==='draft'?'Draft':'Published'}</span>${b.status==='prog'?'<small>Unpublished changes</small>':''}</td>
+        <td>${setup?`<span class="bkt-todo">${setup}</span>`:'<span class="muted">Complete</span>'}</td>
+        <td class="r">${b.open||'<span class="muted">None</span>'}</td><td class="r"><span class="muted">${esc(b.edited.replace(/, \d{4}$/,'').replace(/ 0/,' '))}</span></td></tr>`; }).join('')}</tbody></table></div>` : '<div class="shelf-none">No price books match these filters.</div>';
   const mk=new Set(BOOKS.map(b=>b.market)).size;
   document.getElementById('needs').innerHTML = needHtml;
   document.getElementById('books').innerHTML = body;
   (document.getElementById('pbDesc')||{}).textContent = `${BOOKS.length} books in ${mk} markets.`;
   const q=(document.getElementById('sbQ').value||'').trim().toLowerCase();
-  const qm=BOOKS.filter(b=>!q||(b.market+' '+b.job).toLowerCase().includes(q));
+  const qm=BOOKS.filter(b=>!q||(b.market+' '+(b.client||'')+' '+title(b)+' '+b.job).toLowerCase().includes(q));
   document.querySelectorAll('#seg i[data-c]').forEach(el=>{const k=el.dataset.c; el.textContent=k==='all'?qm.length:qm.filter(b=>inFilter(b,k)).length;});
 }
 
@@ -59344,7 +59317,6 @@ function pickBook(id){
   const b=BOOKS.find(x=>x.id===id);
   toast('Opening '+b.market+' · '+b.job+' — the price book view comes next');
 }
-function toggleRow(id){ state.open.has(id)?state.open.delete(id):state.open.add(id); render(); }
 document.getElementById('seg').addEventListener('click', e=>{
   const btn=e.target.closest('button'); if(!btn) return;
   state.filter=btn.dataset.f;
@@ -59393,7 +59365,7 @@ const COPY=[
   ['products','Products', 'Default products and their prices'],
   ['labor',   'Labor rates', 'Labor price per unit'],
   ['allow',   'Budget & allowances', 'Allowance amounts'],
-  ['prefs',   'Preferences', 'Preferred brands and finishes'],
+  ['prefs',   'Preferences', 'Preferred brands'],
 ];
 /* Every source has its own set: s: a past scope, f: a file, b: a price book or template. A template has no prices or products to bring. */
 const cpKinds=k=>k.startsWith('b:tpl:')?COPY.slice(0,2):COPY;
@@ -59614,7 +59586,7 @@ function mergeClones(cl,market){
   const bs=src.filter(x=>x.c.book), out={trades:{},depts:{},nouns:{},tasks:{},nonstd:[]}, tp={}, gaps=[], base=tplData(tplDefault().id);
   const T=src.filter(x=>x.kinds.has('trades')), P=src.filter(x=>x.kinds.has('depts'));
   TRADES2.forEach(t=>{ const f=T[0]&&T[0].trades[t], w=T.find(x=>(x.trades[t].cos||[]).length); out.trades[t]={...(f||base.trades[t]), cos:w?[...w.trades[t].cos]:[]}; });
-  DEPTS.forEach(dp=>{ out.depts[dp]={...(P[0]?P[0].depts[dp]:base.depts[dp])}; });
+  DEPTS.forEach(dp=>{ const w=bs.find(x=>(x.depts[dp].brands||[]).length); out.depts[dp]={...(P[0]?P[0].depts[dp]:base.depts[dp]), brands:w?w.depts[dp].brands:[], ownBr:w?w.depts[dp].ownBr:undefined}; });   /* brands: the first book that has any */
   NOUNS.forEach(n=>{ const g=P.find(x=>x.nouns&&x.nouns[n.i]&&x.nouns[n.i].gl); out.nouns[n.i]={...bs[0].nouns[n.i], gl:g?g.nouns[n.i].gl:null}; });
   bs.forEach(x=>(x.nonstd||[]).forEach(y=>{ if(!out.nonstd.some(z=>JSON.stringify(z)===JSON.stringify(y))) out.nonstd.push(y); }));
   TASKS.forEach(t=>{ const k=t.key, all=bs.map(x=>({x,a:x.tasks[k]})), an=all.filter(y=>y.a.answered), f=an[0]||all.find(y=>y.a.inBook)||all[0], a=cpy(f.a);
@@ -59856,6 +59828,17 @@ function wzGo(i){
   if(enter1 && wzReads()) wzRead(); else wzSync();
   setTimeout(()=>{ if(nb.reading) return; const f=document.querySelector(`#wzF${i} input:not([type=file]):not([type=checkbox]):not([type=radio]), #wzF${i} select:not([hidden])`); if(f&&!f.value&&i===1&&!nb.zips.length) document.getElementById('nmZip').focus(); },60);
 }
+/* Demo step: the same org later on, with a price book for most market and client pairs. Clients are made up. */
+window.kfLibrary=function(){
+  const H='Harbor Homes', C='Cedar Ridge Homes', N='Northline Apartments';
+  BOOKS.length=0;
+  [['Atlanta',H,'Turn','pub',6,'Dec 18',14],['Atlanta',C,'Turn','prog',4,'Dec 21',14],['Austin',H,'Turn','pub',3,'Dec 15',14],['Charlotte',H,'Turn','pub',5,'Dec 11',14],
+   ['Charlotte',C,'Renovation','pub',2,'Dec 4',14],['Nashville',C,'Turn','draft',0,'Dec 22',11],['Orlando',H,'Turn','pub',0,'Nov 30',14],['Raleigh',N,'Unit Turn','pub',9,'Dec 9',14],
+   ['Tampa',H,'Turn','pub',12,'Dec 16',14],['Tampa',C,'Turn','prog',7,'Dec 20',14],['Tampa',N,'Unit Turn','draft',0,'Dec 22',12]].forEach(([market,client,job,status,open,ed,co],i)=>BOOKS.push({
+    id:'lib-'+i, tpl:'found', market, client, job, label:`${client} · ${job}`, status, live:status==='draft'?null:'v1', draft:status==='pub'?null:status==='prog'?'v2':'v1', multi:client===N,
+    open, closed:open*3, edited:ed+', 2026', by:'Q. Hoang', from:'Past scopes', clonedFrom:null, clonedTo:[], chk:{trades:[co,14], pricing:[212,212], durations:[212,212], shop:0}}));
+  state.filter='all'; state.sort='market'; render();
+};
 /* Demo shortcut: the price book has just been made from the sample cost book, with its decisions waiting on Pricing. */
 window.kfDraft=function(){
   if(BOOKS.some(b=>b.dec&&!b.dec.done)){ const b=BOOKS.find(b=>b.dec&&!b.dec.done); rvStart(b.id); return; }
@@ -59919,14 +59902,14 @@ function createBook(){
   const name=document.getElementById('nbName').value.trim();
   const label=name.toLowerCase().startsWith(m.toLowerCase()+' · ') ? name.slice(m.length+3) : name;
   const isNewMkt=!!nbCity() && !marketsAll().some(x=>x.toLowerCase()===m.toLowerCase());
-  const id=nb.id||('nb-'+Date.now()), today='Nov 22, 2026', T=TEMPLATE_TASKS;
+  const id=nb.id||('nb-'+Date.now()), today='Dec 23, 2026', T=TEMPLATE_TASKS;
   const tplId=tplDefault().id, sup=SUPPLIERS.map(x=>x[0]).filter(n=>nb.sup.has(n)).join(', ');
   const base={ id, tpl:tplId, market:m, job, label: label!==job?label:null, open:0, closed:0, edited:today, by:'Q. Hoang', clonedTo:[], clonedFrom:null, multi:nb.prop==='mf', live:null, draft:null, client:nbClient()||null, units:nb.prop==='mf'?nb.units.map(u=>({...u})):null };
   const cl=nb.srcs.has('clone')?cloneList():[], cb=cl.filter(x=>x.book).map(x=>x.book), tpls=cl.filter(x=>x.tpl).map(x=>x.tpl), fromTpl=tpls[0]||null;
   if(fromTpl) base.tpl=fromTpl.id;
   let b; const S=nb.srcs, scs=SCANS.filter(x=>nb.scans.has(x.id)), src=cb[0]||null;
   if(S.has('tpl')){
-    b={...base, status:'draft', draft:'v1', sup, from:`Scratch`, chk:{trades:[0,14,'No contractors assigned yet'], pricing:[0,T], durations:[0,T], shop:T}};
+    b={...base, brSrc:[], status:'draft', draft:'v1', sup, from:`Scratch`, chk:{trades:[0,14,'No contractors assigned yet'], pricing:[0,T], durations:[0,T], shop:T}};
   } else {
     const parts=[], mix=[];
     if(src){ parts.push(`Cloned from ${cb.map(x=>`${x.market} · ${title(x)} ${x.live||x.draft}`).join(', ')}`); cb.forEach(x=>mix.push({lbl:`${x.market} · ${title(x)}`, note:'Cloned book'})); }
@@ -59940,6 +59923,10 @@ function createBook(){
     /* Keep only what the sources were asked to bring. A kind stays if any source brings it. */
     { const keys=cpKeys(), all=[...new Set(keys.flatMap(k=>cpKinds(k).map(c=>c[0])))], got=[...new Set(keys.flatMap(k=>[...cpSet(k)]))];
       if(got.length<all.length){ b.cp=got; b.from+=` · without ${COPY.filter(c=>all.includes(c[0])&&!got.includes(c[0])).map(c=>c[1].toLowerCase()).join(', ')}`; } }
+    /* Brands each source used, offered on Departments. Skipped where Preferences isn't copied. */
+    b.brSrc=[...(S.has('scan')?scs.filter(x=>cpSet('s:'+x.id).has('prefs')).map(x=>({kind:'scope',lbl:x.addr.split(',')[0],by:srcBrands(x.id)})):[]),
+      ...(S.has('files')?nb.files.filter(f=>cpSet('f:'+f.name).has('prefs')).map(f=>({kind:'file',lbl:f.name,by:srcBrands(f.name)})):[]),
+      ...cl.filter(x=>x.book&&cpSet('b:'+x.v).has('prefs')).map(x=>({kind:'book',lbl:x.nm,by:Object.fromEntries(DEPTS.map(dp=>[dp,brOf(x.book,dp)]))}))];
     if(src){ const mg=mergeClones(cl,m); b.copyTp=mg.tp; b.copyOf=JSON.stringify(mg.d); b.cf=mg.cf; }
     if(S.has('files')){ b.match={ok:0,review:0,none:0}; b.files=nb.files.map(f=>({name:f.name, kind:f.kind})); }
   }
@@ -59960,12 +59947,6 @@ function createBook(){
   toast(`${isNewMkt?m+' added to Markets. ':''}${name} created`);
 }
 let tT; function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(tT); tT=setTimeout(()=>t.classList.remove('show'),2200); }
-document.getElementById('viewSeg').addEventListener('click', e=>{
-  const btn=e.target.closest('button'); if(!btn) return;
-  state.view=btn.dataset.v;
-  [...e.currentTarget.children].forEach(x=>x.classList.toggle('active', x===btn));
-  render();
-});
 render();
 <\/script>
 
@@ -60142,7 +60123,8 @@ function applyCopy(b,d){
     if(a.labor==null&&!a.mat){ a.answered=false; a.missing=null; const r=kaiRec(t,b.market); a.labor=r.labor; a.mat=r.mat; delete a.lines; }
     else if(a.labor==null||(al&&a.mat==null)){ a.missing=a.labor==null?'labor':'allowance'; delete a.lines; } });
   if(!has('trades')) TRADES2.forEach(t=>{ d.trades[t]={...base.trades[t], cos:[]}; });
-  if(!has('depts')){ DEPTS.forEach(dp=>{ d.depts[dp]={...base.depts[dp]}; }); Object.values(d.nouns).forEach(n=>{ n.gl=null; }); }
+  if(!has('depts')){ DEPTS.forEach(dp=>{ d.depts[dp]={...base.depts[dp], brands:d.depts[dp].brands, ownBr:d.depts[dp].ownBr}; }); Object.values(d.nouns).forEach(n=>{ n.gl=null; }); }
+  if(!has('prefs')) DEPTS.forEach(dp=>{ d.depts[dp].brands=[]; delete d.depts[dp].ownBr; });
   return d;
 }
 function bookData(b){
@@ -60152,7 +60134,7 @@ function bookData(b){
   const trades={}, depts={}, nouns={};
   const td=tplData(tplOf(b).id);   // a book copies its template's defaults when it's created
   TRADES2.forEach(t=>{ trades[t]={...td.trades[t], cos: gaps.includes(t)?[]:[...CONTRACTORS[t]] }; });
-  DEPTS.forEach(dp=>{ depts[dp]={...td.depts[dp]}; });
+  DEPTS.forEach(dp=>{ depts[dp]={...td.depts[dp], brands:seedBrands(b,dp)}; });
   NOUNS.forEach(n=>nouns[n.i]={gl:null, noteInt:'', noteCon:''});
   const answered = b.chk ? b.chk.pricing[0] : 0, durs = b.chk ? b.chk.durations[0] : 0, shop = b.chk ? b.chk.shop : 0;
   /* A book holds only the tasks the org added. A few added tasks may still be missing a price (or carry material only). */
@@ -60239,7 +60221,7 @@ function rvGo(i){ const b=BOOKS.find(x=>x.id===L.book); if(!rvOn(b)) return; i=M
 addEventListener('resize',()=>{ const f=document.getElementById('rvFt'), w=document.querySelector('.work'); if(f&&w) f.style.left=w.getBoundingClientRect().left+'px'; });
 function rvExit(done){ L.rv=null; rvSettle(BOOKS.find(x=>x.id===L.book)); showView(); renderBook(); if(done) toast('Review done. Publish the book when you’re ready.'); }
 function rvBar(b){ const i=L.rv.i;
-  const sub=['Check who does each trade, who picks and buys, and how it’s priced','Check each Department’s GL code','Decide what Kai wasn’t sure about','Choose the products Kai wasn’t sure about','Take a last look, then publish'][i];
+  const sub=['Check who does each trade, who picks and buys, and how it’s priced','Check each Department’s GL code and preferred brands','Decide what Kai wasn’t sure about','Choose the products Kai wasn’t sure about','Take a last look, then publish'][i];
   return `<div class="rvw-bar"><span class="rvw-tag" title="Draft ${esc(b.draft||'v1')}: jobs can’t use it until you publish">Draft · ${esc(b.draft||'v1')}</span>
       <div class="rvw-hd" title="Step ${i+1} of ${RV.length} · ${sub}"><b>${esc(b.market)} · ${esc(title(b))}</b></div><div class="wz-prog rvw-prog">${RV.map((st,k)=>{ const can=k!==i&&rvBlock(b,k)==null&&(k<=L.rv.max||k===i+1);
     return `<button type="button" class="wz-pi${k===i?' is-on':k<i||k<=L.rv.max?' is-done':''}" ${can?`onclick="rvGo(${k})"`:'disabled'}><i></i><span>${k+1} · ${st.lbl}</span></button>`; }).join('')}</div><button class="rvw-x" type="button" onclick="rvExit()">Exit review</button></div>`; }
@@ -60248,11 +60230,9 @@ function rvFoot(b){ let f=document.getElementById('rvFt'); const on=L.view==='bo
   if(!f){ f=document.createElement('div'); f.id='rvFt'; f.className='wz-ft rvw-ft'; document.body.appendChild(f); }
   f.style.left=document.querySelector('.work').getBoundingClientRect().left+'px';
   const i=L.rv.i, left=i===RV_NEED?taskLeft(b):i===RV_SHOP?prodLeft(b):0, c=b.chk||{trades:[0,0]}, noCo=c.trades[1]-c.trades[0];
-  const note=[ noCo?`Check each trade’s contractor. ${noCo} ${noCo===1?'trade has':'trades have'} none yet; you can add them later.`:'Every trade has a contractor.',
-    'Check each Department’s GL code. Items can use their own in Pricing.',
-    left?`Decide the ${left} ${left===1?'thing':'things'} Kai asked about to continue.`:prodLeft(b)?'Every task is decided. Next, choose products.':'Everything Kai asked about is decided.',
-    left?`Choose ${left} more ${left===1?'product':'products'} to continue.`:'Every product Kai asked about is chosen.',
-    'Looks right? Publish it so new jobs can start from it.' ][i];
+  /* The page's own line says what the step is for. The bar only says what's left, so the two never repeat each other. */
+  const note=[ noCo?`${noCo} ${noCo===1?'trade has':'trades have'} no contractor yet. You can add them later.`:'', '',
+    left?`${left} left to decide`:'', left?`${left} left to choose`:'', '' ][i];
   f.innerHTML=`<div class="wz-ft-in"><span class="wz-need">${note}${left?` <button type="button" class="demo-fill" onclick="${i===RV_SHOP?'demoShop':'demoFill'}('${b.id}')" title="Demo only: answers everything with Kai’s picks">Fill in for demo</button>`:''}</span>
     ${i?`<button class="dw-btn" type="button" onclick="rvGo(${i-1})">Back</button>`:''}
     ${i<RV_LAST?`<button class="dw-btn is-primary" type="button" onclick="rvGo(${i+1})"${left?' disabled':''}>Continue</button>`:`<button class="tb-cta is-pub rvw-pub" type="button" onclick="pubAsk(BOOKS.find(x=>x.id==='${b.id}'),this)">Publish price book</button>`}</div>`; }
@@ -60309,13 +60289,13 @@ function closeBook(){ L.rv=null; rvSettle(BOOKS.find(x=>x.id===L.book)); L.view=
 function backToTpl(id){ L.fromTpl=null; openTpl(id); }
 function navTo(k){ L.fromTpl=null; if(k==='template') openTpl(null); else closeBook(); }
 function goBack(){ const t=L.fromTpl&&tplById(L.fromTpl); if(t) backToTpl(t.id); else closeBook(); }
-function startVersion(b){ logChange(b,`Started ${nextV(b.live)} from ${b.live}`); b.draft=nextV(b.live); b.status='prog'; b.edited='Nov 23, 2026'; toast(`${b.draft} started. Scopes keep using ${b.live} until you publish.`); showView(); renderBook(); }
+function startVersion(b){ logChange(b,`Started ${nextV(b.live)} from ${b.live}`); b.draft=nextV(b.live); b.status='prog'; b.edited='Dec 23, 2026'; toast(`${b.draft} started. Scopes keep using ${b.live} until you publish.`); showView(); renderBook(); }
 function publish(b){
   const n=todo(b);
   if(n && !confirm2(b,n)) return;
   /* File lines nobody got to are kept, as non-standard tasks. */
   let ns=0; if(typeof REV!=='undefined' && REV[b.id]) REV[b.id].lines.forEach(l=>{ if(!l.res){ l.res={how:'ns'}; ns++; } });
-  L.rv=null; const first=!b.live; logChange(b,`Published ${b.draft}`); b.live=b.draft; b.draft=null; b.status='pub'; b.edited='Nov 23, 2026';
+  L.rv=null; const first=!b.live; logChange(b,`Published ${b.draft}`); b.live=b.draft; b.draft=null; b.status='pub'; b.edited='Dec 23, 2026';
   if(first){ kaiMarkets('kaiPubBook',`${b.market} · ${b.label||b.job}`); const d=(DEMO.books||[]).find(x=>x.name===`${b.market} · ${b.label||b.job}`); if(d) d.status='pub'; }
   if(first){ toast(`${b.market} · ${title(b)} is published. New ${jobLbl(b)} jobs in ${b.market} start from it.`); showView(); renderBook(); return; }
   toast(`${b.live} published.${ns?` ${ns} file ${ns===1?'line nobody reviewed was':'lines nobody reviewed were'} added as non-standard tasks.`:''} Open scopes keep their version until they choose to update.`); showView(); renderBook();
@@ -60361,7 +60341,7 @@ function tplNouns(id){
 }
 const tplNoun = (id,i) => tplNouns(id).find(n=>n.i===i);
 const tplTaskCount = id => tplNouns(id).reduce((k,n)=>k+n.verbs.length,0);
-function touchTpl(){ const t=tplById(L.tpl.id); t.edited='Nov 24, 2026'; t.by='Q. Hoang'; t.time=nowTime(); }
+function touchTpl(){ const t=tplById(L.tpl.id); t.edited='Dec 23, 2026'; t.by='Q. Hoang'; t.time=nowTime(); }
 
 function coverage(t){ return BOOKS.filter(b=>!isMatching(b) && bookData(b).tasks[t.key].answered); }
 function nounCov(n, books){ const live=books.filter(b=>!isMatching(b)); if(n.added) return {c:0, tot:live.length};
@@ -60572,7 +60552,7 @@ function ntValidate(){ const n=$('ntName').value.trim(), dup=TEMPLATES.some(t=>t
 function createTpl(){
   const src=$('ntFrom').value, id='tp'+Date.now(), name=$('ntName').value.trim();
   TPL[id]=JSON.parse(JSON.stringify(tplData(src)));
-  TEMPLATES.push({id, name, from:tplById(src).name, use:$('ntUse').value, edited:'Nov 24, 2026', by:'Q. Hoang'});
+  TEMPLATES.push({id, name, from:tplById(src).name, use:$('ntUse').value, edited:'Dec 23, 2026', by:'Q. Hoang'});
   closeNewTpl(); openTpl(id); toast(`${name} created from ${tplById(src).name}. Edit it as you need.`);
 }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && document.body.classList.contains('tm-open')) closeNewTpl(); });
@@ -60750,7 +60730,7 @@ function revAfter(id,msg){ const b=BOOKS.find(x=>x.id===id);
     if(!decOpen(D)) finishDecide(b.id, true); return; }
   syncMatch(b); markEditedQuiet(b); showView(); renderBook(); if(msg) toast(msg);
   const R=revData(b), c=revCounts(R); if(!c.open) toast('Every line is decided. Finish review to set up the book.'); }
-function markEditedQuiet(b){ b.edited='Nov 24, 2026'; b.by='Q. Hoang'; b.time=nowTime(); }
+function markEditedQuiet(b){ b.edited='Dec 23, 2026'; b.by='Q. Hoang'; b.time=nowTime(); }
 function revLine(id,lid){ return revData(BOOKS.find(b=>b.id===id)).lines.find(l=>l.id===lid); }
 function revMatch(id,lid){ const l=revLine(id,lid), v=l.pick || (l.sug&&(tk(...l.sug)||{}).key) || ($('sel-'+lid)||{}).value; if(!v) return toast('Pick the task it should be first');
   l.res={how:'match', key:v, price:l.price}; revAfter(id); }
@@ -61210,6 +61190,42 @@ const BRANDS = {'Appliances':['GE','Frigidaire','Whirlpool','Samsung'],'Flooring
   'Bath':['Glacier Bay','Delta','Kohler','Moen'],'Lighting & Fans':['Hunter','Hampton Bay','Harbor Breeze','Minka'],'Paint & Walls':['Behr','Sherwin-Williams','Valspar','PPG'],
   'Doors & Windows':['Masonite','Pella','Jeld-Wen','Andersen'],'Systems':['Carrier','Rheem','A.O. Smith','Goodman'],'Exterior':['Ply Gem','Trex','Hampton Bay','Pella'],'Cleaning':['Zep','Clorox Pro','Simple Green','Rubbermaid']};
 const STORES = ['The Home Depot','Lowe’s','Ferguson','Floor & Decor'];
+/* Preferred brands, per Department (tentative home for Preferences, Dec 22 sync). Which brands a source used is made up for the demo. */
+const BR_MORE = {'Appliances':['LG','Maytag','KitchenAid'],'Flooring & Tile':['MSI','TrafficMaster','Armstrong'],'Kitchen':['Kohler','InSinkErator','Pfister'],'Bath':['American Standard','Pfister','Bath Fitter'],
+  'Lighting & Fans':['Kichler','Lithonia','Progress Lighting'],'Paint & Walls':['Benjamin Moore','Glidden','KILZ'],'Doors & Windows':['Therma-Tru','Kwikset','Schlage'],'Systems':['Trane','Lennox','Honeywell Home'],
+  'Exterior':['GAF','CertainTeed','James Hardie'],'Cleaning':['Lysol Pro','Spic and Span','Ajax']};
+const brAll = dp => [...BRANDS[dp],...BR_MORE[dp]];
+const brOf = (b,dp) => bookData(b).depts[dp].brands||[];
+/* Two brands per Department for one past scope or file. */
+const srcBrands = id => Object.fromEntries(DEPTS.map(dp=>{ const a=brAll(dp), i=hash(id+dp)%a.length; return [dp,[...new Set([a[i],a[(i+1+hash(dp+id)%(a.length-1))%a.length]])]]; }));
+/* Existing sample books come with a few brands already preferred. */
+const seedBrands = (b,dp) => b.brSrc||b.id==='kai-base'||!b.live ? [] : hash(b.id+dp)%3 ? srcBrands(b.id)[dp].slice(0,1+hash(dp+b.id)%2) : [];
+/* Brands found in this book's sources, and who used each. */
+function brFound(b,dp){ const m=new Map(); (b.brSrc||[]).forEach(x=>(x.by[dp]||[]).forEach(n=>m.set(n,[...(m.get(n)||[]),x.lbl]))); return m; }
+const brHead = b => { const k=[...new Set((b.brSrc||[]).filter(x=>DEPTS.some(dp=>(x.by[dp]||[]).length)).map(x=>x.kind))]; return !k.length?'':k.length>1?'Brands from your sources':({scope:'Brands from your scopes',file:'Brands from your files',book:'Brands from your price books'})[k[0]]; };
+/* Trial: logos on the Appliances row only. A brand with no logo file keeps its name. [file, height that makes them look the same size] */
+const BR_LOGO={GE:['ge.svg',20],LG:['lg.svg',20],KitchenAid:['kitchenaid.svg',9],Samsung:['samsung.png',22],Maytag:['maytag.svg',15]};
+const brName=(dp,n)=>{ const l=dp==='Appliances'&&BR_LOGO[n]; return l?`<img class="br-lg" src="img/brands/${l[0]}" alt="${esc(n)}" title="${esc(n)}" style="height:${l[1]}px">`:esc(n); };
+function brChips(b,i,part){ const dp=DEPTS[i], on=brOf(b,dp), f=brFound(b,dp), own=bookData(b).depts[dp].ownBr||[];
+  const list=part==='src'?[...f.keys()]:[...new Set([...brAll(dp).filter(n=>!f.has(n)).slice(0,5),...on.filter(n=>!f.has(n)),...own])];
+  return `<div class="br-l" role="group" aria-label="${part==='src'?esc(brHead(b)):'Popular brands'} for ${esc(dp)}">${list.map(n=>`<button type="button" class="br-c" data-br="${esc(n)}" aria-pressed="${on.includes(n)}"${f.has(n)?` title="Used in ${esc(f.get(n).join(', '))}"`:''} onclick="brTog(${i},this.dataset.br)"><i aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M1.5 5.2 4 7.7 8.5 2.5"/></svg></i>${brName(dp,n)}</button>`).join('')||'<span class="muted">—</span>'}${part==='src'?'':`<button type="button" class="link br-add" aria-haspopup="dialog" onclick="brAsk(${i},this)">+ Other brand</button>`}</div>`; }
+function brDraw(b,i){ ['src','pop'].forEach(p=>{ const c=document.querySelector(`[data-brs="${p}${i}"]`); if(c) c.innerHTML=brChips(b,i,p); }); }
+function brTog(i,n){ const b=BOOKS.find(x=>x.id===L.book), dp=DEPTS[i], x=bookData(b).depts[dp], was=x.brands||[], on=!was.includes(n);
+  x.brands=on?[...was,n]:was.filter(y=>y!==n); markEdited(b);
+  const log=bookLog(b); if(log[0]&&log[0].brDp===dp) log.shift();   /* one history entry per Department, not one per click */
+  logChange(b, x.brands.length?`Set ${dp} preferred brands to ${x.brands.join(', ')}`:`Cleared ${dp} preferred brands`, '', []); bookLog(b)[0].brDp=dp;
+  document.querySelectorAll(`[data-brs$="${i}"] .br-c`).forEach(c=>{ if(c.dataset.br===n) c.setAttribute('aria-pressed',on); }); }
+function brClose(){ const o=document.getElementById('brPop'); if(o){ o.remove(); document.removeEventListener('mousedown',brClose.off,true); } }
+function brAsk(i,btn){ brClose(); const b=BOOKS.find(x=>x.id===L.book), dp=DEPTS[i], o=document.createElement('div'); o.id='brPop'; o.className='pub-pop co-pop'; o.setAttribute('role','dialog'); o.setAttribute('aria-label','Other brand');
+  o.innerHTML=`<b>Other brand</b><p>Added to ${esc(dp)} as preferred.</p><input class="co-in" id="brIn" placeholder="Brand name" aria-label="Brand name" autocomplete="off"><div class="pub-a"><button type="button" class="btn-s" id="brNo">Cancel</button><button type="button" class="btn-s is-ink" id="brOk" disabled>Add brand</button></div>`;
+  document.body.appendChild(o); const r=btn.getBoundingClientRect(); o.style.left=Math.max(8,Math.min(r.left,innerWidth-o.offsetWidth-8))+'px';
+  o.style.top=(r.bottom+o.offsetHeight+12>innerHeight?Math.max(8,r.top-o.offsetHeight-6):r.bottom+6)+'px';
+  const inp=o.querySelector('#brIn'), ok=o.querySelector('#brOk'), back=()=>{ brClose(); const a=document.querySelector(`[data-brs="pop${i}"] .br-add`); if(a) a.focus(); };
+  const yes=()=>{ const v=inp.value.trim().replace(/\s+/g,' '); if(!v) return; const x=bookData(b).depts[dp], n=[...brAll(dp),...brFound(b,dp).keys(),...(x.ownBr||[])].find(y=>y.toLowerCase()===v.toLowerCase())||v;
+    if(!brAll(dp).includes(n)&&!brFound(b,dp).has(n)&&!(x.ownBr||[]).includes(n)) x.ownBr=[...(x.ownBr||[]),n];
+    if(!(x.brands||[]).includes(n)) brTog(i,n); brDraw(b,i); back(); };
+  inp.oninput=()=>{ ok.disabled=!inp.value.trim(); }; o.onkeydown=e=>{ if(e.key==='Enter'&&e.target===inp){ e.preventDefault(); /* or the button it returns to is pressed too */ yes(); } if(e.key==='Escape'){ e.stopPropagation(); back(); } };
+  ok.onclick=yes; o.querySelector('#brNo').onclick=back; brClose.off=e=>{ if(!o.contains(e.target)) brClose(); }; document.addEventListener('mousedown',brClose.off,true); inp.focus(); }
 const MOOD = [
   {t:'Matte black fan, wood blades', nouns:['Ceiling fan'], sw:'linear-gradient(135deg,#2b2a28 0 45%,#a4774f 45% 70%,#e9e1d3 70%)'},
   {t:'Warm white light', nouns:['Ceiling light','Pendant','Vanity light'], sw:'radial-gradient(circle at 35% 35%,#fff7dd 0 30%,#efe0b8 55%,#d9c9a3)'},
@@ -61476,8 +61492,9 @@ const skuNo = k => String(100000000+hash(k)%899999999).replace(/(\d{3})(\d{3})(\
 function options(b,n){
   const br=BRANDS[n.dept]||['Builder','Standard','Select','Premium'], sz = n.noun==='Ceiling fan' ? [' 52 in.',' 44 in.',' 52 in.',' 52 in. Flush'] : ['','','',''];
   const pt=n.ptype==='Device'?'Outlet':n.ptype;
+  const like=b&&LIB[b.id]?brOf(b,n.dept):[], kp=[1,0,2,5,4,6,7].find(i=>like.includes(br[i%4]))??1;   /* Kai's pick comes from a preferred brand when it has one */
   return [0,1,2,3,4,5,6,7].map(i=>{ const j=i%4, brand=br[j]+(i<4?'':i<6?' Basic':' Plus')+sz[j], prem=i===3;
-    return { i, name:`${brand} ${pt}${prem?' · Premium':''}`, short:brand, ptype:pt, price:prodPrice(n,i), store:STORES[(n.i+i)%STORES.length], kai:i===1, stock:i!==3, sku:skuNo('p'+n.i+'-'+i), n, ...prodInfo(n,i) }; });
+    return { i, name:`${brand} ${pt}${prem?' · Premium':''}`, short:brand, ptype:pt, price:prodPrice(n,i), store:STORES[(n.i+i)%STORES.length], kai:i===kp, pref:like.includes(br[j]), stock:i!==3, sku:skuNo('p'+n.i+'-'+i), n, ...prodInfo(n,i) }; });
 }
 /* Small materials that go with an item: supplies to install it, parts to repair it. */
 const SUP_BRANDS=['Everbilt','Grip-Rite','Loctite','Utilitech'];
@@ -61559,12 +61576,12 @@ function renderShop(b,V){
       <span class="sh-roles">Selected by <b>${esc(e.sel)}</b> · Purchased by <b>${esc(e.pur)}</b> · Performed by <b>${esc(perfBy)}</b></span></div></div>
     <label class="pb-search sh-q"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg><input type="text" id="shQ" aria-label="Search products or paste a SKU" placeholder="Search, or paste a SKU" value="${esc(S.q||'')}" oninput="shopQ('${b.id}',this.value)"></label>
     <div class="sh-opts" id="shOpts">${(SHOP_OPTS=()=>{ const q=(S.q||'').trim().toLowerCase(), dq=digits(q), hit=o=>q.split(/\s+/).every(w=>(o.name+' '+o.ptype+' '+o.store).toLowerCase().includes(w))||(/\d/.test(dq)&&digits(o.sku).includes(dq));
-      const show=q?opts.filter(hit):[...opts.filter(o=>o.i<4||usedBy(o).length),...[...new Set(like.map(t=>S.tp[t.key]).filter(p=>typeof p==='string'))].map(ownSku)];
+      const show=q?opts.filter(hit):[...opts.filter(o=>o.i<4||o.kai||usedBy(o).length),...[...new Set(like.map(t=>S.tp[t.key]).filter(p=>typeof p==='string'))].map(ownSku)];
       if(!show.length) return `<div class="sk-none sh-none"><b>No match for “${esc(S.q.trim())}”</b>${/\d{4,}/.test(dq)&&selT?`<span>Kai doesn’t know this SKU. You can still use it and enter the price yourself.</span><button type="button" class="btn-s is-ink" onclick="shopSku('${b.id}')">Use this SKU</button>`:'<span>Try a brand or a store, or paste the SKU.</span>'}</div>`;
-      return show.sort((x,y)=>(y.kai?1:0)-(x.kai?1:0)).map(o=>{ const ub=usedBy(o), on=ub.length>0, all=on&&ub.length===like.length, v=typeof o.i==='string'?`'${esc(o.i)}'`:o.i, delta=allow!=null&&o.price!=null?o.price-allow:null;
+      return show.sort((x,y)=>(y.kai?2:y.pref?1:0)-(x.kai?2:x.pref?1:0)).map(o=>{ const ub=usedBy(o), on=ub.length>0, all=on&&ub.length===like.length, v=typeof o.i==='string'?`'${esc(o.i)}'`:o.i, delta=allow!=null&&o.price!=null?o.price-allow:null;
       return `<div class="sh-opt${on?' is-on':''}">
         <div class="sh-img" style="${optImg(o)}"></div>
-        <div class="sh-opt-b">${o.kai?'<span class="sh-kai">Kai pick</span>':''}<b>${esc(o.short)}</b><span class="sh-pn">${esc(o.ptype)}</span>
+        <div class="sh-opt-b">${o.kai||o.pref?`<span class="sh-tags">${o.kai?'<span class="sh-kai">Kai pick</span>':''}${o.pref?'<span class="sh-pref">Preferred</span>':''}</span>`:''}<b>${esc(o.short)}</b><span class="sh-pn">${esc(o.ptype)}</span>
           <span class="sh-pr">${o.own?'No price from a store':fmt(o.price)+' · '}${delta!=null?`<i class="${delta>0?'is-over':''}">${fmt(Math.abs(round2(delta)))} ${delta>0?'over':'under'}</i>`:esc(o.store||'')}</span>
           <span class="sh-st">${o.own?'&nbsp;':o.stock?'In stock':'Ships in 1–2 weeks'}</span>
           <span class="sh-used">${ub.length?'Default for '+esc(ub.join(', ')):'&nbsp;'}</span></div>
@@ -61731,7 +61748,7 @@ function bookLog(b){
 /* A real edit made in the prototype. Detail like "6 tasks" gives the count. */
 function logChange(b, what, detail, lines){
   const n = detail && /(\d+)/.test(detail) ? +RegExp.$1 : (lines&&lines.length)||null;
-  bookLog(b).unshift({from:'Today', yr:'Nov 23', who:'Q. Hoang', mark:/^Published/.test(what)?'done':/^Started/.test(what)?'open':'ink',
+  bookLog(b).unshift({from:'Today', yr:'Dec 23', who:'Q. Hoang', mark:/^Published/.test(what)?'done':/^Started/.test(what)?'open':'ink',
     what, ver:b.draft||b.live, verSt:b.status==='pub'?'Published':b.status==='prog'?'Unpublished':'Draft', n, note:'', lines:lines||[], live:true});
 }
 const OA = {open:null, all:false};
@@ -61873,6 +61890,8 @@ function renderBookOverview(b,V){
     {k:'Shop', opt:b.id==='kai-base', v:b.id==='kai-base'?0:shopCounts(b,shopState(b)).set, of:shopCounts(b,shopState(b)).tasks, unit:'tasks have a default product', note:b.id==='kai-base'?'Optional. Kai picks products for each scope; set defaults here only for products you always use.':'Kai picks a product on each scope for the rest.', go:"bookTab('shop')", cta:'Open Shop'},
     {k:'Non-standard', opt:!ns&&b.id==='kai-base', v:(ns||b.id==='kai-base')?0:1, of:1, unit:'', note:ns?`${ns} ${ns===1?'task isn’t':'tasks aren’t'} a Kai task yet`:b.id==='kai-base'?'Optional. Upload your price sheets to find tasks Kai doesn’t have.':(S.d.nonstd.length?`${S.d.nonstd.length} of your own tasks, kept in review`:'Every task is a Kai task'), go:b.id==='kai-base'?'openKaiEdit()':"L.pr.show='ns';bookTab('pricing')", cta:b.id==='kai-base'?'Upload files':'Resolve', warn:!!ns, count:ns},
   ];
+  { const n=DEPTS.filter(dp=>brOf(b,dp).length), c=n.reduce((a,dp)=>a+brOf(b,dp).length,0);
+    items.push({k:'Preferred brands', opt:true, v:c?1:0, of:1, unit:'', note:c?`${c} ${c===1?'brand':'brands'} in ${n.length} ${n.length===1?'Department':'Departments'}`:'Optional. Kai suggests any brand until you pick some.', go:"bookTab('depts')", cta:'Choose'}); }
   const req=items.filter(x=>!x.opt), ready=req.filter(x=>x.v>=x.of).length, next=req.find(x=>x.v<x.of);
   const mixNote=segs.map(s=>`${s.n} ${lbl(s.k).replace(' (not answered)','').toLowerCase()}`).join(' · ');
   const checkCard=`<div class="card card-pad ck">
@@ -61946,16 +61965,14 @@ function renderTrades(b,V){
         ${inRv?'':`<td class="num ovr${ov?' has':''}">${ov?`<button type="button" class="ovr-n" onclick="openOvr('trades','${t}')">${ov}</button>`:ov}</td>`}</tr>`; }).join('')}
     </tbody></table>`;
   } else {
-    const half=Math.ceil(DEPTS.length/2), dCell=dp=>{ if(!dp) return '<td class="nm"></td><td></td><td></td>'; const x=d.depts[dp], n=TASKS.filter(t=>t.n.dept===dp).length;
-      return `<td class="nm">${esc(dp)}</td><td class="num">${n}</td><td><input class="mini-in" value="${esc(x.gl)}" aria-label="GL code for ${esc(dp)}" onchange="setDef('depts','${dp}','gl',this.value.trim())"></td>`; };
-    const dHead=`<th>Department</th><th>Tasks</th><th>GL code ${ti(TIP.gl)}</th>`;
-    table=`<table class="tt is-dept"><thead><tr>${dHead}${dHead}</tr></thead><tbody>
-    ${DEPTS.slice(0,half).map((dp,k)=>`<tr>${dCell(dp)}${dCell(DEPTS[half+k])}</tr>`).join('')}
+    const src=brHead(b);
+    table=`<table class="tt is-dept"><thead><tr><th>Department</th><th># of tasks</th><th>GL code ${ti(TIP.gl)}</th>${src?`<th>${src}</th>`:''}<th>Popular brands</th></tr></thead><tbody>
+    ${DEPTS.map((dp,i)=>`<tr><td class="nm">${esc(dp)}</td><td class="num">${TASKS.filter(t=>t.n.dept===dp).length}</td><td><input class="mini-in" value="${esc(d.depts[dp].gl)}" aria-label="GL code for ${esc(dp)}" onchange="setDef('depts','${dp}','gl',this.value.trim())"></td>${src?`<td data-brs="src${i}">${brChips(b,i,'src')}</td>`:''}<td data-brs="pop${i}">${brChips(b,i,'pop')}</td></tr>`).join('')}
     </tbody></table>`;
   }
   V.innerHTML=`<div class="ov">
     <header class="art-sec-hdr"><div class="art-sec-hdr-l"><h2 class="art-sec-title">${by==='trade'?'Trades':'Departments'}</h2>
-      <p class="art-sec-desc">Defaults for every task in a ${by==='trade'?'trade':'Department'}. You can change any single task in Pricing.</p></div></header>
+      <p class="art-sec-desc">${by==='trade'?'Defaults for every task in a trade. You can change any single task in Pricing.':'Set each GL code and, if you like, pick preferred brands. Kai suggests those first.'}</p></div></header>
     <div style="overflow:auto">${table}</div>
     ${by==='trade'?`<p class="tt-note">Pick each trade’s default contractor from the ones assigned to ${esc(b.market)}. Tasks with no trade fall back to General Contractor.${inRv?'':' Overrides counts the tasks set differently.'}</p>`:''}
   </div>`;
@@ -62032,7 +62049,7 @@ function setCo(t,v){ const b=BOOKS.find(x=>x.id===L.book), tr=bookData(b).trades
   logChange(b, v?`Set ${t} contractor to ${v}`:`Removed the ${t} contractor`, `${TASKS.filter(x=>x.n.trade===t).length} tasks`, []);
   renderTrades(b,$('vBook')); toast(v?`${v} now gets ${t} work from this price book`:`${t} has no contractor in this price book`); }
 function setTrade(t,k,v){ setDef('trades',t,k,v); }
-function markEdited(b){ b.edited='Nov 24, 2026'; b.by='Q. Hoang'; b.time=nowTime(); if(b.status==='pub' && (b.open||b.closed)){ b.draft=nextV(b.live); b.status='prog'; showView(); toast(`Started ${b.draft}. Scopes keep using ${b.live} until you publish.`); } }
+function markEdited(b){ b.edited='Dec 23, 2026'; b.by='Q. Hoang'; b.time=nowTime(); if(b.status==='pub' && (b.open||b.closed)){ b.draft=nextV(b.live); b.status='prog'; showView(); toast(`Started ${b.draft}. Scopes keep using ${b.live} until you publish.`); } }
 
 /* ── Pricing ── */
 /* Money cells are editable right in the table. Clicking an input doesn't open the side panel. */
@@ -62095,7 +62112,7 @@ function renderGroups(b,V){ const G=grpData(b), q=(L.grpQ||'').trim().toLowerCas
 function grpKeep(){ const i=$('grQ'), pos=i.selectionStart; renderGroups(BOOKS.find(x=>x.id===L.book),$('vBook')); const j=$('grQ'); j.focus(); j.setSelectionRange(pos,pos); }
 function grpOpen(id){ L.grp=id; renderGroups(BOOKS.find(x=>x.id===L.book),$('vBook')); openPane(); }
 function grpCur(){ const b=BOOKS.find(x=>x.id===L.book); return [b, grpData(b).find(g=>g.id===L.grp)]; }
-function grpLog(b,g,what){ g.hist.unshift({when:'Nov 24, 2026 · '+nowTime(), who:'Q. Hoang', what}); markEdited(b); }
+function grpLog(b,g,what){ g.hist.unshift({when:'Dec 23, 2026 · '+nowTime(), who:'Q. Hoang', what}); markEdited(b); }
 function grpRefresh(){ const [b]=grpCur(); renderGroups(b,$('vBook')); }
 function grpSet(k,v){ const [b,g]=grpCur(); if(k==='name'){ v=String(v).trim(); if(!v) return; } if(g[k]===v) return; const was=g[k]; g[k]=v;
   grpLog(b,g, k==='std'?(v?'Turned on standard room measurements':'Turned off standard room measurements'):`${({name:'Name',cat:'Category',type:'Group type'})[k]} changed from ${was} to ${v}`); grpRefresh(); }
@@ -64044,19 +64061,20 @@ const S = (n, id, who, role, name, o) => Object.assign({n, id, who, role, name},
 const STEPS = [
   S(1,  'setup',    'Admin',      'admin',      'Create your price book', {pb:{mode:'kai', flow:'C'}}),
   S(2,  'draft',    'Admin',      'admin',      'Review the new price book', {pb:{mode:'kai', flow:'C', draft:true}}),
-  S(3,  'capture',  'Manager',    'manager',    'Walkthrough comes in', {preset:'walkthrough-upload'}),
-  S(4,  'review',   'Manager',    'manager',    'Edit the draft scope', {preset:'populated-draft'}),
-  S(5,  'shop',     'Manager',    'manager',    'Shop', {preset:'populated-draft'}),
-  S(6,  'bidsend',  'Manager',    'manager',    'Send bid request', {preset:'populated-draft'}),
-  S(7,  'bid',      'Contractor', 'contractor', 'Respond to the bid', {preset:'populated-draft'}),
-  S(8,  'award',    'Manager',    'manager',    'Approve the bid', {preset:'populated-draft'}),
-  S(9,  'approve',  'Manager',    'manager',    'Approve the scope', {preset:'awaiting-publish'}),
-  S(10, 'send',     'Manager',    'manager',    'Send to contractors', {preset:'construction-labor'}),
-  S(11, 'savebook', 'Manager',    'manager',    'Update the price book', {preset:'construction-labor'}),
-  S(12, 'accept',   'Contractor', 'contractor', 'Accept the terms', {preset:'construction-labor'}),
-  S(13, 'cshop',    'Contractor', 'contractor', 'Shop the allowance & check out', {preset:'construction-labor'}),
-  S(14, 'work',     'Contractor · Manager', 'manager', 'Do the work', {preset:'construction-labor'}),
-  S(15, 'closeout', 'Manager',    'manager',    'Close out', {preset:'closeout'}),
+  S(3,  'library',  'Admin',      'admin',      'See all price books', {pb:{mode:'kai', flow:'C', many:true}}),
+  S(4,  'capture',  'Manager',    'manager',    'Walkthrough comes in', {preset:'walkthrough-upload'}),
+  S(5,  'review',   'Manager',    'manager',    'Edit the draft scope', {preset:'populated-draft'}),
+  S(6,  'shop',     'Manager',    'manager',    'Shop', {preset:'populated-draft'}),
+  S(7,  'bidsend',  'Manager',    'manager',    'Send bid request', {preset:'populated-draft'}),
+  S(8,  'bid',      'Contractor', 'contractor', 'Respond to the bid', {preset:'populated-draft'}),
+  S(9,  'award',    'Manager',    'manager',    'Approve the bid', {preset:'populated-draft'}),
+  S(10, 'approve',  'Manager',    'manager',    'Approve the scope', {preset:'awaiting-publish'}),
+  S(11, 'send',     'Manager',    'manager',    'Send to contractors', {preset:'construction-labor'}),
+  S(12, 'savebook', 'Manager',    'manager',    'Update the price book', {preset:'construction-labor'}),
+  S(13, 'accept',   'Contractor', 'contractor', 'Accept the terms', {preset:'construction-labor'}),
+  S(14, 'cshop',    'Contractor', 'contractor', 'Shop the allowance & check out', {preset:'construction-labor'}),
+  S(15, 'work',     'Contractor · Manager', 'manager', 'Do the work', {preset:'construction-labor'}),
+  S(16, 'closeout', 'Manager',    'manager',    'Close out', {preset:'closeout'}),
 ];
 /* Step numbers by id, so the flow reads by name: N.award is "Approve the bid". */
 const N = Object.fromEntries(STEPS.map(s => [s.id, s.n]));
@@ -64102,10 +64120,10 @@ const KF_SCR = /[?&]screens/.test(location.search);
 let KF = loadKF();
 function loadKF(){
   if(KF_SCR) return Object.assign({step:1}, base(1));
-  try{ const r = JSON.parse(localStorage.getItem('kai_flow2') || 'null'); if(r && r.step) return r; }catch(e){}
+  try{ const r = JSON.parse(localStorage.getItem('kai_flow3') || 'null'); if(r && r.step) return r; }catch(e){}
   return Object.assign({step:1}, base(1));
 }
-function saveKF(){ if(KF_SCR) return; try{ localStorage.setItem('kai_flow2', JSON.stringify(KF)); }catch(e){} }
+function saveKF(){ if(KF_SCR) return; try{ localStorage.setItem('kai_flow3', JSON.stringify(KF)); }catch(e){} }
 const step = () => STEPS[KF.step - 1];
 /* What the job shows at this moment; read by the panel on every render. */
 function publish(){
@@ -64173,6 +64191,7 @@ function openBooks(pb){
   kaiResetPages(); kaiShow('pricebooks', true);
   if(pb.scope) whenBooks(w => w.openNew({scope:pb.scope}));
   if(pb.draft) whenBooks(w => w.kfDraft && w.kfDraft());
+  if(pb.many) whenBooks(w => w.kfLibrary && w.kfLibrary());
   /* Open the approved scope and let them look first; Save as price book opens the choice. */
   if(pb.scx) whenBooks(w => { try{ w.openScx(pb.scx); }catch(e){} });
 }
@@ -64461,7 +64480,7 @@ function stepDone(){
   }
   if(n === N.capture){ if(!KF.book) return false; const w = panel(); try{ return w && w.eval('CRAWL.synced.size') >= 7; }catch(e){ return false; } }
   /* Review & edit: the scope review now happens in step 2's suggestions; here the manager edits freely. */
-  if(n === N.review) return true;
+  if(n === N.review || n === N.library) return true;
   /* Shop is Quinn's file: shown as a step, nothing to do here. */
   if(n === N.shop) return true;
   if(n === N.bidsend) return KF.bid !== 'none';
@@ -64522,7 +64541,7 @@ setInterval(ringTick, 400);
 /* ── Start ─────────────────────────────────────────────────────────── */
 publish();
 renderPresets(); renderRoleMenu();
-if(KF_SCR || !localStorage.getItem('kai_flow2')) applyStep(1);
+if(KF_SCR || !localStorage.getItem('kai_flow3')) applyStep(1);
 else { enter(KF.step); }
 })();
 
