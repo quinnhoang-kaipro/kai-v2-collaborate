@@ -26,12 +26,14 @@ const STEPS = [
   `d.querySelector('#nbFrom .opt[data-s="book"]').click(); await z(250); d.querySelector('[data-via="book"] [data-v="file"]').click(); await z(250); d.getElementById('nbDemoFilesBook').click(); await z(500);`,
   `w.wzNext(); await z(3400);`,
   `w.wzNext(); for(let t=0;t<40&&!d.getElementById('wzbGo');t++) await z(200); await z(1200);`,
-  `d.getElementById('wzbGo').click(); await z(500); w.eval("rvGo(2)"); await z(500);`,
+  `d.getElementById('wzbGo').click(); await z(500); w.eval("rvGo(1)"); await z(900);`,
+  `w.eval("rvGo(2)"); await z(500);`,
   `w.eval("rvExit();L.pr.show='all'"); await tab('overview');`,
   `await tab('trades');`,
   `await tab('groups'); try{ w.grpOpen(w.eval("grpData(BOOKS.find(b=>b.id===L.book)).find(g=>g.name==='Kitchen').id")); }catch(e){} await z(400);`,
   `try{ w.closeSide(); }catch(e){} w.eval("L.pr.rows='all'; L.pr.show='all'"); await tab('pricing'); w.prJump(0); await z(200);`,
-  `try{ w.closeSide(); }catch(e){} await tab('shop');`,
+  `try{ w.closeSide(); }catch(e){} await tab('shop'); await z(500);`,
+  `window.kfStep(3); await z(5500);`,
 ];
 for (let i = 0; i < STEPS.length; i++) {
   await ev(`(async()=>{ ${PRE} ${STEPS[i]} return 1; })()`);

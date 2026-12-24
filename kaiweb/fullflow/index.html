@@ -57366,10 +57366,10 @@ body.pane-collapsed .side{display:none}
 .tt th{position:sticky;top:0;background:var(--sunken);font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);text-align:left;padding:10px 10px;border-bottom:1px solid var(--stroke);white-space:nowrap;z-index:1}
 .tt td{padding:8px 10px;border-bottom:1px solid var(--stroke);vertical-align:middle;color:var(--ink)}
 .tt tr:last-child td{border-bottom:0}
-.tt.is-dept td.nm{width:1%;padding-right:24px}.tt.is-dept td.num{width:90px}.tt.is-dept td:nth-child(3){width:110px}.tt.is-dept .mini-in{width:88px}.tt.is-dept td[data-brs^="src"]{padding-right:28px}
+.tt.is-dept td.nm{width:1%;padding-right:24px}.tt.is-dept td.num{width:90px}.tt.is-dept td:nth-child(3){width:110px}.tt.is-dept .mini-in{width:88px}.tt.is-dept td[data-brs^="src"]{padding-right:20px}
 .br-c{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0;border:0;background:none;font:inherit;font-size:13px;color:var(--ink);white-space:nowrap;cursor:pointer}
 .br-c:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.br-l{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center}
+.br-l{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center}
 .br-c i{width:15px;height:15px;box-sizing:border-box;border:1px solid var(--t3);background:var(--white);display:grid;place-items:center}.br-c:hover i{border-color:var(--ink)}
 .br-c svg{width:10px;height:10px;fill:none;stroke:var(--white);stroke-width:1.8;visibility:hidden}.br-c[aria-pressed="true"] i{background:var(--ink);border-color:var(--ink)}.br-c[aria-pressed="true"] svg{visibility:visible}
 .br-lg{display:block;width:auto;max-width:110px}
@@ -61203,12 +61203,18 @@ const seedBrands = (b,dp) => b.brSrc||b.id==='kai-base'||!b.live ? [] : hash(b.i
 /* Brands found in this book's sources, and who used each. */
 function brFound(b,dp){ const m=new Map(); (b.brSrc||[]).forEach(x=>(x.by[dp]||[]).forEach(n=>m.set(n,[...(m.get(n)||[]),x.lbl]))); return m; }
 const brHead = b => { const k=[...new Set((b.brSrc||[]).filter(x=>DEPTS.some(dp=>(x.by[dp]||[]).length)).map(x=>x.kind))]; return !k.length?'':k.length>1?'Brands from your sources':({scope:'Brands from your scopes',file:'Brands from your files',book:'Brands from your price books'})[k[0]]; };
-/* Trial: logos on the Appliances row only. A brand with no logo file keeps its name. [file, height that makes them look the same size] */
-const BR_LOGO={GE:['ge.svg',20],LG:['lg.svg',20],KitchenAid:['kitchenaid.svg',9],Samsung:['samsung.png',22],Maytag:['maytag.svg',15]};
-const brName=(dp,n)=>{ const l=dp==='Appliances'&&BR_LOGO[n]; return l?`<img class="br-lg" src="img/brands/${l[0]}" alt="${esc(n)}" title="${esc(n)}" style="height:${l[1]}px">`:esc(n); };
+/* Brand logos, from Wikimedia Commons (see img/brands/CREDITS.md). A brand with no logo file keeps its name.
+   [file, height that makes them look the same size, words the logo leaves out] */
+const BR_LOGO={GE:['ge.svg',20],LG:['lg.svg',20],KitchenAid:['kitchenaid.svg',9],Samsung:['samsung.png',22],Maytag:['maytag.svg',15],Whirlpool:['whirlpool.svg',24],Frigidaire:['frigidaire.svg',9],
+  Mohawk:['mohawk.svg',26],Armstrong:['armstrong.svg',10],Kohler:['kohler.svg',14],Moen:['moen.svg',14],InSinkErator:['insinkerator.svg',26],'American Standard':['american-standard.png',11],
+  PPG:['ppg.svg',22],Rheem:['rheem.svg',26],
+  'Progress Lighting':['progress.png',22],Valspar:['valspar.png',18],Glidden:['glidden.png',26],Masonite:['masonite.png',26],Andersen:['andersen.png',13],Kwikset:['kwikset.png',12],Schlage:['schlage.png',16],
+  Carrier:['carrier.png',24],Goodman:['goodman.png',26],Lennox:['lennox.png',20],'Honeywell Home':['honeywell.png',13,'Home'],GAF:['gaf.png',24],'James Hardie':['hardie.png',18],
+  Zep:['zep.png',28],'Clorox Pro':['clorox.png',26,'Pro'],'Lysol Pro':['lysol.png',28,'Pro']};
+const brName=n=>{ const l=BR_LOGO[n]; return l?`<img class="br-lg" src="img/brands/${l[0]}" alt="${esc(n)}" title="${esc(n)}" style="height:${l[1]}px">${l[2]?`<span aria-hidden="true">${l[2]}</span>`:''}`:esc(n); };
 function brChips(b,i,part){ const dp=DEPTS[i], on=brOf(b,dp), f=brFound(b,dp), own=bookData(b).depts[dp].ownBr||[];
   const list=part==='src'?[...f.keys()]:[...new Set([...brAll(dp).filter(n=>!f.has(n)).slice(0,5),...on.filter(n=>!f.has(n)),...own])];
-  return `<div class="br-l" role="group" aria-label="${part==='src'?esc(brHead(b)):'Popular brands'} for ${esc(dp)}">${list.map(n=>`<button type="button" class="br-c" data-br="${esc(n)}" aria-pressed="${on.includes(n)}"${f.has(n)?` title="Used in ${esc(f.get(n).join(', '))}"`:''} onclick="brTog(${i},this.dataset.br)"><i aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M1.5 5.2 4 7.7 8.5 2.5"/></svg></i>${brName(dp,n)}</button>`).join('')||'<span class="muted">—</span>'}${part==='src'?'':`<button type="button" class="link br-add" aria-haspopup="dialog" onclick="brAsk(${i},this)">+ Other brand</button>`}</div>`; }
+  return `<div class="br-l" role="group" aria-label="${part==='src'?esc(brHead(b)):'Popular brands'} for ${esc(dp)}">${list.map(n=>`<button type="button" class="br-c" data-br="${esc(n)}" aria-pressed="${on.includes(n)}"${f.has(n)?` title="Used in ${esc(f.get(n).join(', '))}"`:''} onclick="brTog(${i},this.dataset.br)"><i aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M1.5 5.2 4 7.7 8.5 2.5"/></svg></i>${brName(n)}</button>`).join('')||'<span class="muted">—</span>'}${part==='src'?'':`<button type="button" class="link br-add" aria-haspopup="dialog" onclick="brAsk(${i},this)">+ Other brand</button>`}</div>`; }
 function brDraw(b,i){ ['src','pop'].forEach(p=>{ const c=document.querySelector(`[data-brs="${p}${i}"]`); if(c) c.innerHTML=brChips(b,i,p); }); }
 function brTog(i,n){ const b=BOOKS.find(x=>x.id===L.book), dp=DEPTS[i], x=bookData(b).depts[dp], was=x.brands||[], on=!was.includes(n);
   x.brands=on?[...was,n]:was.filter(y=>y!==n); markEdited(b);
@@ -64725,8 +64731,8 @@ const SCREENS = [
     what:'Where the org starts. A <b>price book holds the org’s prices, contractors and default products for one market and job type</b>. New scopes start from it; scopes already started don’t change.',
     src:['Design reference §4, §9', 'Dec 9 · price book is the template renamed'] },
   { t:'Choose a starting point', go: w => wizard(w, 'open'),
-    what:'The admin picks what Kai builds from: <b>past scopes</b>, <b>an existing price book or template</b>, or <b>from scratch</b> with Kai’s tasks and no prices. One source for now.',
-    src:['Design reference §5', 'Dec 9 · templates start a book', '~One source only · the doc allows both'] },
+    what:'The admin picks what Kai builds from: <b>past scopes</b>, <b>an existing price book or template</b>, or <b>from scratch</b> with Kai’s tasks and no prices. Several scopes, or several books and templates, can go into one new book.',
+    src:['Design reference §5', 'Dec 9 · templates start a book', '~Scopes and books can’t be mixed yet · the doc allows both'] },
   { t:'Past scopes: jobs already in Kai', go: w => wizard(w, 'scopes'),
     what:'Picks approved jobs to learn from. <b>Rates and rules carry over; quantities stay on the job.</b>',
     src:['Design reference §5, frame 5.2'] },
@@ -64734,11 +64740,14 @@ const SCREENS = [
     what:'Adds the org’s own cost book spreadsheet. <b>The drop area sets the file’s type</b>, so Kai never has to guess what a file is.',
     src:['Design reference §5 · historical price or cost books'] },
   { t:'Check the overview', go: w => wizard(w, 'found'),
-    what:'Kai reads the <b>market (ZIP codes) and job type</b> from the sources and the admin checks them. Each price book is for one market and job type.',
+    what:'Kai reads the <b>market (ZIP codes), client and job type</b> from the sources and the admin checks them. They also make up the suggested price book name.',
     src:['Design reference §4'] },
   { t:'Price book created', go: async w => { await wizard(w); w.eval("L.pr.show='all'"); await tab(w, 'pricing'); },
-    what:'The book exists as a <b>draft, so no job uses it yet</b>. The admin reviews it in five steps: Trades, Departments, Tasks, Shop and Overview. The counts show <b>what Kai wasn’t sure about</b>.',
+    what:'The book exists as a <b>draft, so no job uses it yet</b>. The admin reviews it in five steps: Trades, Departments, Tasks, Products and Overview. The counts show <b>what Kai wasn’t sure about</b>.',
     src:['Design reference §5 · match, then fill in the org’s answers', '~Draft and review steps · prototype proposal'] },
+  { t:'Departments and preferred brands', go: async w => { await wizard(w); w.rvGo(1); await z(400); },
+    what:'Step 2 of the review sets each department’s <b>GL code</b> and, if the org likes, its <b>preferred brands</b>: brands found in the scopes or files, plus popular ones. Kai suggests products from those brands first.',
+    src:['Dec 22 sync · preferences', '~Placement in Departments · tentative'] },
   { t:'Tasks to review', go: async w => { await wizard(w); w.eval("L.pr.show='need'"); await tab(w, 'pricing'); },
     what:'Step 3 of the review lists <b>only what Kai needs answered</b>: contractors, price sources, allowances and lines from the org’s files. Answered rows stay in the table and can be changed. Products are chosen next, in step 4.',
     src:['Dec 9 · spreadsheet-like editor', '~Filter view · prototype proposal'] },
@@ -64760,6 +64769,9 @@ const SCREENS = [
   { t:'Shop: default products', go: async w => { await wizard(w); await tab(w, 'shop'); },
     what:'Shop in a price book: <b>each task gets its own default product</b> (Replace, Install new, Repair), or one product for all of an item’s tasks. Picks become defaults for future scopes. The mood board sits beside it; no floor plan, since every house is different.',
     src:['Design reference §6.2, frame 4.4'] },
+  { t:'All price books', go: async w => { w.kfLibrary(); await z(500); },
+    what:'What the page looks like once an org has many books, likely <b>one for each market and client</b>. The table can be searched, filtered and sorted.',
+    src:['~Table layout and sample books · prototype proposal'] },
 ];
 
 const root = document.getElementById('kaiAS'), grid = document.getElementById('kaiASg'), st = document.getElementById('kaiASst');
@@ -64833,8 +64845,8 @@ function snap(d){
   return '<!DOCTYPE html>' + h.replace(/<head([^>]*)>/i, `<head$1>${head}`).replace(/<\/body>/i, tail + '</body>');
 }
 /* Static pictures in img/screens/, retaken by hand when the prototype changes (see SHOTS_DATE). */
-const SHOTS_DATE = 'Dec 22, 2026';
-const SECTIONS = [{k:'create', t:'Create the book', step:'Demo step 1', from:0, to:5}, {k:'book', t:'The new book', step:'Demo step 2', from:5, to:SCREENS.length}];
+const SHOTS_DATE = 'Dec 24, 2026';
+const SECTIONS = [{k:'create', t:'Create the book', step:'Demo step 1', from:0, to:5}, {k:'book', t:'The new book', step:'Demo step 2', from:5, to:13}, {k:'many', t:'Many price books', step:'Demo step 3', from:13, to:SCREENS.length}];
 root.querySelectorAll('.as-sz button').forEach(b => b.onclick = () => { SZ = b.dataset.sz; root.querySelectorAll('.as-sz button').forEach(x => x.classList.toggle('is-on', x === b)); size(); });
 function build(){
   grid.innerHTML = ''; document.getElementById('kaiASdate').textContent = `Taken ${SHOTS_DATE}`;
